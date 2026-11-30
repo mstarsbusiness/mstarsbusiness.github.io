@@ -41,6 +41,12 @@
   "合作夥伴":["Partners","パートナー"],
   "常見問題":["FAQ","よくあるご質問"],
   "預約參觀":["Book a Tour","見学予約"],
+  "登記候補":["Join the Waiting List","キャンセル待ち登録"],
+  /* 2026-11-30：行業檢核工具查詢結果底下那句提示（程式動態插入，原本沒收錄＝英／日版會露出中文）。key＝文字節點去頭尾空白後的字；頭尾的空白引擎會保留，譯文不要再加 */
+  "想確認貴公司的個案狀況，或登記借址候補？":["Want to check your own case, or join the registered-address waiting list?","個別のケースのご確認、または住所登記のキャンセル待ち登録をご希望ですか？"],
+  "加 LINE":["Add us on LINE","LINE追加"],
+  "·　電":["· Call","·　電話"],
+  "·　由專員為您說明。":["· Our staff will be glad to help.","·　スタッフがご説明します。"],
   "台北信義":["Taipei Xinyi","台北・信義"],
   "黃金地段":["Prime Location","一等地"],
   "小坪數":["Compact ","コンパクト"],
@@ -195,6 +201,7 @@
   "辰星另開發「辰星智慧 CRM」管理工具，支援 Google 帳號登入；登入時僅取得電子郵件、姓名與大頭貼，用於驗證帳號。":["Morning Stars also develops the \u201cMorning Stars Smart CRM\u201d management tool, which supports Google sign-in; at sign-in we only obtain your email, name and profile picture to verify your account.","辰星は管理ツール「辰星スマートCRM」も開発しており、Googleアカウントでのログインに対応しています。ログイン時に取得するのはメールアドレス・氏名・プロフィール画像のみで、アカウント認証にのみ使用します。"],
 "辰星智慧 CRM 說明":["About Morning Stars Smart CRM","辰星スマートCRMについて"],
   "交通位置・歡迎蒞臨參觀":["Location & Access","アクセス・ご来館を歓迎します"],
+  "交通位置":["Location & Access","アクセス"],
   "台北市信義區基隆路二段 145 號 10 樓・近捷運六張犁站":["10F, No.145, Sec.2, Keelung Rd., Xinyi, Taipei · Near Liuzhangli MRT","台北市信義区基隆路二段145号10階・MRT六張犁駅近く"],
   "台北市信義區基隆路一段 398 號 4 樓・近捷運台北 101／世貿站":["4F, No.398, Sec.1, Keelung Rd., Xinyi, Taipei · Near Taipei 101 / WTC MRT","台北市信義区基隆路一段398号4階・MRT台北101／世貿駅近く"],
   "📍 開啟 Google 導航 →":["📍 Open in Google Maps →","📍 Googleマップで開く →"],
@@ -980,10 +987,10 @@ Object.assign(T, { // 2026-11-03 補譯：wtc／xinyi／meeting-room-price／mai
 "哪些行業不能辦？":["Which industries can't register?", "登記できない業種は？"],
 "國際貿易公司（出口／進出口）無法在本址設立登記，有出口退稅需求者亦無法以本址辦理退稅；申請免用統一發票的小規模營業人也無法以本址登記；需要實體場所或專任人員的特許行業採先審後收件。詳見":["International trading companies (export/import) cannot register at this address, and those needing export tax refunds cannot claim them using this address; small-scale businesses applying for exemption from issuing uniform invoices also cannot register here; licensed industries that need a physical site or dedicated staff are reviewed before acceptance. See ", "国際貿易会社（輸出／輸出入）は当住所で設立登記できず、輸出税還付が必要な方も当住所では還付手続きができません。統一発票の発行免除を申請する小規模営業者も当住所では登記できません。実体の場所や専任者が必要な許可業種は事前審査のうえで受け付けます。詳しくは"],
 "想開始了嗎？":["Ready to start?", "始めてみませんか？"],
-"先花 1 分鐘確認您的行業能不能設籍，或直接加 LINE 由專員為您安排參觀與說明。":["Take 1 minute to confirm your industry can register, or add us on LINE and our staff will arrange a visit and explain everything.", "まず1分で業種の登記可否を確認するか、LINEを追加いただければスタッフが見学とご説明を手配します。"],
+"先花 1 分鐘確認您的行業能不能設籍，或直接加 LINE 由專員為您說明。":["Take 1 minute to confirm your industry can register, or add us on LINE and our staff will explain everything.", "まず1分で業種の登記可否を確認するか、LINEを追加いただければスタッフがご説明します。"],
 "先查行業可行性 →":["Check industry eligibility first →", "まず業種をチェック →"],
 "LINE 諮詢 @mstars →":["LINE inquiry @mstars →", "LINEで相談 @mstars →"],
-"本頁資訊為辰星商務中心營運實務，更新日期 2026-11-12。價格皆為含稅價。公司設立由 Simpany 簡單開公司或配合的會計師承辦、記帳可洽 Simpany，皆由承辦方直接收費；個案能否登記以主管機關認定為準。｜相關頁面：":["This page reflects Morning Stars Business Center's current practice, last updated 2026-11-12. All prices include tax. Incorporation is handled by Simpany or our partner accountant, and bookkeeping by Simpany, each charging directly; whether an individual case can register is subject to the authorities' decision. | Related pages: ", "本ページの情報は辰星商務中心の運営実務に基づき、2026-11-12に更新しました。価格はすべて税込です。会社設立はSimpany（簡単開公司）または提携会計士が、記帳はSimpanyが代行し、いずれも代行先が直接請求します。個別案件の登記可否は主管機関の判断によります。｜関連ページ："],
+"本頁資訊為辰星商務中心營運實務，更新日期 2026-11-30。價格皆為含稅價。公司設立由 Simpany 簡單開公司或配合的會計師承辦、記帳可洽 Simpany，皆由承辦方直接收費；個案能否登記以主管機關認定為準。｜相關頁面：":["This page reflects Morning Stars Business Center's current practice, last updated 2026-11-30. All prices include tax. Incorporation is handled by Simpany or our partner accountant, and bookkeeping by Simpany, each charging directly; whether an individual case can register is subject to the authorities' decision. | Related pages: ", "本ページの情報は辰星商務中心の運営実務に基づき、2026-11-30に更新しました。価格はすべて税込です。会社設立はSimpany（簡単開公司）または提携会計士が、記帳はSimpanyが代行し、いずれも代行先が直接請求します。個別案件の登記可否は主管機関の判断によります。｜関連ページ："],
 });
 Object.assign(T, {"申請免用統一發票的小規模營業人，也無法以本中心地址辦理借址登記。":["Small-scale businesses applying for exemption from issuing uniform invoices also cannot register at our address.","統一発票の発行免除を申請する小規模営業者も、当センターの住所で登記することはできません。"]}); // 2026-10-22 健檢建議
 Object.assign(T, {"依財政部信義國稅局規定，國際貿易公司（出口／進出口）無法在本中心地址設立登記；特別是有出口退稅需求的公司，亦無法以本址辦理退稅。純進口或國內貿易歡迎與專員個案確認。":["Under National Taxation Bureau (Xinyi) rules, international trading companies (export / import-export) cannot register at our address; in particular, companies needing export VAT refunds cannot register here nor process tax refunds through this address. Pure import or domestic trading is welcome to confirm case-by-case with our staff.","財政部信義国税局の規定により、国際貿易会社（輸出／輸出入）は当センターの住所での設立登記ができません。特に輸出還付（税金還付）が必要な会社は、当住所での登記・還付手続きのいずれもできません。輸入専業・国内取引の方は個別にご相談ください。"]}); // 2026-08-19 國際貿易退稅限制
@@ -1287,7 +1294,7 @@ Object.assign(T, { // 2026-11-19 名額同步（工具_名額同步.js）：世�
 "目前名額：借址登記兩館皆額滿可候補；獨立辦公室與共享座位兩館皆額滿，開放候補；會議室兩館皆可直接預約。":["Availability: registration addresses are full at both branches (waiting list open); private offices and dedicated desks are full at both branches (waiting list open); meeting rooms at both branches can be booked directly.", "空き状況：登記住所は両館とも満室（キャンセル待ち受付）。個室オフィス・専用デスクも両館とも満室で、キャンセル待ちを受け付けています。会議室は両館とも直接ご予約いただけます。"],
 "借址登記目前額滿，可登記候補":["Address registration is currently full — join the waiting list", "住所登記は現在満室です（キャンセル待ち受付中）"],
 "目前沒有。世貿館的借址登記目前已額滿（年費 18,000＋押金 1,500＝首期 19,500 含稅），可來電 0903-368-856 或加 LINE @mstars 登記候補，有名額會依登記順序通知。信義館的借址名額目前也已額滿。":["Not at the moment. Address registration at the WTC Branch is currently full (annual fee NT$18,000 + NT$1,500 deposit = NT$19,500 first payment, tax included). Call 0903-368-856 or add LINE @mstars to join the waiting list — we notify in order when a place opens. The Xinyi Branch is also full at the moment.", "現在は空きがありません。世貿館の住所登記は現在満室です（年額18,000＋保証金1,500＝初回19,500元・税込）。0903-368-856 へのお電話または LINE @mstars でキャンセル待ちにご登録いただければ、空きが出た際に登録順にご連絡します。信義館も現在満室です。"],
-"平日 10:00–17:00 歡迎預約參觀，實際走一趟最清楚。借址登記目前額滿，可先登記候補，有名額會依序通知。":["Visits are welcome by appointment on weekdays 10:00–17:00 — seeing the space is the best way to decide. Address registration is currently full; join the waiting list and we will notify you in order when a place opens.", "平日10:00〜17:00にご予約いただければ見学できます。実際にご覧いただくのが一番です。住所登記は現在満室のため、先にキャンセル待ちにご登録いただければ、空きが出た際に順番にご連絡します。"],
+"平日 10:00–17:00 歡迎預約參觀，實際走一趟最清楚。借址登記目前額滿、暫不安排借址參觀，可先登記候補，有名額會依序通知。":["Visits are welcome by appointment on weekdays 10:00–17:00 — seeing the space is the best way to decide. Address registration is currently full and we are not arranging visits for it at the moment; join the waiting list and we will notify you in order when a place opens.", "平日10:00〜17:00にご予約いただければ見学できます。実際にご覧いただくのが一番です。住所登記は現在満室のため、住所登記の見学は現在ご案内しておりません。先にキャンセル待ちにご登録いただければ、空きが出た際に順番にご連絡します。"],
 "目前也已額滿":["is also full at the moment", "現在満室です"],
 "（首期 19,500 含稅），一樣可登記候補。":[" (NT$19,500 first payment, tax included); you can join the waiting list there as well.", "（初回19,500元・税込）。こちらもキャンセル待ちにご登録いただけます。"],
 "目前也已額滿，可登記候補。":[" is also full at the moment — waiting list open.", "も現在満室です。キャンセル待ちを受け付けています。"],

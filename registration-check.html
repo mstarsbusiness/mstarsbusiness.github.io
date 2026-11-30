@@ -82,7 +82,7 @@
       <a class="lnk" href="virtual-office.html">借址登記</a>
       <a class="lnk" href="office-guide.html">方案指南</a>
       <a class="lnk" href="index.html#pricing">費用</a>
-      <a class="book" href="index.html#contact">預約參觀</a>
+      <a class="book" href="waitlist.html">登記候補</a>
       <div class="langsw">
         <button class="lang-btn" aria-label="Language 語言 言語" onclick="toggleLangMenu(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.7 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"/></svg></button>
         <div class="lang-menu" id="langMenu"><a data-l="zh" onclick="setLang('zh')">中文</a><a data-l="en" onclick="setLang('en')">English</a><a data-l="ja" onclick="setLang('ja')">日本語</a></div>
@@ -229,7 +229,7 @@ function matchAll(q){
   return out.map(function(x){ var o=x.item; o._score=x.score; return o; });
 }
 
-var CTA='<div class="tool-cta">想確認貴公司的個案狀況，或預約現場參觀？<br>加 LINE <a href="https://line.me/R/ti/p/@mstars">@mstars</a>　·　電 <a href="tel:0903368856">0903-368-856</a>　·　由專員為您說明。</div>';
+var CTA='<div class="tool-cta">想確認貴公司的個案狀況，或登記借址候補？<br>加 LINE <a href="https://line.me/R/ti/p/@mstars">@mstars</a>　·　電 <a href="tel:0903368856">0903-368-856</a>　·　由專員為您說明。</div>';
 function check(){
   var q=document.getElementById('q').value;
   var r=document.getElementById('result');
@@ -270,7 +270,7 @@ function logQ(name, verdict, q){
 }
 document.getElementById('q').addEventListener('keydown',function(e){ if(e.key==='Enter') check(); });
 </script>
-<script src="i18n-boot.js?v=2026112801" data-full="i18n.js?v=2026112801"></script>
+<script src="i18n-boot.js?v=2026113001" data-full="i18n.js?v=2026113001"></script>
 <script defer src="chat-widget.js?v=20261106"></script>
 <script src="assets/ms-track.js?v=20261007" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
