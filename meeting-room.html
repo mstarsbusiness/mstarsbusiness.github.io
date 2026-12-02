@@ -641,6 +641,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
           data.paid=true; data.payMethod=pm; data.last5=l5;
         }
         var btn=$('mb_done'); btn.disabled=true; var lbl=btn.textContent; btn.textContent=mpT('sending'); $('mb_msg').innerHTML='';
+        if(window.msMeetingAttribution) data.attribution=window.msMeetingAttribution;
         fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json();}).then(function(j){
           btn.disabled=false; btn.textContent=lbl;
           if(j.ok){
@@ -804,6 +805,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
 <script src="i18n-boot.js?v=2026113001" data-full="i18n.js?v=2026113001"></script>
 <script defer src="chat-widget.js?v=20261106"></script>
 <script src="assets/ms-track.js?v=20261007" defer></script>
+<script src="assets/meeting-attribution.js?v=20261202" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
 </html>
