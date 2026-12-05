@@ -24,13 +24,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 取出原始碼
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0（2026-12-05 資安：釘住 commit，不跟著標籤變）
         with:
           ref: main        # 2026-11-13：一律用 main 最新版重生（11/12 有一筆觸發晚了 90 秒，拿舊的 posts.json 重生、推送被擋而失敗）
           fetch-depth: 0   # 2026-11-10：sitemap 靜態頁 lastmod 改讀各檔最後提交日，需要完整 git 歷史
 
       - name: 安裝 Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '20'
 

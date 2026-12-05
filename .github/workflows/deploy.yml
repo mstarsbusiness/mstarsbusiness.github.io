@@ -12,6 +12,10 @@ on:
 #   ① concurrency：排隊依序跑；正在上傳的那次不中途取消（中途取消會留下傳一半的檔案和錯的同步紀錄）。
 #      排隊中的舊請求會被更新的請求取代，沒關係，因為 ② 每次都上傳最新版。
 #   ② checkout 指定 ref: main：不管是哪個事件觸發，都上傳「開始部署那一刻」的 main 最新版。
+# 2026-12-05 資安稽核 F12：這支只需要讀原始碼（FTP 密碼走 secrets，不需要寫 repo 的權限）
+permissions:
+  contents: read
+
 concurrency:
   group: ftp-deploy
   cancel-in-progress: false
@@ -21,13 +25,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0（2026-12-05 資安：釘住 commit，不跟著標籤變）
         with:
           ref: main
           fetch-depth: 0      # IndexNow 要比對「這次推送前」的版本，它不一定在最近兩個提交裡
 
       - name: Deploy to 捕夢網 public_html
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5（拿得到 FTP 密碼的第三方套件，一定要釘 commit；升級時重查新版 commit 再換）
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}

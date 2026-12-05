@@ -23,12 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 取出原始碼
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0（2026-12-05 資安：釘住 commit，不跟著標籤變）
         with:
           ref: main
 
       - name: 安裝 Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '20'
 
@@ -39,12 +39,15 @@ jobs:
       - name: 提交（若有變更）
         id: commit
         if: steps.sync.outputs.changed == 'true'
+        # 2026-12-05 資安稽核 F12：步驟輸出先放進環境變數再用，不直接塞進 shell 指令
+        env:
+          TARGET: ${{ steps.sync.outputs.target }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- '*.html' 'en/*.html' llms.txt
           if git diff --cached --quiet; then echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git commit -m "chore: 名額同步（世貿館借址 → ${{ steps.sync.outputs.target }}）[skip ci]"
+          git commit -m "chore: 名額同步（世貿館借址 → $TARGET）[skip ci]"
           ok=0
           for i in 1 2 3; do
             if git push; then ok=1; break; fi
@@ -60,10 +63,11 @@ jobs:
         if: steps.commit.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           curl -sS -X POST \
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/deploy.yml/dispatches" \
+            "https://api.github.com/repos/$GH_REPO/actions/workflows/deploy.yml/dispatches" \
             -d '{"ref":"main"}'

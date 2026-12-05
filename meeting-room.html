@@ -322,7 +322,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
           <div id="mb_member" style="display:none;font-size:.88rem;line-height:1.55;border:1px solid #bfe3cd;background:#eaf7ee;color:#1a7f37;border-radius:8px;padding:9px 11px;margin-bottom:10px"></div>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <label style="font-size:.85rem;color:#6b5a36">姓名 *<br><input id="mb_name" oninput="mbQuoteSoon()" style="padding:9px 10px;border:1px solid #d8cdb6;border-radius:8px;font-size:.95rem;font-family:inherit"></label>
-            <label style="font-size:.85rem;color:#6b5a36">電話 *<br><input id="mb_phone" type="tel" inputmode="tel" required maxlength="20" placeholder="09XX-XXX-XXX" title="限台灣手機或市話" style="padding:9px 10px;border:1px solid #d8cdb6;border-radius:8px;font-size:.95rem;font-family:inherit"></label>
+            <label style="font-size:.85rem;color:#6b5a36">電話 *<br><input id="mb_phone" type="tel" inputmode="tel" required maxlength="20" placeholder="09XX-XXX-XXX" title="限台灣手機或市話" oninput="mbQuoteSoon()" style="padding:9px 10px;border:1px solid #d8cdb6;border-radius:8px;font-size:.95rem;font-family:inherit"></label>
             <label style="font-size:.85rem;color:#6b5a36">公司名稱<br><input id="mb_company" placeholder="既有客戶請務必填寫" oninput="mbQuoteSoon()" style="padding:9px 10px;border:1px solid #d8cdb6;border-radius:8px;font-size:.95rem;font-family:inherit"></label>
             <label style="font-size:.85rem;color:#6b5a36">Email（選填）<br><input id="mb_email" inputmode="email" style="padding:9px 10px;border:1px solid #d8cdb6;border-radius:8px;font-size:.95rem;font-family:inherit"></label>
           </div>
@@ -519,11 +519,13 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         if(!selDate||selStart==null||!selDur) return;
         var co=$('mb_company').value.trim(), nm=$('mb_name').value.trim();
         var box=$('mb_member'); if(!box) return;
-        if(co.length<2 && nm.length<2){ box.style.display='none'; $('mb_cost').textContent=mbBaseTxt; return; }
+        var ph=$('mb_phone').value.trim();
+        /* 2026-12-05 資安：要填好台灣電話才比對既有客戶（伺服器只在電話與客戶檔相符時回既有客戶價），避免只打名字就能試探是不是客戶 */
+        if((co.length<2 && nm.length<2) || !twPhoneOk(ph)){ ++mbQuoteSeq; box.style.display='none'; $('mb_cost').textContent=mbBaseTxt; return; }
         var seq=++mbQuoteSeq;
         var u=EP+'?quote=1&venue='+encodeURIComponent($('mb_venue').value)+'&date='+selDate
               +'&start='+fmt(selStart)+'&end='+fmt(selStart+selDur*60)
-              +'&company='+encodeURIComponent(co)+'&name='+encodeURIComponent(nm);
+              +'&company='+encodeURIComponent(co)+'&name='+encodeURIComponent(nm)+'&phone='+encodeURIComponent(ph);
         fetch(u).then(function(r){return r.json();}).then(function(j){
           if(seq!==mbQuoteSeq) return;                 // 只採用最後一次的結果
           if(!j||j.error){ box.style.display='none'; return; }
@@ -623,7 +625,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         var base=Math.round(selDur*mbRate(data.venue,selDate,selStart,selStart+selDur*60));
         var co=data.company, nm=data.name;
         $('mb_msg').innerHTML='<span style="color:#9a8c66">'+mbEsc(mpT('checking'))+'</span>';
-        var u=EP+'?quote=1&venue='+encodeURIComponent(data.venue)+'&date='+selDate+'&start='+data.start+'&end='+data.end+'&company='+encodeURIComponent(co)+'&name='+encodeURIComponent(nm);
+        var u=EP+'?quote=1&venue='+encodeURIComponent(data.venue)+'&date='+selDate+'&start='+data.start+'&end='+data.end+'&company='+encodeURIComponent(co)+'&name='+encodeURIComponent(nm)+'&phone='+encodeURIComponent(data.phone);
         fetch(u).then(function(r){return r.json();}).then(function(j){
           $('mb_msg').innerHTML='';
           if(j&&j.member) mbShowPay('member',j.cost||0); else mbShowPay('pay',(j&&j.cost)||base);
