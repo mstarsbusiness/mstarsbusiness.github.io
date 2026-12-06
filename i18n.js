@@ -1443,6 +1443,9 @@ Object.assign(T, { // 2026-12-06 台北借址登記價格比較固定頁（taipe
 ,"加 LINE 詢問":["Ask on LINE", "LINEで問い合わせ"]
 ,"文／辰星商務中心營運長 沈傳堯":["By Shen Chuan-Yao, COO of Morning Stars", "文：辰星ビジネスセンター COO 沈傳堯"]
 });
+Object.assign(T, { // 2026-12-06 會議室預約：已比對到既有客戶（免先付款）時，按鈕改顯示這一句（原本一律「下一步：付款」）
+"下一步：完成預約":["Next: Complete booking", "次へ：予約を完了"]
+});
   /* 有「獨立英文頁」的頁面，按 English 直接前往該頁（不做前端翻譯），
      避免同一內容出現兩個英文版本。清單以中文檔名對應 /en/ 下的檔名。 2026-08-07 */
   var EN_PAGES={'':'/en/index.html','index.html':'/en/index.html','light.html':'/en/index.html','dark.html':'/en/index.html','meeting-room.html':'/en/meeting-room.html','virtual-office.html':'/en/virtual-office.html'};

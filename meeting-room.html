@@ -334,7 +334,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
             <label style="font-size:.85rem;color:#6b5a36">公司名稱<br><input id="mb_company" placeholder="既有客戶請務必填寫" oninput="mbQuoteSoon()" style="padding:9px 10px;border:1px solid #d8cdb6;border-radius:8px;font-size:.95rem;font-family:inherit"></label>
             <label style="font-size:.85rem;color:#6b5a36">Email（選填）<br><input id="mb_email" inputmode="email" style="padding:9px 10px;border:1px solid #d8cdb6;border-radius:8px;font-size:.95rem;font-family:inherit"></label>
           </div>
-          <button type="button" id="mb_submit" style="margin-top:14px;padding:12px 28px;background:#C9A24B;color:#3B2F1E;border:0;border-radius:9px;font-weight:700;cursor:pointer">下一步：付款</button>
+          <button type="button" id="mb_submit" style="margin-top:14px;padding:12px 28px;background:#C9A24B;color:#3B2F1E;border:0;border-radius:9px;font-weight:700;cursor:pointer"><span id="mb_sub_pay">下一步：付款</span><span id="mb_sub_free" style="display:none">下一步：完成預約</span></button>
           <div id="mb_msg" style="margin-top:10px;font-size:.9rem"></div>
           <div id="mb_pay" style="display:none;margin-top:14px;background:#fff;border:1px solid #cfe9d6;border-left:3px solid #06C755;border-radius:8px;padding:12px 14px;font-size:.9rem;line-height:1.75;color:#5A4A34"></div>
         </div>
@@ -541,20 +541,47 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         retry:{zh:'暫時無法確認登入狀態，請稍候再試一次，或加官方 LINE @mstars 由專員協助。',en:'We could not verify your sign-in just now. Please try again shortly, or add our official LINE @mstars for help.',ja:'ただいまログイン状態を確認できません。しばらくしてからもう一度お試しいただくか、公式LINE @mstars までご連絡ください。'},
         login:{zh:'既有客戶請先用上方的「Google 登入」，才能使用贈送時數並直接完成預約（也可以改用官方 LINE @mstars 預約）。不登入將以一般價格計費，並需先付款。',en:'Existing clients: please use “Sign in with Google” above to use your free hours and confirm right away (or book via our official LINE @mstars). Without signing in, the standard rate applies and payment is required first.',ja:'ご契約中のお客様は、上の「Google でログイン」をご利用いただくと、無料時間を使ってそのまま予約を確定できます（公式LINE @mstars からのご予約も可能です）。ログインしない場合は通常料金となり、先にお支払いが必要です。'},
         loadFail:{zh:'Google 登入元件載入不了（可能被瀏覽器或外掛擋下）。既有客戶請改用官方 LINE @mstars 預約。',en:'The Google sign-in button could not be loaded (it may be blocked by your browser or an extension). Existing clients: please book via our official LINE @mstars.',ja:'Google ログインのボタンを読み込めませんでした（ブラウザや拡張機能によりブロックされている可能性があります）。ご契約中のお客様は公式LINE @mstars からご予約ください。'},
-        needPick:{zh:'請先選擇這次要用哪一家公司。',en:'Please choose which company this booking is for first.',ja:'先に今回ご利用の会社をお選びください。'}
+        needPick:{zh:'請先選擇這次要用哪一家公司。',en:'Please choose which company this booking is for first.',ja:'先に今回ご利用の会社をお選びください。'},
+        /* 2026-12-06 App 內建瀏覽器（LINE／Facebook／Instagram…）：Google 不允許在 App 內登入，改顯示這幾句 */
+        inLine:{zh:'您目前是在 LINE 裡開啟本頁，Google 不允許在 LINE 裡登入。請按下方「用瀏覽器開啟」，再用 Google 登入；也可以直接在官方 LINE @mstars 預約。',en:'You opened this page inside LINE, where Google does not allow sign-in. Tap “Open in browser” below and then sign in with Google, or simply book via our official LINE @mstars.',ja:'このページは LINE アプリ内で開かれています。LINE 内では Google ログインができません。下の「ブラウザで開く」をタップしてからログインするか、公式LINE @mstars からご予約ください。'},
+        inMeta:{zh:'您目前是在 Facebook／Instagram 裡開啟本頁，Google 不允許在 App 內登入。請按右上角的「⋯」選「在瀏覽器中開啟」，再用 Google 登入；也可以改用官方 LINE @mstars 預約。',en:'You opened this page inside Facebook/Instagram, where Google does not allow sign-in. Tap “⋯” at the top right, choose “Open in browser”, then sign in with Google, or book via our official LINE @mstars.',ja:'このページは Facebook／Instagram アプリ内で開かれています。アプリ内では Google ログインができません。右上の「⋯」から「ブラウザで開く」を選んでからログインするか、公式LINE @mstars からご予約ください。'},
+        inApp:{zh:'您目前是在 App 裡開啟本頁，Google 不允許在 App 內登入。請改用手機瀏覽器（Safari 或 Chrome）開啟本頁，再用 Google 登入；也可以改用官方 LINE @mstars 預約。',en:'You opened this page inside an app, where Google does not allow sign-in. Please open this page in your phone’s browser (Safari or Chrome) and sign in with Google, or book via our official LINE @mstars.',ja:'このページはアプリ内で開かれています。アプリ内では Google ログインができません。スマートフォンのブラウザ（Safari または Chrome）で開いてからログインするか、公式LINE @mstars からご予約ください。'},
+        openExt:{zh:'用瀏覽器開啟',en:'Open in browser',ja:'ブラウザで開く'},
+        loginApp:{zh:'既有客戶請照上方說明改用瀏覽器開啟本頁、再用 Google 登入，才能使用贈送時數並直接完成預約（也可以改用官方 LINE @mstars 預約）。不登入將以一般價格計費，並需先付款。',en:'Existing clients: please open this page in your browser as described above and sign in with Google to use your free hours and confirm right away (or book via our official LINE @mstars). Without signing in, the standard rate applies and payment is required first.',ja:'ご契約中のお客様は、上の案内に沿ってブラウザでこのページを開き Google でログインすると、無料時間を使ってそのまま予約を確定できます（公式LINE @mstars からのご予約も可能です）。ログインしない場合は通常料金となり、先にお支払いが必要です。'}
       };
+      /* 2026-12-06 App 內建瀏覽器偵測：Google 不讓 App 內嵌的瀏覽器登入（會跳「403 disallowed_useragent」錯誤頁）。
+         line＝LINE（可用 openExternalBrowser=1 叫 LINE 改用手機瀏覽器開）｜meta＝Facebook／Instagram／Messenger｜app＝其他 App（Android WebView、微信）｜''＝一般瀏覽器。
+         實測用：網址加 ?ginapp=1＝不偵測、照常顯示 Google 鈕（拿來確認 App 裡到底會不會被擋）。 */
+      var mbInApp=(function(){
+        if(/[?&]ginapp=1(?:&|$)/.test(location.search)) return '';
+        var ua=navigator.userAgent||'';
+        if(/\bLine\/\d/.test(ua)) return 'line';
+        if(/FBAN|FBAV|FB_IAB|FBIOS|Instagram/.test(ua)) return 'meta';
+        if(/; wv\)|MicroMessenger/.test(ua)) return 'app';
+        return '';
+      })();
+      function mbExtUrl(){ var u=location.href.split('#')[0]; return u+(u.indexOf('?')>=0?'&':'?')+'openExternalBrowser=1#mbCal'; }
+      /* 2026-12-06 比對到既有客戶（免先付款）＝按鈕寫「下一步：完成預約」；其餘一律「下一步：付款」。兩句都是頁面上的固定文字，切換語言由字典翻 */
+      function mbSubLabel(member){ var a=$('mb_sub_pay'), b=$('mb_sub_free'); if(!a||!b) return; a.style.display=member?'none':''; b.style.display=member?'':'none'; }
       function mgT(k){return (MG[k]&&MG[k][mbL()])||MG[k].zh;}
       var mbG=null, mbGOn=false, mbGReady=false, mbGFailed=false, mbGTok='', mbGExp=0, mbGMail='', mbGPick=0, mbGBtnLang='', mbPayVia='';
       function mbGDrop(){ mbGTok=''; mbGMail=''; mbGExp=0; mbGPick=0; }
       function mbGTokOk(){ if(mbGTok&&Date.now()<mbGExp-30000) return true; if(mbGTok){ mbGDrop(); mbGRender(); } return false; }
       function mbGMask(e){ var s=String(e||''), i=s.indexOf('@'); return i>0?(s.slice(0,2)+'***'+s.slice(i)):''; }
-      function mbGExpired(){ mbGDrop(); mbGRender(); mbGBox('expired'); if($('mb_cost')) $('mb_cost').textContent=mbBaseTxt; $('mb_pay').style.display='none'; }   // 登入過期：畫面退回還沒登入的樣子（費用列不可還掛著「免費」）
-      function mbGBox(key){ var box=$('mb_member'); if(!box) return; box.textContent=mgT(key); box.style.background='#fdf6e3'; box.style.borderColor='#ecd9b0'; box.style.color='#8a6d1a'; box.style.display='block'; }
+      function mbGExpired(){ mbGDrop(); mbGRender(); mbGBox('expired'); mbSubLabel(false); if($('mb_cost')) $('mb_cost').textContent=mbBaseTxt; $('mb_pay').style.display='none'; }   // 登入過期：畫面退回還沒登入的樣子（費用列不可還掛著「免費」）
+      function mbGBox(key){ var box=$('mb_member'); if(!box) return; if(key==='login'&&mbInApp) key='loginApp'; box.textContent=mgT(key); box.style.background='#fdf6e3'; box.style.borderColor='#ecd9b0'; box.style.color='#8a6d1a'; box.style.display='block'; }
       function mbGRender(){
         var wrap=$('mb_g'); if(!wrap||!mbGOn) return;
         wrap.style.display='block';
         $('mb_gtitle').textContent=mgT('title'); $('mb_gdesc').textContent=mgT('desc'); $('mb_gnote').textContent=mgT('note');
         var btn=$('mb_gbtn'), st=$('mb_gstat');
+        if(mbInApp){   // App 內建瀏覽器：不放 Google 鈕（按了只會看到 Google 的錯誤頁），改說明怎麼用瀏覽器開
+          btn.style.display='none'; st.style.display='block'; st.style.color='#8a6d1a';
+          st.innerHTML=mbEsc(mgT(mbInApp==='line'?'inLine':(mbInApp==='meta'?'inMeta':'inApp')))
+            +(mbInApp==='line'?('<br><a data-ext="1" style="display:inline-block;margin-top:8px;padding:9px 16px;background:#06C755;color:#fff;border-radius:8px;font-weight:700;text-decoration:none">'+mbEsc(mgT('openExt'))+'</a>'):'');
+          var ex=st.querySelector('[data-ext]'); if(ex) ex.href=mbExtUrl();   // 網址另外設（跟 LINE Pay 連結 mbLinks 同做法）
+          return;
+        }
         if(mbGFailed){ btn.style.display='none'; st.style.display='block'; st.style.color='#8a6d1a'; st.textContent=mgT('loadFail'); return; }
         if(mbGTok){
           btn.style.display='none'; st.style.display='block'; st.style.color='#1a7f37';
@@ -588,6 +615,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         if(cfg.mode!=='live'&&!(cfg.mode==='test'&&/[?&]glogin=1(?:&|$)/.test(location.search))) return;   // 試行期間要網址帶 ?glogin=1
         if(!$('mb_g')) return;
         mbG=cfg; mbGOn=true;
+        if(mbInApp){ mbGRender(); return; }   // App 內建瀏覽器：不載入 Google 登入元件，只顯示說明（報價照樣走 POST，伺服器的「請先登入」提示照常）
         var start=function(){ try{ google.accounts.id.initialize({client_id:cfg.clientId,callback:mbGCred,auto_select:false,cancel_on_tap_outside:true}); mbGReady=true; }catch(e){ mbGFailed=true; } mbGRender(); };
         if(window.google&&google.accounts&&google.accounts.id){ start(); return; }
         var s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client'; s.async=true;
@@ -611,16 +639,17 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         var ph=$('mb_phone').value.trim();
         var signed=mbGOn&&mbGTokOk();   // 已用 Google 登入＝不必先填公司與電話就能報價
         /* 2026-12-05 資安：要填好台灣電話才比對既有客戶（伺服器只在電話與客戶檔相符時回既有客戶價），避免只打名字就能試探是不是客戶 */
-        if(!signed && ((co.length<2 && nm.length<2) || !twPhoneOk(ph))){ ++mbQuoteSeq; box.style.display='none'; $('mb_cost').textContent=mbBaseTxt; return; }
+        if(!signed && ((co.length<2 && nm.length<2) || !twPhoneOk(ph))){ ++mbQuoteSeq; box.style.display='none'; $('mb_cost').textContent=mbBaseTxt; mbSubLabel(false); return; }
         var seq=++mbQuoteSeq;
         mbQuoteCall({venue:$('mb_venue').value,date:selDate,start:fmt(selStart),end:fmt(selStart+selDur*60),company:co,name:nm,phone:ph}).then(function(j){
           if(seq!==mbQuoteSeq) return;                 // 只採用最後一次的結果
-          if(!j||j.error){ box.style.display='none'; return; }
+          if(!j||j.error){ box.style.display='none'; mbSubLabel(false); return; }
           mbQuoteShow(j);
-        }).catch(function(){ box.style.display='none'; });
+        }).catch(function(){ box.style.display='none'; mbSubLabel(false); });
       }
       function mbQuoteShow(j){
         var box=$('mb_member'); if(!box) return;
+        mbSubLabel(!!j.member);   // 2026-12-06：對到既有客戶＝按鈕改「下一步：完成預約」（不再寫「付款」）
         if(j.member){
           var who=j.custName?('【'+mbEsc(j.custName)+'】'):'您的公司';
           var msg;
@@ -910,7 +939,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
   <a class="primary" href="https://line.me/R/ti/p/@mstars" target="_blank" rel="noopener">LINE</a>
   <a href="#booking-wtc">預約</a>
 </div>
-<script src="i18n-boot.js?v=2026120602" data-full="i18n.js?v=2026120602"></script>
+<script src="i18n-boot.js?v=2026120603" data-full="i18n.js?v=2026120603"></script>
 <script defer src="chat-widget.js?v=20261206"></script>
 <script src="assets/ms-track.js?v=20261206" defer></script>
 <script src="assets/meeting-attribution.js?v=20261202" defer></script>
