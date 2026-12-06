@@ -160,7 +160,8 @@ function postPage(post, allPosts) {
     dateModified: isoDate(post.updated || post.date),
     inLanguage: 'zh-Hant',
     mainEntityOfPage: canonicalUrl,
-    author: { '@type': 'Organization', name: BRAND, url: `${SITE}/` },
+    /* 2026-12-06 老闆：文章與報告以「辰星商務中心營運長 沈傳堯」署名（取代 10/28「作者寫公司名」）；作者頁＝/author.html */
+    author: { '@type': 'Person', '@id': `${SITE}/author.html#shen`, name: '沈傳堯', jobTitle: '營運長', url: `${SITE}/author.html`, worksFor: { '@id': `${SITE}/#brand` } },
     publisher: { '@type': 'Organization', name: BRAND, logo: { '@type': 'ImageObject', url: `${SITE}/images/logo-dark.png` } }
   };
 
@@ -173,7 +174,7 @@ function postPage(post, allPosts) {
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonicalUrl)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta name="author" content="${BRAND}">
+<meta name="author" content="沈傳堯（辰星商務中心營運長）">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(post.title)}｜辰星商務中心 Journal">
 <meta property="og:description" content="${esc(description)}">
@@ -208,7 +209,7 @@ ${header('../')}
           <span>${esc(displayDate(post.date))}</span>
           ${post.updated ? `<span>更新 ${esc(displayDate(post.updated))}</span>` : ''}
           <span>${readingMinutes(post.body)} 分鐘閱讀</span>
-          <span>辰星商務中心</span>
+          <span><a href="../author.html">文／辰星商務中心營運長 沈傳堯</a></span>
         </div>
         <p class="article-summary">${esc(description)}</p>
         ${canonicalUrl !== url ? `<p class="article-summary">📌 這個主題的完整、最新說明：<a href="${esc(canonicalUrl)}">${esc(post.canonicalText || '前往完整說明')} →</a></p>` : ''}
@@ -222,7 +223,7 @@ ${header('../')}
           <div class="related">
             <a href="../virtual-office.html">台北借址登記方案 →</a>
             <a href="../office-guide.html">比較辦公方案</a>
-            <a href="../index.html#contact">預約參觀</a>
+            <a href="../waitlist.html">登記候補</a>
           </div>
         </div>
       </article>
@@ -232,8 +233,8 @@ ${header('../')}
 </main>
 ${footer('../')}
 ${mobileContactBar('../')}
-<script src="../i18n-boot.js?v=2026113001" data-full="../i18n.js?v=2026113001"></script>
-<script src="../assets/ms-track.js?v=20261007" defer></script>
+<script src="../i18n-boot.js?v=2026120601" data-full="../i18n.js?v=2026120601"></script>
+<script src="../assets/ms-track.js?v=20261206" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
 </html>`;
@@ -358,8 +359,8 @@ ${header('')}
 </script>
 ${footer('')}
 ${mobileContactBar('')}
-<script src="i18n-boot.js?v=2026113001" data-full="i18n.js?v=2026113001"></script>
-<script src="assets/ms-track.js?v=20261007" defer></script>
+<script src="i18n-boot.js?v=2026120601" data-full="i18n.js?v=2026120601"></script>
+<script src="assets/ms-track.js?v=20261206" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
 </html>`;
@@ -397,6 +398,8 @@ function sitemap(posts) {
     ['/mail-handling.html', '.8', 'monthly'],        // AI 事實頁（2026-08-22 新增）
     ['/company-setup.html', '.8', 'monthly'],       // 公司設立一站式（2026-08-26 新增）
     ['/waitlist.html', '.7', 'monthly'],            // 候補登記（2026-11-23 新增；名額額滿期間接住流量）
+    ['/taipei-registered-address-prices.html', '.8', 'monthly'],   // 2026-12-06 台北借址登記 12 家價格比較（固定網址、每月重查；09.11 舊文併入）
+    ['/author.html', '.5', 'yearly'],               // 2026-12-06 作者介紹（營運長 沈傳堯）
     ['/en/index.html', '.9', 'monthly'],             // 英文首頁（2026-08-22 新增）
     ['/en/virtual-office.html', '.8', 'monthly'],   // 英文版（2026-08-07 新增，供英文搜尋流量）
     ['/en/meeting-room.html', '.8', 'monthly'],

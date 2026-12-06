@@ -24,6 +24,7 @@ const PAGES = [
   // 2026-11-03 補：這五頁原本沒列入，日文覆蓋率只有三成都沒被發現
   'wtc.html', 'xinyi.html', 'meeting-room-price.html', 'mail-handling.html', 'company-setup.html',
   'waitlist.html',   // 2026-11-23 候補登記頁
+  'taipei-registered-address-prices.html', 'author.html',   // 2026-12-06 價格比較固定頁、作者介紹
 ];
 
 /* 不需要翻譯的：專有名詞與使用者原文 */

@@ -9,6 +9,9 @@
  * 事件名（GA4 後台「關鍵事件」用這些名字標）：
  *   phone_click / line_click / messenger_click / map_click /
  *   form_submit（首頁諮詢表單）/ booking_submit（會議室預約）
+ *   waitlist_click（2026-12-06：點「登記候補」——往 waitlist.html 的連結＝step:page、
+ *     候補頁預填「我想登記候補」的 LINE 鈕＝step:line，後者同時也算 line_click）
+ *   chat_open / chat_message / chat_handoff（2026-12-06：官網 AI 客服，由 chat-widget.js 呼叫 msTrack 送出）
  * ⚠️ 純追蹤、零視覺變動；掛載方式＝各頁 </body> 前一行 <script defer>。
  *    新增客戶頁時記得一起掛（貼文頁由 build-journal.js 樣板自動帶）。
  * ============================================================= */
@@ -41,6 +44,11 @@
     else if (/(?:^|\/\/)(?:line\.me|lin\.ee|liff\.line\.me)\//i.test(h)) name = 'line_click';
     else if (/(?:^|\/\/)(?:m\.me|www\.messenger\.com)\//i.test(h)) name = 'messenger_click';
     else if (/maps\.app\.goo\.gl|goo\.gl\/maps|google\.[a-z.]+\/maps/i.test(h)) name = 'map_click';
+    // 登記候補（2026-12-06）：預填文字含「登記候補」的 LINE 鈕，或往 waitlist.html 的連結
+    var wl = '';
+    if (name === 'line_click' && /%E7%99%BB%E8%A8%98%E5%80%99%E8%A3%9C|登記候補/.test(h)) wl = 'line';
+    else if (!name && /\/waitlist\.html(?:[?#]|$)/i.test(h) && !/\/waitlist\.html$/i.test(location.pathname)) wl = 'page';
+    if (wl) track('waitlist_click', { step: wl, page_path: location.pathname });
     if (!name) return;
     track(name, {
       link_url: h.slice(0, 100),

@@ -237,7 +237,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
   <section class="seg-ivory"><div class="wrap">
     <p class="answer-lead"><strong>快速答案：</strong>辰星會議室每小時 NT$400，離峰（週六、週日與國定假日全天，以及平日 12:00 前）每小時 NT$300。世貿館近捷運台北 101／世貿站，每天 09:00–21:00 開放、週末也能預約；信義館近捷運六張犁站，限上班日 10:00–18:00。每次 1–3 小時，外部客戶可直接線上預約。</p>
     <p class="answer-lead">👥 容納人數：兩館會議室每間皆可容納 6 至 8 人，適合小型商務會議、面試、顧問諮詢與一對一洽談；如需 10 人以上場地，建議另尋較大型會議空間。</p>
-    <p class="answer-lead"><strong>🕐 離峰優惠：</strong>週六、週日與國定假日全天，以及平日 12:00 前，每小時只要 NT$300；世貿館平日 18:00–21:00 同樣適用。假日與晚間僅世貿館開放（每日 09:00–21:00），信義館因大樓門禁不開放預約。另有離峰套票 10 小時 NT$2,800（限離峰時段使用、預繳制、購買日起 3 個月內有效，請洽現場專員）。</p>
+    <p class="answer-lead"><strong>🕐 離峰優惠：</strong>週六、週日與國定假日全天，以及平日 12:00 前，每小時只要 NT$300；世貿館平日 18:00–21:00 同樣適用。假日與晚間僅世貿館開放（每日 09:00–21:00），信義館因大樓門禁不開放預約。另有離峰套票 10 小時 NT$2,800（平均每小時 NT$280；限離峰時段使用、預繳制、購買日起 3 個月內有效，請洽現場專員）。</p>
     <p class="answer-lead"><a href="meeting-room-price.html">💰 會議室費用與計費規則完整說明 →</a></p>
     <h2 class="sec">兩館會議室比較</h2>
     <div class="tbl-wrap" style="overflow-x:auto"><table class="cmp" style="width:100%;border-collapse:collapse;margin:8px 0 10px"><thead><tr><th>項目</th><th>世貿館</th><th>信義館</th></tr></thead><tbody><tr><th scope="row">最近捷運站</th><td>台北 101／世貿站，步行 5 分鐘</td><td>六張犁站，步行 6 分鐘</td></tr><tr><th scope="row">容納人數</th><td>6–8 人</td><td>6–8 人</td></tr><tr><th scope="row">開放時段</th><td>每天 09:00–21:00</td><td>上班日 10:00–18:00</td></tr><tr><th scope="row">週末與國定假日</th><td>可預約，全天離峰價</td><td>不開放（大樓門禁）</td></tr><tr><th scope="row">價格</th><td>每小時 400 元，離峰 300 元</td><td>每小時 400 元，離峰 300 元</td></tr><tr><th scope="row">設備</th><td>75 吋電視＋HDMI 轉接頭，玻璃牆可用白板筆書寫</td><td>無顯示設備</td></tr><tr><th scope="row">空間</th><td>獨立會議室</td><td>開放式空間，接待外賓建議選世貿館</td></tr></tbody></table></div>
@@ -319,6 +319,14 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         <div id="mb_durRow" style="display:none;margin-top:4px;font-size:.9rem;color:#6b5a36">時長：<span id="mb_durs"></span></div>
         <div id="mb_form" style="display:none;margin-top:12px;background:#faf6ee;border:1px solid #ecdfc4;border-radius:10px;padding:14px">
           <div id="mb_cost" style="font-weight:700;color:#C9A24B;margin-bottom:10px"></div>
+          <div id="mb_g" style="display:none;border:1px solid #e3d6b8;background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:.88rem;line-height:1.6;color:#5A4A34">
+            <div id="mb_gtitle" style="font-weight:700;color:#3B2F1E"></div>
+            <div id="mb_gdesc" style="margin:2px 0 8px"></div>
+            <div id="mb_gbtn" style="min-height:44px"></div>
+            <div id="mb_gstat" style="display:none;margin-top:4px"></div>
+            <div id="mb_gpick" style="display:none;margin-top:8px"></div>
+            <div id="mb_gnote" style="margin-top:6px;font-size:.78rem;color:#9a8c66"></div>
+          </div>
           <div id="mb_member" style="display:none;font-size:.88rem;line-height:1.55;border:1px solid #bfe3cd;background:#eaf7ee;color:#1a7f37;border-radius:8px;padding:9px 11px;margin-bottom:10px"></div>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <label style="font-size:.85rem;color:#6b5a36">姓名 *<br><input id="mb_name" oninput="mbQuoteSoon()" style="padding:9px 10px;border:1px solid #d8cdb6;border-radius:8px;font-size:.95rem;font-family:inherit"></label>
@@ -399,7 +407,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         $('mb_grid').innerHTML='<div style="padding:20px;text-align:center;color:#9a8c66">'+mbT('loading')+'</div>';
         $('mb_day').style.display='none';
         fetch(EP+'?venue='+encodeURIComponent($('mb_venue').value)+'&month='+ym).then(function(r){return r.json();}).then(function(j){
-          setSrvTime(j); monthData=(j&&j.bookings)||[]; renderGrid();
+          setSrvTime(j); if(j&&j.google) mbGInit(j.google); monthData=(j&&j.bookings)||[]; renderGrid();
         }).catch(function(){$('mb_grid').innerHTML='<div style="padding:20px;text-align:center;color:#c0392b">'+mbT('loadFail')+'</div>';});
       }
       function dayHasBk(ds){return monthData.some(function(b){return b.date===ds;});}
@@ -502,6 +510,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         mbBaseTxt=selDate+' '+fmt(selStart)+'–'+fmt(selStart+d*60)+mbT('total')+d+mbT('totalHr')+(d*_r)+(_r===300?mbT('offpeak'):'');
         $('mb_cost').textContent=mbBaseTxt;
         $('mb_form').style.display='block'; $('mb_pay').style.display='none'; $('mb_pay').innerHTML=''; $('mb_msg').innerHTML='';
+        mbGRender();
         mbQuoteSoon();
       }
       $('mb_prev').onclick=function(){view.setMonth(view.getMonth()-1);loadMonth();};
@@ -515,39 +524,127 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         clearTimeout(mbQuoteTimer);
         mbQuoteTimer=setTimeout(mbQuote,500);
       };
+      /* ── 2026-12-06 Google 登入（老闆：官網會員預約要用 Google 登入，並驗證留存在我們系統中的 Email）──────
+         · 伺服器在月曆回應帶 google:{clientId,mode} 才會啟用；沒帶（功能還沒開）＝這一段完全不動作，報價照舊走 GET。
+         · mode=test（試行）：網址要帶 ?glogin=1 才顯示登入鈕；mode=live：所有人都看得到。
+         · Google 發的身分憑證只放在 mbGTok 這個變數：不存瀏覽器、不接在網址上；約一小時到期，到期請客戶再登入一次。
+         · 真正的驗證在伺服器（meeting-book.js＋lib/googleid.js）；這裡解開憑證只是為了顯示「已登入：哪個信箱」。 */
+      var MG={
+        title:{zh:'既有客戶（進駐／設址）請先用 Google 登入',en:'Existing clients: sign in with Google first',ja:'ご契約中のお客様は、先に Google でログインしてください'},
+        desc:{zh:'請用「留在我們這裡的 Email」所屬的 Google 帳號登入，就能使用每月贈送時數、直接完成預約。不是客戶不用登入，直接填寫下方資料即可。',en:'Sign in with the Google account for the email address we have on file to use your monthly free hours and confirm your booking right away. Not a client? No sign-in needed — just fill in the form below.',ja:'当センターにご登録のメールアドレスの Google アカウントでログインすると、毎月の無料時間を使ってそのまま予約を確定できます。ご契約のない方はログイン不要です。下のフォームにご記入ください。'},
+        note:{zh:'登入時我們只會收到您 Google 帳號的 Email 與名稱，用來核對是否為既有客戶；不會取得密碼，也不會讀取您的信件或其他 Google 資料。',en:'When you sign in we only receive the email address and name of your Google account, to check whether you are an existing client. We never see your password and cannot read your mail or any other Google data.',ja:'ログイン時に当センターが受け取るのは Google アカウントのメールアドレスとお名前のみで、ご契約の確認に使用します。パスワードを取得することはなく、メールやその他の Google データを読み取ることもありません。'},
+        signed:{zh:'已用 Google 登入：',en:'Signed in with Google: ',ja:'Google でログイン中：'},
+        other:{zh:'換一個帳號',en:'Use another account',ja:'別のアカウントを使う'},
+        nomatch:{zh:'這個 Google 帳號的 Email 不在我們的客戶資料裡。既有客戶請加官方 LINE @mstars 預約（專員可以把這個 Email 補進您的客戶資料，下次就能直接登入）；不是客戶可直接依一般價格預約。',en:'The email of this Google account is not in our client records. Existing clients: please book via our official LINE @mstars (our staff can add this email to your record so you can sign in next time). Otherwise you can simply book at the standard rate.',ja:'この Google アカウントのメールアドレスは当センターのお客様情報に登録がありません。ご契約中のお客様は公式LINE @mstars からご予約ください（担当者がこのメールアドレスを登録すれば、次回からログインできます）。ご契約のない方は通常料金でそのままご予約いただけます。'},
+        choose:{zh:'這個 Email 登記在多家公司，請選擇這次要用哪一家：',en:'This email is on file for more than one company. Please choose which one this booking is for:',ja:'このメールアドレスは複数の会社に登録されています。今回ご利用の会社をお選びください：'},
+        expired:{zh:'Google 登入已過期，請再登入一次。',en:'Your Google sign-in has expired. Please sign in again.',ja:'Google ログインの有効期限が切れました。もう一度ログインしてください。'},
+        retry:{zh:'暫時無法確認登入狀態，請稍候再試一次，或加官方 LINE @mstars 由專員協助。',en:'We could not verify your sign-in just now. Please try again shortly, or add our official LINE @mstars for help.',ja:'ただいまログイン状態を確認できません。しばらくしてからもう一度お試しいただくか、公式LINE @mstars までご連絡ください。'},
+        login:{zh:'既有客戶請先用上方的「Google 登入」，才能使用贈送時數並直接完成預約（也可以改用官方 LINE @mstars 預約）。不登入將以一般價格計費，並需先付款。',en:'Existing clients: please use “Sign in with Google” above to use your free hours and confirm right away (or book via our official LINE @mstars). Without signing in, the standard rate applies and payment is required first.',ja:'ご契約中のお客様は、上の「Google でログイン」をご利用いただくと、無料時間を使ってそのまま予約を確定できます（公式LINE @mstars からのご予約も可能です）。ログインしない場合は通常料金となり、先にお支払いが必要です。'},
+        loadFail:{zh:'Google 登入元件載入不了（可能被瀏覽器或外掛擋下）。既有客戶請改用官方 LINE @mstars 預約。',en:'The Google sign-in button could not be loaded (it may be blocked by your browser or an extension). Existing clients: please book via our official LINE @mstars.',ja:'Google ログインのボタンを読み込めませんでした（ブラウザや拡張機能によりブロックされている可能性があります）。ご契約中のお客様は公式LINE @mstars からご予約ください。'},
+        needPick:{zh:'請先選擇這次要用哪一家公司。',en:'Please choose which company this booking is for first.',ja:'先に今回ご利用の会社をお選びください。'}
+      };
+      function mgT(k){return (MG[k]&&MG[k][mbL()])||MG[k].zh;}
+      var mbG=null, mbGOn=false, mbGReady=false, mbGFailed=false, mbGTok='', mbGExp=0, mbGMail='', mbGPick=0, mbGBtnLang='', mbPayVia='';
+      function mbGDrop(){ mbGTok=''; mbGMail=''; mbGExp=0; mbGPick=0; }
+      function mbGTokOk(){ if(mbGTok&&Date.now()<mbGExp-30000) return true; if(mbGTok){ mbGDrop(); mbGRender(); } return false; }
+      function mbGMask(e){ var s=String(e||''), i=s.indexOf('@'); return i>0?(s.slice(0,2)+'***'+s.slice(i)):''; }
+      function mbGExpired(){ mbGDrop(); mbGRender(); mbGBox('expired'); if($('mb_cost')) $('mb_cost').textContent=mbBaseTxt; $('mb_pay').style.display='none'; }   // 登入過期：畫面退回還沒登入的樣子（費用列不可還掛著「免費」）
+      function mbGBox(key){ var box=$('mb_member'); if(!box) return; box.textContent=mgT(key); box.style.background='#fdf6e3'; box.style.borderColor='#ecd9b0'; box.style.color='#8a6d1a'; box.style.display='block'; }
+      function mbGRender(){
+        var wrap=$('mb_g'); if(!wrap||!mbGOn) return;
+        wrap.style.display='block';
+        $('mb_gtitle').textContent=mgT('title'); $('mb_gdesc').textContent=mgT('desc'); $('mb_gnote').textContent=mgT('note');
+        var btn=$('mb_gbtn'), st=$('mb_gstat');
+        if(mbGFailed){ btn.style.display='none'; st.style.display='block'; st.style.color='#8a6d1a'; st.textContent=mgT('loadFail'); return; }
+        if(mbGTok){
+          btn.style.display='none'; st.style.display='block'; st.style.color='#1a7f37';
+          st.innerHTML='✅ '+mbEsc(mgT('signed'))+'<b>'+mbEsc(mbGMask(mbGMail))+'</b>　<a href="#" id="mb_gout" style="color:#8a6d1a;text-decoration:underline">'+mbEsc(mgT('other'))+'</a>';
+          $('mb_gout').onclick=function(ev){ ev.preventDefault(); mbGSignOut(); };
+        } else {
+          st.style.display='none'; st.innerHTML=''; $('mb_gpick').style.display='none'; $('mb_gpick').innerHTML=''; btn.style.display='block';
+          if(mbGReady&&$('mb_form').style.display!=='none'&&mbGBtnLang!==mbL()){
+            try{ btn.innerHTML=''; google.accounts.id.renderButton(btn,{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'rectangular',logo_alignment:'left',locale:(mbL()==='zh'?'zh-TW':mbL())}); mbGBtnLang=mbL(); }
+            catch(e){ mbGFailed=true; mbGRender(); }
+          }
+        }
+      }
+      function mbGSignOut(){ mbGDrop(); try{ google.accounts.id.disableAutoSelect(); }catch(e){} $('mb_msg').innerHTML=''; $('mb_pay').style.display='none'; $('mb_pay').innerHTML=''; mbGRender(); mbQuote(); }
+      function mbGCred(resp){
+        var tk=resp&&resp.credential; if(!tk||typeof tk!=='string') return;
+        var p={}; try{ var s=tk.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; p=JSON.parse(decodeURIComponent(escape(atob(s))))||{}; }catch(e){ p={}; }
+        mbGTok=tk; mbGMail=String(p.email||''); mbGExp=((+p.exp||0)*1000)||(Date.now()+50*60000); mbGPick=0;
+        $('mb_msg').innerHTML=''; $('mb_pay').style.display='none'; $('mb_pay').innerHTML='';
+        mbGRender(); mbQuote();
+      }
+      function mbGChoose(list){
+        var el=$('mb_gpick'); if(!el) return;
+        var h='<div style="margin-bottom:6px;color:#8a6d1a">'+mbEsc(mgT('choose'))+'</div>';
+        (list||[]).slice(0,8).forEach(function(c){ h+='<button type="button" data-id="'+mbEsc(c.id)+'" style="display:block;width:100%;text-align:left;margin:0 0 6px;padding:9px 12px;border:1px solid #C9A24B;border-radius:8px;background:#fff;color:#3B2F1E;cursor:pointer;font-family:inherit;font-size:.92rem">'+mbEsc(c.name)+'</button>'; });
+        el.innerHTML=h; el.style.display='block';
+        [].slice.call(el.querySelectorAll('button')).forEach(function(b){ b.onclick=function(){ mbGPick=+b.getAttribute('data-id')||0; el.style.display='none'; el.innerHTML=''; $('mb_msg').innerHTML=''; mbQuote(); }; });
+      }
+      function mbGInit(cfg){
+        if(mbG||!cfg||typeof cfg.clientId!=='string'||!/\.apps\.googleusercontent\.com$/.test(cfg.clientId)) return;
+        if(cfg.mode!=='live'&&!(cfg.mode==='test'&&/[?&]glogin=1(?:&|$)/.test(location.search))) return;   // 試行期間要網址帶 ?glogin=1
+        if(!$('mb_g')) return;
+        mbG=cfg; mbGOn=true;
+        var start=function(){ try{ google.accounts.id.initialize({client_id:cfg.clientId,callback:mbGCred,auto_select:false,cancel_on_tap_outside:true}); mbGReady=true; }catch(e){ mbGFailed=true; } mbGRender(); };
+        if(window.google&&google.accounts&&google.accounts.id){ start(); return; }
+        var s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client'; s.async=true;
+        s.onload=start; s.onerror=function(){ mbGFailed=true; mbGRender(); };
+        document.head.appendChild(s); mbGRender();
+      }
+      /* 報價只有這一支在打：Google 登入有開＝POST（憑證放內文）；沒開＝照舊 GET */
+      function mbQuoteCall(d){
+        if(mbGOn){
+          var body={quote:true,venue:d.venue,date:d.date,start:d.start,end:d.end,company:d.company,name:d.name,phone:d.phone};
+          if(mbGTokOk()){ body.idToken=mbGTok; if(mbGPick) body.pick=mbGPick; }
+          return fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();});
+        }
+        var u=EP+'?quote=1&venue='+encodeURIComponent(d.venue)+'&date='+d.date+'&start='+d.start+'&end='+d.end+'&company='+encodeURIComponent(d.company)+'&name='+encodeURIComponent(d.name)+'&phone='+encodeURIComponent(d.phone);
+        return fetch(u).then(function(r){return r.json();});
+      }
       function mbQuote(){
         if(!selDate||selStart==null||!selDur) return;
         var co=$('mb_company').value.trim(), nm=$('mb_name').value.trim();
         var box=$('mb_member'); if(!box) return;
         var ph=$('mb_phone').value.trim();
+        var signed=mbGOn&&mbGTokOk();   // 已用 Google 登入＝不必先填公司與電話就能報價
         /* 2026-12-05 資安：要填好台灣電話才比對既有客戶（伺服器只在電話與客戶檔相符時回既有客戶價），避免只打名字就能試探是不是客戶 */
-        if((co.length<2 && nm.length<2) || !twPhoneOk(ph)){ ++mbQuoteSeq; box.style.display='none'; $('mb_cost').textContent=mbBaseTxt; return; }
+        if(!signed && ((co.length<2 && nm.length<2) || !twPhoneOk(ph))){ ++mbQuoteSeq; box.style.display='none'; $('mb_cost').textContent=mbBaseTxt; return; }
         var seq=++mbQuoteSeq;
-        var u=EP+'?quote=1&venue='+encodeURIComponent($('mb_venue').value)+'&date='+selDate
-              +'&start='+fmt(selStart)+'&end='+fmt(selStart+selDur*60)
-              +'&company='+encodeURIComponent(co)+'&name='+encodeURIComponent(nm)+'&phone='+encodeURIComponent(ph);
-        fetch(u).then(function(r){return r.json();}).then(function(j){
+        mbQuoteCall({venue:$('mb_venue').value,date:selDate,start:fmt(selStart),end:fmt(selStart+selDur*60),company:co,name:nm,phone:ph}).then(function(j){
           if(seq!==mbQuoteSeq) return;                 // 只採用最後一次的結果
           if(!j||j.error){ box.style.display='none'; return; }
-          if(j.member){
-            var who=j.custName?('【'+j.custName+'】'):'您的公司';
-            var msg;
-            if(j.note==='office') msg='✅ 已比對到既有客戶 '+who+'：辦公室租戶會議室免費使用 😊';
-            else if(j.note==='free') msg='✅ 已比對到既有客戶 '+who+'：本次可使用每月贈送時數，<b>免費</b> 😊';
-            else msg='✅ 已比對到既有客戶 '+who+'：本月贈送時數已用完，本次費用 <b>NT$'+j.cost+'</b>';
-            box.innerHTML=msg; box.style.background='#eaf7ee'; box.style.borderColor='#bfe3cd'; box.style.color='#1a7f37';
-            box.style.display='block';
-            $('mb_cost').textContent=selDate+' '+fmt(selStart)+'–'+fmt(selStart+selDur*60)
-              +mbT('total')+selDur+mbT('hr')+(j.cost>0?(' · NT$'+j.cost):' · 免費（贈送時數）');
-          } else if(j.ambiguous){
-            box.innerHTML='ℹ️ 這個名稱對應到多家公司，送出後我們會與您確認是哪一家，費用以確認後為準。';
-            box.style.background='#fdf6e3'; box.style.borderColor='#ecd9b0'; box.style.color='#8a6d1a';
-            box.style.display='block';
-            $('mb_cost').textContent=mbBaseTxt;
-          } else {
-            box.style.display='none'; $('mb_cost').textContent=mbBaseTxt;
-          }
+          mbQuoteShow(j);
         }).catch(function(){ box.style.display='none'; });
+      }
+      function mbQuoteShow(j){
+        var box=$('mb_member'); if(!box) return;
+        if(j.member){
+          var who=j.custName?('【'+mbEsc(j.custName)+'】'):'您的公司';
+          var msg;
+          if(j.note==='office') msg='✅ 已比對到既有客戶 '+who+'：辦公室租戶會議室免費使用 😊';
+          else if(j.note==='free') msg='✅ 已比對到既有客戶 '+who+'：本次可使用每月贈送時數，<b>免費</b> 😊';
+          else msg='✅ 已比對到既有客戶 '+who+'：本月贈送時數已用完，本次費用 <b>NT$'+mbEsc(j.cost)+'</b>';
+          box.innerHTML=msg; box.style.background='#eaf7ee'; box.style.borderColor='#bfe3cd'; box.style.color='#1a7f37';
+          box.style.display='block';
+          $('mb_cost').textContent=selDate+' '+fmt(selStart)+'–'+fmt(selStart+selDur*60)
+            +mbT('total')+selDur+mbT('hr')+(j.cost>0?(' · NT$'+j.cost):' · 免費（贈送時數）');
+        } else if(j.google==='choose'){
+          box.style.display='none'; $('mb_cost').textContent=mbBaseTxt; mbGChoose(j.choices);
+        } else if(j.google==='expired'){
+          mbGExpired();
+        } else if(j.google==='nomatch'||j.google==='retry'||j.google==='login'){
+          mbGBox(j.google); $('mb_cost').textContent=mbBaseTxt;
+        } else if(j.ambiguous){
+          box.innerHTML='ℹ️ 這個名稱對應到多家公司，送出後我們會與您確認是哪一家，費用以確認後為準。';
+          box.style.background='#fdf6e3'; box.style.borderColor='#ecd9b0'; box.style.color='#8a6d1a';
+          box.style.display='block';
+          $('mb_cost').textContent=mbBaseTxt;
+        } else {
+          box.style.display='none'; $('mb_cost').textContent=mbBaseTxt;
+        }
       }
 
       /* ── 2026-11-13 老闆：防呆（MR87 香港電話半夜下單不付款、聯絡不上）──────────────
@@ -623,12 +720,15 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         if(!data.name||!data.phone){mbErr(mpT('needInfo'));return;}
         if(!twPhoneOk(data.phone)){mbErr(mpT('badPhone'));$('mb_phone').focus();return;}
         var base=Math.round(selDur*mbRate(data.venue,selDate,selStart,selStart+selDur*60));
-        var co=data.company, nm=data.name;
         $('mb_msg').innerHTML='<span style="color:#9a8c66">'+mbEsc(mpT('checking'))+'</span>';
-        var u=EP+'?quote=1&venue='+encodeURIComponent(data.venue)+'&date='+selDate+'&start='+data.start+'&end='+data.end+'&company='+encodeURIComponent(co)+'&name='+encodeURIComponent(nm)+'&phone='+encodeURIComponent(data.phone);
-        fetch(u).then(function(r){return r.json();}).then(function(j){
-          $('mb_msg').innerHTML='';
-          if(j&&j.member) mbShowPay('member',j.cost||0); else mbShowPay('pay',(j&&j.cost)||base);
+        ++mbQuoteSeq;   // 作廢還在路上的即時報價，免得晚到的結果蓋掉這一次
+        mbQuoteCall(data).then(function(j){
+          $('mb_msg').innerHTML=''; mbPayVia='';
+          if(j&&!j.error) mbQuoteShow(j);
+          if(j&&j.member){ mbPayVia=j.via||''; mbShowPay('member',j.cost||0); }
+          else if(j&&j.google==='choose'){ mbErr(mgT('needPick')); }                       // 同一個 Email 多家公司：先選再按下一步
+          else if(j&&(j.google==='expired'||j.google==='retry')){ mbErr(mgT(j.google)); }   // 登入過期／暫時驗不了：不要直接叫既有客戶付款
+          else mbShowPay('pay',(j&&j.cost)||base);
         }).catch(function(){ $('mb_msg').innerHTML=''; mbShowPay('pay',base); });
       };
       function mbFinish(){
@@ -642,6 +742,9 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
           if(!$('mb_agree').checked){mbErr(mpT('needAgree'));return;}
           data.paid=true; data.payMethod=pm; data.last5=l5;
         }
+        /* 2026-12-06 Google 登入：靠登入才免付款的人，憑證過期就請他重新登入（不要送出去變成「請先付款」） */
+        if(mbPayMode==='member'&&mbPayVia==='google'&&!mbGTokOk()){ mbGExpired(); mbErr(mgT('expired')); return; }
+        if(mbGOn&&mbGTokOk()){ data.idToken=mbGTok; if(mbGPick) data.pick=mbGPick; }
         var btn=$('mb_done'); btn.disabled=true; var lbl=btn.textContent; btn.textContent=mpT('sending'); $('mb_msg').innerHTML='';
         if(window.msMeetingAttribution) data.attribution=window.msMeetingAttribution;
         fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json();}).then(function(j){
@@ -657,6 +760,9 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
             $('mb_pay').style.display='block'; mbLinks($('mb_pay'));
             loadMonth();
           } else if(j.code==='pay_first'){ mbErr(j.error); mbShowPay('pay',Math.round(selDur*mbRate(data.venue,selDate,selStart,selStart+selDur*60))); }
+          else if(j.code==='google_expired'){ mbGExpired(); mbErr(mgT('expired')); }
+          else if(j.code==='google_choose'){ $('mb_pay').style.display='none'; mbGChoose(j.choices); mbErr(mgT('needPick')); }
+          else if(j.code==='google_retry'){ mbErr(mgT('retry')); }
           else { mbErr(j.error||mpT('fail')); }
         }).catch(function(){btn.disabled=false;btn.textContent=lbl;mbErr(mpT('fail'));});
       }
@@ -804,9 +910,9 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
   <a class="primary" href="https://line.me/R/ti/p/@mstars" target="_blank" rel="noopener">LINE</a>
   <a href="#booking-wtc">預約</a>
 </div>
-<script src="i18n-boot.js?v=2026113001" data-full="i18n.js?v=2026113001"></script>
-<script defer src="chat-widget.js?v=20261106"></script>
-<script src="assets/ms-track.js?v=20261007" defer></script>
+<script src="i18n-boot.js?v=2026120601" data-full="i18n.js?v=2026120601"></script>
+<script defer src="chat-widget.js?v=20261206"></script>
+<script src="assets/ms-track.js?v=20261206" defer></script>
 <script src="assets/meeting-attribution.js?v=20261202" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>

@@ -27,6 +27,16 @@
   try { history = JSON.parse(localStorage.getItem(STORE) || '[]') || []; } catch (e) { history = []; }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(history.slice(-30))); } catch (e) {} }
 
+  // ---- GA4 事件（2026-12-06）：chat_open／chat_message（每次開頁第一則）／chat_handoff；只送次數與類別，不送對話內容 ----
+  function ga(name, params) {
+    try {
+      var p = params || {}; p.page_path = location.pathname;
+      if (typeof window.msTrack === 'function') window.msTrack(name, p);
+      else if (typeof window.gtag === 'function') window.gtag('event', name, p);
+    } catch (e) {}
+  }
+  var gaOpened = false, gaHandoff = false, gaMsg = false;   // 每次開頁各送一次，關鍵事件才不會被同一段對話灌水
+
   // ---- 樣式 ----
   var css = '\
   .msc-bubble{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:' + GOLD + ';color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.28);z-index:2147483600;transition:transform .15s;font-size:26px;}\
@@ -109,6 +119,7 @@
     input.value = '';
     history.push({ role: 'user', content: text }); save();
     addRow('user', text); showChips();
+    if (!gaMsg) { gaMsg = true; ga('chat_message', { msg_count: history.filter(function (m) { return m.role === 'user'; }).length, lang: EN ? 'en' : 'zh' }); }
     busy = true; sendBtn.disabled = true;
     var typing = document.createElement('div'); typing.className = 'msc-row b';
     typing.innerHTML = '<div class="msc-msg"><div class="msc-typing"><span></span><span></span><span></span></div></div>';
@@ -120,6 +131,7 @@
         var reply = (j && j.reply) ? j.reply : '不好意思，請再說一次好嗎？😊';
         history.push({ role: 'assistant', content: reply }); save();
         addRow('assistant', reply);
+        if (j && j.handoff && !gaHandoff) { gaHandoff = true; ga('chat_handoff', { handoff_type: String(j.handoff).slice(0, 10) }); }
       })
       .catch(function () {
         typing.remove();
@@ -128,7 +140,7 @@
       .then(function () { busy = false; sendBtn.disabled = false; input.focus(); });
   }
 
-  function open() { panel.classList.add('open'); bubble.style.display = 'none'; if (!body.childNodes.length) renderHistory(); setTimeout(function () { input.focus(); }, 50); }
+  function open() { if (!gaOpened) { gaOpened = true; ga('chat_open', { returning: history.length > 0 ? 1 : 0 }); } panel.classList.add('open'); bubble.style.display = 'none'; if (!body.childNodes.length) renderHistory(); setTimeout(function () { input.focus(); }, 50); }
   function close() { panel.classList.remove('open'); bubble.style.display = 'flex'; }
   // ---- 泡泡可拖曳移動（手指/滑鼠皆可，位置會記住、跨頁保留）----
   (function (el) {
