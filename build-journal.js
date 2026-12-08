@@ -24,7 +24,9 @@ const paras = value => (Array.isArray(value) ? value : String(value || '').split
 const stripMdLinks = value => String(value == null ? '' : value)
   .replace(/\[([^\]\n]{1,80})\]\(([^)\s]*)\)/g, '$1');
 
-const plainText = value => paras(value).map(stripMdLinks).join(' ').replace(/\s+/g, ' ').trim();
+/* 2026-12-08：小標「## 」與清單「- 」的記號不進摘要與搜尋描述 */
+const stripMarks = value => String(value).replace(/^##\s+/, '').replace(/^-\s+/, '');
+const plainText = value => paras(value).map(stripMarks).map(stripMdLinks).join(' ').replace(/\s+/g, ' ').trim();
 
 /* 內文段落渲染：先 esc（防 XSS）再把 Markdown 連結 [文字](網址) 轉成 <a>。
    2026-09-01 GEO 週報抓到：後台發文的內文連結一直以純文字顯示（8/24、8/28、8/31 三篇），
@@ -38,6 +40,22 @@ const renderPara = value => esc(value).replace(
     const ext = /^https?:\/\//i.test(href) && href.indexOf('morning-stars.com.tw') < 0;
     return `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
   });
+
+/* 2026-12-08 老闆：「人進入網站後的停留時間」——長文要好讀：一行「## 」開頭＝小標（h2），連續「- 」開頭＝清單，其餘照舊一行一段。
+   每一段都還是先經過 renderPara（先 esc 再轉連結），安全邊界不變。 */
+const renderBody = lines => {
+  const out = []; let list = [];
+  const flush = () => { if (list.length) { out.push('<ul>' + list.map(x => `<li>${renderPara(x)}</li>`).join('') + '</ul>'); list = []; } };
+  lines.forEach(line => {
+    if (/^-\s+/.test(line)) { list.push(line.replace(/^-\s+/, '')); return; }
+    flush();
+    if (/^##\s+/.test(line)) out.push(`<h2>${renderPara(line.replace(/^##\s+/, ''))}</h2>`);
+    else out.push(`<p>${renderPara(line)}</p>`);
+  });
+  flush();
+  return out.join('');
+};
+const BODY_CSS = '<style>.article-body h2{font-family:"Noto Serif TC",serif;font-size:1.28rem;line-height:1.5;color:#3A2E22;margin:34px 0 12px}.article-body ul{margin:0 0 22px 1.4em;list-style:disc}.article-body li{margin-bottom:8px;line-height:1.9}</style>';
 
 const excerpt = (value, length = 118) => {
   const text = plainText(value);
@@ -185,6 +203,7 @@ function postPage(post, allPosts) {
 <link rel="icon" href="../favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="../assets/pages.css?v=20261024b">
+${BODY_CSS}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -214,7 +233,7 @@ ${header('../')}
         <p class="article-summary">${esc(description)}</p>
         ${canonicalUrl !== url ? `<p class="article-summary">📌 這個主題的完整、最新說明：<a href="${esc(canonicalUrl)}">${esc(post.canonicalText || '前往完整說明')} →</a></p>` : ''}
         <div class="post-hero-img"><img src="${esc(displayImage)}" alt="${esc(post.title)}" loading="eager" decoding="async"></div>
-        <div class="article-body">${text.map(item => `<p>${renderPara(item)}</p>`).join('')}</div>
+        <div class="article-body">${renderBody(text)}</div>
         ${post.link ? `<p class="article-action"><a class="btn solid" href="${esc(post.link)}" target="_blank" rel="noopener">${esc(post.linkText || '查看更多')}</a></p>` : ''}
         <div class="article-cta">
           <span>下一步</span>
@@ -233,7 +252,7 @@ ${header('../')}
 </main>
 ${footer('../')}
 ${mobileContactBar('../')}
-<script src="../i18n-boot.js?v=2026120603" data-full="../i18n.js?v=2026120603"></script>
+<script src="../i18n-boot.js?v=2026120801" data-full="../i18n.js?v=2026120801"></script>
 <script src="../assets/ms-track.js?v=20261206" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -359,7 +378,7 @@ ${header('')}
 </script>
 ${footer('')}
 ${mobileContactBar('')}
-<script src="i18n-boot.js?v=2026120603" data-full="i18n.js?v=2026120603"></script>
+<script src="i18n-boot.js?v=2026120801" data-full="i18n.js?v=2026120801"></script>
 <script src="assets/ms-track.js?v=20261206" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>

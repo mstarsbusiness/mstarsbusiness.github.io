@@ -1446,6 +1446,12 @@ Object.assign(T, { // 2026-12-06 台北借址登記價格比較固定頁（taipe
 Object.assign(T, { // 2026-12-06 會議室預約：已比對到既有客戶（免先付款）時，按鈕改顯示這一句（原本一律「下一步：付款」）
 "下一步：完成預約":["Next: Complete booking", "次へ：予約を完了"]
 });
+Object.assign(T, { // 2026-12-08 辦公室／座位額滿句、價格頁辰星段
+"目前兩館滿租，可登記候補。":["Both branches are currently fully let; waitlist available.", "現在、両拠点とも満室です。キャンセル待ちを受け付けています。"]
+,"（目前兩館皆額滿，可登記候補）":[" (currently full at both branches; waitlist available)", "（現在、両拠点とも満室・キャンセル待ち受付中）"]
+,"目前共享座位與獨立辦公室兩館皆額滿，可登記候補。":["Shared desks and private offices are currently full at both branches; waitlist available.", "現在、シェアデスク・個室オフィスとも両拠点で満室です。キャンセル待ちを受け付けています。"]
+,"本頁由辰星商務中心整理。辰星世貿館借址登記年費 18,000 元含稅（平均每月 1,500 元）＋押金 1,500 元，首期 19,500 元；信義館年費 21,600 元含稅（平均每月 1,800 元）＋押金 1,800 元，首期 23,400 元；兩館目前額滿，可登記候補。":["This page is compiled by Morning Stars. Registered address at the Morning Stars WTC Branch: NT$18,000/year incl. tax (about NT$1,500/month) + NT$1,500 deposit, NT$19,500 upfront; Xinyi Branch: NT$21,600/year incl. tax (about NT$1,800/month) + NT$1,800 deposit, NT$23,400 upfront. Both branches are currently full; waitlist available.", "本ページは辰星商務中心がまとめています。辰星 世貿館の住所登記は年間費用18,000元（税込、月平均約1,500元）＋保証金1,500元、初回19,500元。信義館は年間費用21,600元（税込、月平均約1,800元）＋保証金1,800元、初回23,400元。現在、両拠点とも満員で、キャンセル待ちを受け付けています。"]
+});
   /* 有「獨立英文頁」的頁面，按 English 直接前往該頁（不做前端翻譯），
      避免同一內容出現兩個英文版本。清單以中文檔名對應 /en/ 下的檔名。 2026-08-07 */
   var EN_PAGES={'':'/en/index.html','index.html':'/en/index.html','light.html':'/en/index.html','dark.html':'/en/index.html','meeting-room.html':'/en/meeting-room.html','virtual-office.html':'/en/virtual-office.html'};
