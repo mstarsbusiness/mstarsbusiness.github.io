@@ -252,7 +252,7 @@ ${header('../')}
 </main>
 ${footer('../')}
 ${mobileContactBar('../')}
-<script src="../i18n-boot.js?v=2026120801" data-full="../i18n.js?v=2026120801"></script>
+<script src="../i18n-boot.js?v=2026120901" data-full="../i18n.js?v=2026120901"></script>
 <script src="../assets/ms-track.js?v=20261206" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -378,7 +378,7 @@ ${header('')}
 </script>
 ${footer('')}
 ${mobileContactBar('')}
-<script src="i18n-boot.js?v=2026120801" data-full="i18n.js?v=2026120801"></script>
+<script src="i18n-boot.js?v=2026120901" data-full="i18n.js?v=2026120901"></script>
 <script src="assets/ms-track.js?v=20261206" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
