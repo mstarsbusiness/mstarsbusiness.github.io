@@ -238,7 +238,7 @@ ${header('../')}
         <div class="article-cta">
           <span>下一步</span>
           <h2>需要台北信義區的公司登記地址嗎？</h2>
-          <p>辰星世貿館提供借址登記（公司登記地址），年繳制、含郵件包裹代收與 LINE 到件通知，公司設立與遷址可由 Simpany 簡單開公司或配合的會計師承辦。</p>
+          <p>辰星世貿館提供借址登記（公司登記地址），年繳制、含郵件包裹代收與 LINE 到件通知，公司設立可由 Simpany 簡單開公司或配合的會計師承辦。</p>
           <div class="related">
             <a href="../virtual-office.html">台北借址登記方案 →</a>
             <a href="../office-guide.html">比較辦公方案</a>
@@ -252,7 +252,7 @@ ${header('../')}
 </main>
 ${footer('../')}
 ${mobileContactBar('../')}
-<script src="../i18n-boot.js?v=2026120901" data-full="../i18n.js?v=2026120901"></script>
+<script src="../i18n-boot.js?v=2026121001" data-full="../i18n.js?v=2026121001"></script>
 <script src="../assets/ms-track.js?v=20261206" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -378,7 +378,7 @@ ${header('')}
 </script>
 ${footer('')}
 ${mobileContactBar('')}
-<script src="i18n-boot.js?v=2026120901" data-full="i18n.js?v=2026120901"></script>
+<script src="i18n-boot.js?v=2026121001" data-full="i18n.js?v=2026121001"></script>
 <script src="assets/ms-track.js?v=20261206" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
