@@ -80,6 +80,17 @@ const WTC_ADDR = [
   { f: ['en/virtual-office.html'],
     open: '(WTC Branch, places available; Xinyi Branch NT$21,600 per year, about NT$1,800 per month, currently full with waiting list).","priceSpecification":{"@type":"UnitPriceSpecification","price":"18000","priceCurrency":"TWD","unitText":"year","referenceQuantity":{"@type":"QuantitativeValue","value":1,"unitCode":"ANN"},"valueAddedTaxIncluded":true},"availability":"https://schema.org/LimitedAvailability"',
     full: '(WTC Branch; Xinyi Branch NT$21,600 per year, about NT$1,800 per month; both branches currently full with waiting list).","priceSpecification":{"@type":"UnitPriceSpecification","price":"18000","priceCurrency":"TWD","unitText":"year","referenceQuantity":{"@type":"QuantitativeValue","value":1,"unitCode":"ANN"},"valueAddedTaxIncluded":true},"availability":"https://schema.org/SoldOut"' },
+  // 2026-12-16 加：價格旁的名額句（AI 常只抄價格），與英文首頁原本漏切的三處
+  { f: ['index.html', 'dark.html', 'light.html'], open: '年繳NT$18,000起（世貿館尚有名額）"', full: '年繳NT$18,000起（目前額滿可候補）"' },
+  { f: ['index.html', 'dark.html', 'light.html'], open: '年繳 18,000 元起（世貿館尚有名額）。"', full: '年繳 18,000 元起（目前額滿可候補）。"' },
+  { f: ['index.html', 'dark.html', 'light.html', 'virtual-office.html', 'office-guide.html'], open: '<small class="avail">世貿館尚有名額・信義館額滿可候補</small>', full: '<small class="avail">兩館目前皆額滿・可登記候補</small>' },
+  { f: ['virtual-office.html'], n: 2, open: '<b class="avail">世貿館尚有名額・信義館額滿可候補</b>', full: '<b class="avail">兩館目前皆額滿・可登記候補</b>' },
+  { f: ['virtual-office.html'], n: 2, open: '。世貿館尚有名額・信義館額滿可候補" }', full: '。兩館目前皆額滿・可登記候補" }' },
+  { f: ['registration-check.html'], open: '到件通知。世貿館尚有名額、信義館額滿可候補。"}}', full: '到件通知。兩館目前皆額滿、可登記候補。"}}' },
+  { f: ['en/index.html'], n: 2, open: 'Registration addresses are available at the WTC Branch; the Xinyi Branch is full with a waiting list open.', full: 'Registration addresses at both branches are currently full, with a waiting list open.' },
+  { f: ['en/index.html'], open: 'Registration addresses are available at the WTC Branch (the Xinyi Branch is full, waiting list open).', full: 'Registration addresses at both branches are currently full (waiting list open).' },
+  { f: ['en/index.html'], n: 2, open: '(≈NT$1,500/month, tax incl.; WTC Branch available), LINE mail alerts.', full: '(≈NT$1,500/month, tax incl.; currently full, waiting list open), LINE mail alerts.' },
+  { f: ['en/virtual-office.html'], n: 2, open: 'tax incl.) at the WTC Branch (places available). Mail', full: 'tax incl.) at the WTC Branch (currently full, waiting list open). Mail' },
 ];
 
 /* 人工維護、只提醒的品項：官網目前寫「額滿」，CRM 若顯示有空位就提醒 */
