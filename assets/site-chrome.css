@@ -1,0 +1,75 @@
+/* ═══ 全站頁首／頁尾／標題統一（2026-12-17 老闆：「請檢視我們官網字體及畫面呈現的一致性…以維持網站的風格均一性」）═══
+   這一檔放在每一頁 CSS 的最後面（首頁三版型只用到頁尾那一段）。
+   基準＝首頁：頁尾 #1A1712、Cormorant Garamond 英文小標、Noto Serif TC 品牌字、按鈕圓角 10px、選單字 .8rem。
+   ・頁首 header.top：所有子頁同一組高度、底色、品牌字、選單、預約鈕（不再有棕色／深色兩種底）。
+   ・頁尾 footer.sf：所有頁面同一份內容與排版（品牌、聯絡、據點、服務，最下面版權與說明連結）。
+   ・標題：子頁 h1／h2／h3 同一套字型、粗細、字級（首頁沒有 header.top，不受影響）。
+   改這裡＝全站一起變；新頁照抄任一子頁的 <header class="top"> 與 <footer class="sf">，並在 <head> 最後載入本檔。 */
+
+/* ── 頁首 ── */
+header.top{position:sticky;top:0;z-index:60;margin:0;padding:0!important;background:rgba(26,23,18,.94)!important;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,75,.22)!important;box-shadow:0 14px 38px rgba(26,23,18,.16)}
+header.top>.wrap{max-width:1100px;margin:0 auto;padding:0 24px;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+header.top .brand{display:inline-flex;align-items:center;gap:13px;min-width:0;text-decoration:none;color:inherit}
+header.top .blogo{width:42px!important;height:42px!important;object-fit:contain;flex:none;display:block}
+header.top .btxt{display:block;line-height:1.2}
+header.top .brand b,header.top .btxt b{display:block;font-family:"Noto Serif TC",serif!important;font-size:1.14rem!important;letter-spacing:.16em!important;color:#F5F1E8!important;font-weight:500!important;line-height:1.2;white-space:nowrap}
+header.top .brand small,header.top .btxt small{display:block;margin-top:3px;font-family:"Cormorant Garamond",serif!important;font-size:.6rem!important;letter-spacing:.34em!important;color:#B9AE97!important;text-transform:uppercase}
+header.top .topnav{display:flex;align-items:center;gap:24px;line-height:1.35}
+header.top .topnav a.lnk{font-size:.8rem!important;letter-spacing:.06em!important;color:#D8D2C4!important;font-weight:400!important;padding:6px 0;border-radius:0;text-decoration:none;white-space:nowrap}
+header.top .topnav a.lnk:hover,header.top .topnav a.lnk[aria-current="page"]{color:#CDAC6A!important}
+header.top .topnav a.lnk[aria-current="page"]{box-shadow:inset 0 -1px 0 rgba(205,172,106,.7)}
+header.top .topnav a.book{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:1px solid #A9803F!important;color:#CDAC6A!important;background:transparent;
+  font-size:.82rem!important;letter-spacing:.16em!important;padding:10px 22px!important;border-radius:10px!important;text-decoration:none;white-space:nowrap;transition:.3s}
+header.top .topnav a.book:hover{background:#A9803F!important;color:#1A1712!important}
+@media(max-width:1000px){header.top .topnav{gap:16px}header.top .topnav a.lnk{font-size:.78rem!important;letter-spacing:.035em!important}}
+@media(max-width:760px){
+  header.top>.wrap{min-height:60px;padding:0 16px}
+  header.top .topnav .lnk{display:none}
+  header.top .topnav{gap:10px}
+  header.top .blogo{width:34px!important;height:34px!important}
+  header.top .brand b,header.top .btxt b{font-size:1rem!important;letter-spacing:.1em!important}
+  header.top .topnav a.book{min-height:38px;padding:7px 14px!important;letter-spacing:.1em!important}
+}
+
+/* ── 子頁按鈕：與首頁同一種圓角 ── */
+header.top~* a.btn,header.top~* .btn,header.top~* a.btn2{border-radius:10px!important}
+
+/* ── 子頁標題：同一套字型、粗細、字級 ── */
+header.top~* h1,header.top~* h2,header.top~* h3{font-family:"Noto Serif TC",serif!important;font-weight:600!important}
+header.top~* h1{font-size:clamp(1.9rem,4vw,2.6rem)!important;line-height:1.3!important}
+header.top~* h2{font-size:clamp(1.35rem,2.4vw,1.55rem)!important;line-height:1.42!important}
+header.top~* h3{font-size:1.12rem!important;line-height:1.5}
+header.top~* .featured-post h3,header.top~* .post-card.featured h3{font-size:clamp(1.4rem,2.6vw,1.8rem)!important}
+
+/* ── 頁尾 ── */
+footer.sf{margin:0;background:#1A1712!important;border-top:1px solid rgba(201,162,75,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  padding:60px 0 30px!important;color:#9A8E7C;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Heiti TC","Noto Sans CJK TC",sans-serif;
+  font-size:.88rem;font-weight:400;line-height:1.75;letter-spacing:normal;text-align:left}
+footer.sf .sf-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+footer.sf .sf-grid{display:grid;grid-template-columns:1.5fr 1fr 1.25fr 1fr;gap:40px;align-items:start}
+footer.sf .sf-col a.sf-logo{display:inline-flex;align-items:center;gap:12px;margin:0 0 16px;padding:0;text-decoration:none;color:inherit}
+footer.sf .sf-logo img{width:44px;height:44px;object-fit:contain;display:block}
+footer.sf .sf-logo b{display:block;font-family:"Noto Serif TC",serif;font-weight:500;font-size:1.14rem;letter-spacing:.16em;color:#F5F1E8;line-height:1.2}
+footer.sf .sf-logo small{display:block;margin-top:3px;font-family:"Cormorant Garamond",serif;font-size:.6rem;letter-spacing:.34em;color:#B9AE97;text-transform:uppercase}
+footer.sf p{margin:0 0 10px;color:#9A8E7C;font-size:.88rem;line-height:1.86;max-width:26em}
+footer.sf p.sf-note{font-size:.8rem;line-height:1.75}
+footer.sf p.sf-note a{display:inline;color:#B9AE97;text-decoration:underline;text-underline-offset:3px}
+footer.sf h5{margin:0 0 16px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:.92rem;letter-spacing:.2em;color:#CDB488;text-transform:uppercase}
+footer.sf .sf-col a,footer.sf .sf-col span{display:block;margin:0 0 8px;padding:2px 0;color:#D8D2C4;font-size:.88rem;line-height:1.55;text-decoration:none}
+footer.sf .sf-col span{color:#9A8E7C}
+footer.sf a:hover{color:#CDAC6A}
+footer.sf .sf-soc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
+footer.sf .sf-soc a{display:inline-flex;align-items:center;gap:7px;margin:0}
+footer.sf .sf-soc svg{width:16px;height:16px;flex:none}
+footer.sf .sf-bot{margin-top:44px;padding-top:22px;border-top:1px solid rgba(183,154,106,.2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;
+  color:#9A8E7C;font-size:.8rem;letter-spacing:.06em}
+footer.sf .sf-bot nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer.sf .sf-bot a{color:#B9AE97;text-decoration:none}
+footer.sf .sf-bot a:hover{color:#CDAC6A}
+@media(max-width:980px){footer.sf .sf-grid{grid-template-columns:1fr 1fr;gap:34px 28px}}
+@media(max-width:560px){
+  footer.sf{padding:46px 0 26px!important}
+  footer.sf .sf-grid{grid-template-columns:1fr;gap:28px}
+  footer.sf .sf-bot{flex-direction:column;align-items:flex-start}
+}
