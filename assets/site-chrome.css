@@ -39,7 +39,7 @@ header.top~* a.btn,header.top~* .btn,header.top~* a.btn2{border-radius:10px!impo
 header.top~* h1,header.top~* h2,header.top~* h3{font-family:"Noto Serif TC",serif!important;font-weight:600!important}
 header.top~* h1{font-size:clamp(1.9rem,4vw,2.6rem)!important;line-height:1.3!important}
 header.top~* h2{font-size:clamp(1.35rem,2.4vw,1.55rem)!important;line-height:1.42!important}
-header.top~* h3{font-size:1.12rem!important;line-height:1.5}
+header.top~* h3,header.top~* h4{font-size:1.2rem!important;line-height:1.5}
 header.top~* .featured-post h3,header.top~* .post-card.featured h3{font-size:clamp(1.4rem,2.6vw,1.8rem)!important}
 
 /* ── 頁尾 ── */
@@ -52,18 +52,18 @@ footer.sf .sf-col a.sf-logo{display:inline-flex;align-items:center;gap:12px;marg
 footer.sf .sf-logo img{width:44px;height:44px;object-fit:contain;display:block}
 footer.sf .sf-logo b{display:block;font-family:"Noto Serif TC",serif;font-weight:500;font-size:1.14rem;letter-spacing:.16em;color:#F5F1E8;line-height:1.2}
 footer.sf .sf-logo small{display:block;margin-top:3px;font-family:"Cormorant Garamond",serif;font-size:.6rem;letter-spacing:.34em;color:#B9AE97;text-transform:uppercase}
-footer.sf p{margin:0 0 10px;color:#9A8E7C;font-size:.88rem;line-height:1.86;max-width:26em}
-footer.sf p.sf-note{font-size:.8rem;line-height:1.75}
+footer.sf p{margin:0 0 10px;color:#9A8E7C;font-size:.85rem;line-height:1.86;max-width:26em}
+footer.sf p.sf-note{font-size:.85rem;line-height:1.86}
 footer.sf p.sf-note a{display:inline;color:#B9AE97;text-decoration:underline;text-underline-offset:3px}
-footer.sf h5{margin:0 0 16px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:.92rem;letter-spacing:.2em;color:#CDB488;text-transform:uppercase}
-footer.sf .sf-col a,footer.sf .sf-col span{display:block;margin:0 0 8px;padding:2px 0;color:#D8D2C4;font-size:.88rem;line-height:1.55;text-decoration:none}
+footer.sf h5{margin:0 0 16px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:.8rem;letter-spacing:.24em;color:#CDB488;text-transform:uppercase}
+footer.sf .sf-col a,footer.sf .sf-col span{display:block;margin:0 0 8px;padding:2px 0;color:#D8D2C4;font-size:.85rem;line-height:1.55;text-decoration:none}
 footer.sf .sf-col span{color:#9A8E7C}
 footer.sf a:hover{color:#CDAC6A}
 footer.sf .sf-soc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
 footer.sf .sf-soc a{display:inline-flex;align-items:center;gap:7px;margin:0}
 footer.sf .sf-soc svg{width:16px;height:16px;flex:none}
 footer.sf .sf-bot{margin-top:44px;padding-top:22px;border-top:1px solid rgba(183,154,106,.2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;
-  color:#9A8E7C;font-size:.8rem;letter-spacing:.06em}
+  color:#9A8E7C;font-size:.75rem;letter-spacing:.06em}
 footer.sf .sf-bot nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 footer.sf .sf-bot a{color:#B9AE97;text-decoration:none}
 footer.sf .sf-bot a:hover{color:#CDAC6A}
@@ -73,3 +73,56 @@ footer.sf .sf-bot a:hover{color:#CDAC6A}
   footer.sf .sf-grid{grid-template-columns:1fr;gap:28px}
   footer.sf .sf-bot{flex-direction:column;align-items:flex-start}
 }
+
+/* ── 首頁下半段字級統一（2026-12-17 老闆：「尤其是首頁下半段，字體大小不一，這是視覺上的忌諱」）──
+   量測：首頁「關於辰星」以下的內文字用了 19 種大小（10.56～18.4px）、卡片標題 7 種、英文小標 6 種。
+   收斂成固定幾級（首頁三版型共用，只作用在 #page-home 內；首屏、區塊大標 h2、場館照片上的館名不動）：
+   ・內文 .94rem（15px）：段落、卡片說明、評價內容、常見問題答案、聯絡資訊、交通說明
+   ・小字 .85rem（13.6px）：按鈕、文字連結、日期、評價者、表單標籤、合作夥伴類別、一站式服務卡片裡的項目與價格（卡片窄，用內文級會斷行）
+   ・微字 .75rem（12px）：標籤（NEW、編號、Google 來源、已滿租）
+   ・卡片標題 1.2rem Noto Serif TC 600：各區卡片的 h3／h4、常見問題題目、交通位置標題
+   ・英文小標 .8rem Cormorant：區塊編號、卡片上的英文標籤
+   ・引言 1.55rem：關於辰星／聯絡我們開頭那一句
+   新增首頁區塊時照這幾級寫，不要另外指定字級。 */
+html body #page-home :is(#about p:not(.lead), #introvideo p, #guide p.guide-intro, #guide .guide-card p, #guide .guide-card strong, #venues .cap p, #services .svc p,
+  #extra .xcard p, #extra p.note, #onestop p.lead, #onestop p.note, #pricing .price > p,
+  #voices .vcard p.vtxt, #booking p.bk-note, #faq .faq-a, #faq .faq-a > div, #faq .faq-a p, #contact .info span, #contact .info a),
+html body #page-home .locmap .locmap-item p{font-size:.94rem!important}
+/* 小字 */
+html body #page-home :is(#onestop .os-card li, #onestop .os-card li > span, #guide .guide-more a, #onestop a.cta, #onestop a.sec-quick, #booking .bk-cta a, #journal .more a, #contact button.submit,
+  #voices .vmore-btn, #pricing .price > a, #venues .cap a.enter, #venues .cap a.venue-nav, #partners .pcard a.p-tel, #partners .pcard p.p-type,
+  #voices .vcard .vname, #voices .vcard .vstars, #voices .vcard .vtype, #journal .pbody span.date, #contact .field > label, #contact .opts > label, #contact label.agree, #contact label.agree a),
+html body #page-home .locmap a.locmap-nav{font-size:.85rem!important}
+/* 微字 */
+html body #page-home :is(#partners .pcard span.p-no, #partners .pcard span.p-new, #voices .vcard span.vgsrc, #voices .vcard span.vloc, #onestop .os-card li span small, #pricing .price .rate small){font-size:.75rem!important}
+/* 卡片標題 */
+html body #page-home :is(#guide .guide-card h3, #services .svc h3, #extra .xcard h3, #pricing .price h3, #journal .pbody h3, #faq .faq-q, #onestop .os-card h3, #partners .pcard h4),
+html body #page-home .locmap :is(h3.locmap-title, .locmap-item h4){font-family:"Noto Serif TC",serif!important;font-size:1.2rem!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.03em!important}
+/* 英文小標 */
+html body #page-home :is(.sec-head span.idx, #venues .cap span.en, #services .svc span.no, #pricing .price > span.en, #onestop .os-card > span, #guide .guide-card span.eyebrow, #journal .pbody span.ptag){font-size:.8rem!important;letter-spacing:.24em!important}
+/* 引言 */
+html body #page-home :is(#about, #contact) p.lead{font-size:1.55rem!important}
+@media(max-width:760px){
+  html body #page-home :is(#about, #contact) p.lead{font-size:1.25rem!important}
+  html body #page-home :is(#guide .guide-card h3, #services .svc h3, #extra .xcard h3, #pricing .price h3, #journal .pbody h3, #faq .faq-q, #onestop .os-card h3, #partners .pcard h4),
+  html body #page-home .locmap :is(h3.locmap-title, .locmap-item h4){font-size:1.1rem!important}
+}
+
+/* ── 子頁內文字級（2026-12-17，與首頁同一套）──
+   量測：子頁頁首與頁尾之間的內文字用了 12.5～17.9px 共 14 種大小。照首頁那幾級收斂：
+   內文 .94rem、小字 .85rem（麵包屑、按鈕、圖說、標籤、地圖導航）、微字 .75rem（小註記）、
+   英文小標 .8rem、卡片標題 h3／h4 1.2rem（上面 header.top~* h3,h4 那條）。
+   不動的：首屏（.hero2、.journal-hero）、文章內文 .article-body（長文閱讀用，所有文章同一級）、
+   會議室線上預約月曆 #mbCal（操作介面）、聊天視窗。 */
+html body header.top ~ :not(footer) :is(p, li, dd, dt, td, th, summary, blockquote, label, .ans, details > div):not(.hero2 *, .journal-hero *, .article-body *, #mbCal *, [class*="msc"], [class*="msc"] *, .mobile-contact-bar *, .crumb, .crumb *, .sub, .kick){font-size:.94rem!important}
+html body header.top ~ :not(footer) :is(.crumb, .crumb a, figcaption, .chip, .chips span, a.btn, a.btn2, button.btn, .avail-bar a, .related a, .locmap-nav, a.text-link, .back-link):not(.hero2 *, .article-body *, #mbCal *){font-size:.85rem!important}
+html body header.top ~ :not(footer) :is(small, .fit-card > span):not(.hero2 *, .article-body *, #mbCal *){font-size:.75rem!important}
+html body header.top ~ :not(footer) :is(span.en, .decision > span):not(.hero2 *, h1 *, h2 *, h3 *){font-size:.8rem!important;letter-spacing:.24em}
+html body header.top ~ :not(footer) div[style*="font-size:.9rem"]:not(#mbCal, #mbCal *){font-size:.94rem!important}
+html body header.top ~ :not(footer) .card > .rate{font-size:1.3rem!important}
+html body header.top ~ :not(footer) :is(.step, .step > b:not(.no), .fact, .fact > b:not(.lb), .gal b, .gal span, .divert, .divert > b, .divert > span, .cta > b, ol.steps li > b){font-size:.94rem!important}
+html body header.top ~ :not(footer) :is(.fact > b.lb, .tag-ok, .tag-no, .step > b.no){font-size:.85rem!important}
+html body header.top ~ :not(footer) :is(.doc-head .meta, .wrap > .updated, .wrap > .foot, .wrap > .foot a, .pb > span.date, .aside-card > a, .films > button, .cta > a, .cta-band .wrap > a, a.map){font-size:.85rem!important}
+html body header.top ~ :not(footer) :is(.pb > span.post-tag, .section-head > span, .section-head > span span, .aside-card > span, .article-kicker, .article-cta > span, .guide-strip span){font-size:.8rem!important}
+html body header.top ~ :not(footer) .kick{font-size:clamp(.78rem,1.2vw,.92rem)!important}
+html body header.top ~ :not(footer) .aside-card > b{font-family:"Noto Serif TC",serif!important;font-size:1.2rem!important;font-weight:600!important}

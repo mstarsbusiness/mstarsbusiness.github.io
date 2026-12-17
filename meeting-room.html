@@ -203,7 +203,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
 }
 </script>
 <link rel="stylesheet" href="assets/subpage-polish.css?v=20261024b">
-<link rel="stylesheet" href="assets/site-chrome.css?v=2026121701">
+<link rel="stylesheet" href="assets/site-chrome.css?v=2026121702">
 </head>
 <body class="lux">
 <header class="top">
@@ -324,9 +324,9 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
           <div id="mb_g" style="display:none;border:1px solid #e3d6b8;background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:.88rem;line-height:1.6;color:#5A4A34">
             <div id="mb_gtitle" style="font-weight:700;color:#3B2F1E"></div>
             <div id="mb_gdesc" style="margin:2px 0 8px"></div>
-            <div id="mb_lwrap" style="display:none;margin:0 0 8px"><button type="button" id="mb_lbtn" style="display:block;width:100%;max-width:400px;min-height:44px;padding:10px 22px;background:#06C755;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:.95rem;font-family:inherit;cursor:pointer"></button></div>
+            <div id="mb_lwrap" style="display:none;margin:0 0 8px"><button type="button" id="mb_lbtn" style="display:block;box-sizing:border-box;width:100%;max-width:400px;height:40px;padding:0 16px;background:#06C755;color:#fff;border:0;border-radius:4px;font-weight:700;font-size:14px;line-height:1;font-family:inherit;cursor:pointer"></button></div>
             <div id="mb_lstat" style="display:none;margin:0 0 6px"></div>
-            <div id="mb_gbtn" style="min-height:44px"></div>
+            <div id="mb_gbtn" style="min-height:40px"></div>
             <div id="mb_gstat" style="display:none;margin-top:4px"></div>
             <div id="mb_gpick" style="display:none;margin-top:8px"></div>
             <div id="mb_gnote" style="margin-top:6px;font-size:.78rem;color:#9a8c66"></div>
@@ -344,7 +344,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         </div>
       </div>
     </div>
-    <p style="margin-top:14px;font-size:.85rem;color:var(--stone)">＊ 外部客戶請先付款再完成預約，款項核對後正式成立；線上預約限台灣電話；每次最長 3 小時、最短 1 小時、可分段預約。進駐／設址客戶選好時段後，請先用 Google 登入（請用留在我們這裡的 Email），即可使用每月贈送時數並直接完成預約；也可以改用官方 LINE 預約。</p>
+    <p id="mb_note_login" style="margin-top:14px;font-size:.85rem;color:var(--stone)">＊ 外部客戶請先付款再完成預約，款項核對後正式成立；線上預約限台灣電話；每次最長 3 小時、最短 1 小時、可分段預約。進駐／設址客戶選好時段後，請先用 Google 登入（請用留在我們這裡的 Email），即可使用每月贈送時數並直接完成預約；也可以改用官方 LINE 預約。</p>
     <script>
     (function(){
       var EP='https://morning-stars-right.netlify.app/.netlify/functions/meeting-book';
@@ -568,7 +568,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
       /* 2026-12-06 比對到既有客戶（免先付款）＝按鈕寫「下一步：完成預約」；其餘一律「下一步：付款」。兩句都是頁面上的固定文字，切換語言由字典翻 */
       function mbSubLabel(member){ var a=$('mb_sub_pay'), b=$('mb_sub_free'); if(!a||!b) return; a.style.display=member?'none':''; b.style.display=member?'':'none'; }
       function mgT(k){return (MG[k]&&MG[k][mbL()])||MG[k].zh;}
-      var mbG=null, mbGOn=false, mbGReady=false, mbGFailed=false, mbGTok='', mbGExp=0, mbGMail='', mbGPick=0, mbGBtnLang='', mbPayVia='';
+      var mbG=null, mbGOn=false, mbGReady=false, mbGFailed=false, mbGTok='', mbGExp=0, mbGMail='', mbGPick=0, mbGBtnLang='', mbGBtnW=0, mbPayVia='';
       function mbGDrop(){ mbGTok=''; mbGMail=''; mbGExp=0; mbGPick=0; }
       function mbGTokOk(){ if(mbGTok&&Date.now()<mbGExp-30000) return true; if(mbGTok){ mbGDrop(); mbGRender(); } return false; }
       function mbSigned(){ return (mbGOn&&mbGTokOk())||(mbLOn&&mbLTokOk()); }   // 已用 Google 或 LINE 登入
@@ -609,12 +609,16 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
           $('mb_gout').onclick=function(ev){ ev.preventDefault(); mbGSignOut(); };
         } else {
           st.style.display='none'; st.innerHTML=''; $('mb_gpick').style.display='none'; $('mb_gpick').innerHTML=''; btn.style.display='block';
-          if(mbGReady&&$('mb_form').style.display!=='none'&&mbGBtnLang!==mbL()){
-            try{ btn.innerHTML=''; google.accounts.id.renderButton(btn,{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'rectangular',logo_alignment:'left',locale:(mbL()==='zh'?'zh-TW':mbL())}); mbGBtnLang=mbL(); }
+          var gw=mbGWidth(btn);   // 2026-12-17 老闆：Google 鈕要跟 LINE 鈕一樣大＝同寬（LINE 鈕是這個框的滿版、最寬 400）、同高 40
+          if(mbGReady&&$('mb_form').style.display!=='none'&&(mbGBtnLang!==mbL()||mbGBtnW!==gw)){
+            try{ btn.innerHTML=''; google.accounts.id.renderButton(btn,{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'rectangular',logo_alignment:'left',width:gw,locale:(mbL()==='zh'?'zh-TW':mbL())}); mbGBtnLang=mbL(); mbGBtnW=gw; }
             catch(e){ mbGFailed=true; mbGRender(); }
           }
         }
       }
+      function mbGWidth(b){ return Math.max(200,Math.min(400,Math.round((b&&b.clientWidth)||0))); }   // Google 元件的寬度只收 200～400
+      var mbGRsz=null;   // 手機轉橫直、視窗拉寬拉窄：寬度真的變了才重畫 Google 鈕（捲動時網址列伸縮只改高度，不會重畫）
+      window.addEventListener('resize',function(){ clearTimeout(mbGRsz); mbGRsz=setTimeout(function(){ var b=$('mb_gbtn'); if(mbGReady&&!mbGTok&&b&&b.style.display!=='none'&&b.clientWidth&&mbGBtnW!==mbGWidth(b)) mbGRender(); },250); });
       function mbGSignOut(){ mbGDrop(); try{ google.accounts.id.disableAutoSelect(); }catch(e){} $('mb_msg').innerHTML=''; $('mb_pay').style.display='none'; $('mb_pay').innerHTML=''; mbGRender(); mbQuote(); }
       function mbGCred(resp){
         var tk=resp&&resp.credential; if(!tk||typeof tk!=='string') return;
@@ -699,11 +703,19 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         if(!v||typeof v!=='object'||typeof v.state!=='string'||typeof v.nonce!=='string'||!(Date.now()-(+v.at||0)<MBL_TTL)) return null;
         return v;
       }
+      /* 2026-12-17 有出現「用 LINE 登入」按鈕時（試行帶 ?llogin=1，或正式開放後的所有訪客），頁面上兩句說明改成「LINE 或 Google 登入」。
+         HTML 裡原本那兩句（只寫 Google）留給不跑程式的讀者：LINE 登入沒開時仍然正確，所以這一版官網可以先推、不必跟開關同時。
+         用 textContent 整個換掉文字節點，不改 nodeValue：多語引擎記住的是舊節點，改舊節點會在下一次重掃時被它蓋回原句；新句在字典裡，英日文照常翻。 */
+      var MBL_COPY={
+        mb_note_login:'＊ 外部客戶請先付款再完成預約，款項核對後正式成立；線上預約限台灣電話；每次最長 3 小時、最短 1 小時、可分段預約。進駐／設址客戶選好時段後，請先用 LINE 或 Google 登入（LINE 請用平常與官方 LINE @mstars 聯絡的帳號；Google 請用留在我們這裡的 Email），即可使用每月贈送時數並直接完成預約；也可以改用官方 LINE 預約。',
+        mb_next_login:'若你是外部客戶，線上送出後會由專員確認時段與付款；若你已是進駐或設址客戶，請在線上預約時先用 LINE 或 Google 登入，或直接用官方 LINE 預約，以便套用每月贈送時數。'
+      };
+      function mbLCopy(){ for(var id in MBL_COPY){ var el=$(id); if(el) el.textContent=MBL_COPY[id]; } }
       function mbLInit(cfg){
         if(mbLCfg||!cfg||!/^\d{6,12}$/.test(String(cfg.channelId||''))) return;
         if(cfg.mode!=='live'&&!(cfg.mode==='test'&&/[?&]llogin=1(?:&|$)/.test(location.search))) return;   // 試行期間要網址帶 ?llogin=1
         if(!$('mb_g')||!$('mb_lbtn')) return;
-        mbLCfg=cfg; mbLOn=true; $('mb_lbtn').onclick=mbLStart; mbGRender();
+        mbLCfg=cfg; mbLOn=true; $('mb_lbtn').onclick=mbLStart; mbGRender(); mbLCopy();
       }
       /* 按下「用 LINE 登入」：記下 state／nonce 與剛選的時段，再轉到 LINE。
          這個分頁（sessionStorage）記完整的，含已經填的姓名電話；同一個瀏覽器（localStorage）只記時段、不記個人資料。 */
@@ -1005,7 +1017,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         </ul>
       </div>
     </div>
-    <p class="next-step-note">若你是外部客戶，線上送出後會由專員確認時段與付款；若你已是進駐或設址客戶，請在線上預約時先用 Google 登入，或直接用官方 LINE 預約，以便套用每月贈送時數。</p>
+    <p class="next-step-note" id="mb_next_login">若你是外部客戶，線上送出後會由專員確認時段與付款；若你已是進駐或設址客戶，請在線上預約時先用 Google 登入，或直接用官方 LINE 預約，以便套用每月贈送時數。</p>
   </div></section>
 
   <section class="seg-ivory"><div class="wrap">
@@ -1113,7 +1125,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
   <a class="primary" href="https://line.me/R/ti/p/@mstars" target="_blank" rel="noopener">LINE</a>
   <a href="#booking-wtc">預約</a>
 </div>
-<script src="i18n-boot.js?v=2026121601" data-full="i18n.js?v=2026121601"></script>
+<script src="i18n-boot.js?v=2026121701" data-full="i18n.js?v=2026121701"></script>
 <script defer src="chat-widget.js?v=20261206"></script>
 <script src="assets/ms-track.js?v=20261206" defer></script>
 <script src="assets/meeting-attribution.js?v=20261202" defer></script>
