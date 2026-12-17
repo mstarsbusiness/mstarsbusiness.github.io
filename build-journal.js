@@ -224,7 +224,7 @@ function postPage(post, allPosts) {
 <link rel="icon" href="../favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="../assets/pages.css?v=20261024b">
-<link rel="stylesheet" href="../assets/site-chrome.css?v=2026121702">
+<link rel="stylesheet" href="../assets/site-chrome.css?v=2026121703">
 ${BODY_CSS}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
@@ -327,7 +327,7 @@ function journalPage(posts) {
 <link rel="icon" href="favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="assets/pages.css?v=20261024b">
-<link rel="stylesheet" href="assets/site-chrome.css?v=2026121702">
+<link rel="stylesheet" href="assets/site-chrome.css?v=2026121703">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
