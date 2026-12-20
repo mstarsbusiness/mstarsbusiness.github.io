@@ -30,7 +30,12 @@ jobs:
           ref: main
           fetch-depth: 0      # IndexNow 要比對「這次推送前」的版本，它不一定在最近兩個提交裡
 
+      # 2026-12-20：捕夢網主機偶爾連線逾時（12/17、12/20 各一次「Timeout (control socket)」），那一次的檔案就沒上去。
+      #   改成：等主機回應從 30 秒加到 60 秒；第一次失敗＝等 45 秒自動再傳一次，第二次也失敗才算失敗、才會寄信。
+      #   兩個步驟的設定要一樣（改 exclude、帳號、路徑時兩邊一起改；套件釘的 commit 也是）。
       - name: Deploy to 捕夢網 public_html
+        id: ftp1
+        continue-on-error: true   # 第一次沒傳完先不算失敗，下面會再試一次
         uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5（拿得到 FTP 密碼的第三方套件，一定要釘 commit；升級時重查新版 commit 再換）
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -38,6 +43,39 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps          # 加密傳輸；若主機不支援可改成 ftp
           port: 21
+          timeout: 60000          # 等主機回應 60 秒（預設 30 秒）
+          server-dir: ./public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            README.md
+            CNAME
+            .nojekyll
+            CLAUDE_HANDOFF.md
+            CLAUDE_說明書_20260708.md
+            CODEX_說明書_20260708.md
+            _要上傳清單_20260708.md
+            部署與發文教學.pdf
+            config.yml
+            build-journal.js
+            validate-site.js
+            工具_*.js
+
+      - name: 第一次沒傳完：等 45 秒
+        if: steps.ftp1.outcome == 'failure'
+        run: sleep 45
+
+      - name: Deploy to 捕夢網 public_html（自動重試）
+        if: steps.ftp1.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5（拿得到 FTP 密碼的第三方套件，一定要釘 commit；升級時重查新版 commit 再換）
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps          # 加密傳輸；若主機不支援可改成 ftp
+          port: 21
+          timeout: 60000          # 等主機回應 60 秒（預設 30 秒）
           server-dir: ./public_html/
           exclude: |
             **/.git*
