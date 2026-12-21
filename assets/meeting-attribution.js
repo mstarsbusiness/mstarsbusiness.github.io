@@ -19,6 +19,13 @@
         context = JSON.parse(sessionStorage.getItem(key) || 'null');
       }
     } catch (_) { /* tracking must never stop booking */ }
+    // 2026-12-21：不是直接落在預約頁的訪客（先看首頁、文章、價格頁再來訂），改用 ms-track.js 記下的第一次進站來源
+    if (!context) {
+      try {
+        var ft = JSON.parse(sessionStorage.getItem('ms_first_touch_v1') || 'null');
+        if (ft && (ft.source || ft.referrer)) context = ft;
+      } catch (_) { /* tracking must never stop booking */ }
+    }
     window.msMeetingAttribution = context;
   } catch (_) { /* optional tracking */ }
 })();

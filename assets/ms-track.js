@@ -34,6 +34,23 @@
     try { window.gtag('event', name, params || {}); } catch (e) {}
   }
   window.msTrack = track;
+  // ③ 第一次進站的來源（2026-12-21）：訪客在這個分頁第一次進站時，記下搜尋引擎／AI／社群的網域與 utm 代碼，
+  //    存在 sessionStorage（關掉分頁就沒了）。會議室預約（meeting-attribution.js）在訪客不是直接落在預約頁時改用這一筆。
+  //    只記網域與活動代碼，不記完整網址、不記個資；直接打網址或不認得的來源＝記「沒有」，之後站內換頁不覆蓋。
+  try {
+    var FT = 'ms_first_touch_v1';
+    if (!window.sessionStorage.getItem(FT)) {
+      var ref = document.referrer ? new URL(document.referrer) : null;
+      var internal = ref && ref.origin === location.origin;
+      if (!internal) {
+        var qs = new URLSearchParams(location.search);
+        var code = function (v, max) { return v && v.length <= max && /^[a-z0-9_-]+$/i.test(v) ? v : ''; };
+        var host = ref && /(^|\.)(?:google\.com(?:\.tw)?|chatgpt\.com|chat\.openai\.com|claude\.ai|perplexity\.ai|copilot\.microsoft\.com|bing\.com|facebook\.com|instagram\.com|line\.me|lin\.ee|pro360\.com\.tw|maps\.apple\.com|wezoo\.com)$/.test(ref.hostname) ? ref.hostname : '';
+        var src = code(qs.get('utm_source'), 30);
+        window.sessionStorage.setItem(FT, JSON.stringify(src || host ? { source: src, medium: code(qs.get('utm_medium'), 20), campaign: code(qs.get('utm_campaign'), 40), referrer: host, entry: location.pathname } : {}));
+      }
+    }
+  } catch (e) {}
   // ② 全站點擊事件（capture 階段＝target=_blank 的外連也攔得到）
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a') : null;
