@@ -1450,6 +1450,41 @@ Object.assign(T, { // 2026-12-06 台北借址登記價格比較固定頁（taipe
 Object.assign(T, { // 2026-12-06 會議室預約：已比對到既有客戶（免先付款）時，按鈕改顯示這一句（原本一律「下一步：付款」）
 "下一步：完成預約":["Next: Complete booking", "次へ：予約を完了"]
 });
+Object.assign(T, { // 2026-12-22 老闆：減少「額滿」、改「開放候補・歡迎洽詢」（各頁常見問題保留一次明說額滿）
+"獨立辦公室｜月租 NT$10,000 起（開放候補）→":["Private office | from NT$10,000/month (waiting list open) →", "個室オフィス｜月額NT$10,000〜（キャンセル待ち受付中）→"],
+"借址登記｜世貿館年繳 NT$18,000 起（開放候補）→":["Registered address | WTC Branch from NT$18,000/year (waiting list open) →", "登記住所｜世貿館 年額NT$18,000〜（キャンセル待ち受付中）→"],
+"開放候補・歡迎洽詢":["Waiting list open · ask us", "キャンセル待ち受付中・お気軽にご相談ください"],
+"兩館開放候補・歡迎洽詢":["Waiting list open at both branches · ask us", "両館キャンセル待ち受付中・お気軽にご相談ください"],
+"目前名額：兩館借址登記開放候補，歡迎洽詢釋出時間。名額釋出時，候補名單優先通知。":["Availability: the waiting list for registration addresses is open at both branches — ask us about expected openings. When a place becomes available, the waiting list is notified first.", "空き状況：登記住所は両館ともキャンセル待ちを受付中です。空き時期はお気軽にお問い合わせください。空きが出た際は、キャンセル待ちの方へ優先的にご案内します。"],
+"共享座位與獨立辦公室兩館開放候補登記，歡迎洽詢。":["The waiting list for dedicated desks and private offices is open at both branches — ask us for details.", "専用デスク・個室オフィスは両館ともキャンセル待ちを受付中です。お気軽にご相談ください。"],
+"兩館目前額滿，依候補順序通知":["Both branches are currently full; we notify the waiting list in order", "両館とも現在満室です。キャンセル待ちの順番にご連絡します"],
+"目前名額：兩館獨立辦公室與共享座位開放候補登記；名額釋出時，候補名單優先通知。":["Availability: the waiting list for private offices and dedicated desks is open at both branches. When a space becomes available, the waiting list is notified first.", "空き状況：個室オフィス・専用デスクは両館ともキャンセル待ちを受付中です。空きが出た際は、キャンセル待ちの方へ優先的にご案内します。"],
+"兩館開放候補登記，歡迎洽詢。":["The waiting list is open at both branches — ask us for details.", "両館ともキャンセル待ちを受付中です。お気軽にご相談ください。"],
+"兩館獨立辦公室開放候補登記，歡迎來電 0903-368-856 或加 LINE @mstars 詢問釋出時間。":["The waiting list for private offices is open at both branches. Call 0903-368-856 or add LINE @mstars to ask about expected openings.", "両館の個室オフィスはキャンセル待ちを受付中です。空き時期は 0903-368-856 または LINE @mstars までお問い合わせください。"],
+"目前名額：會議室兩館皆可直接預約；借址登記、獨立辦公室與共享座位開放候補登記，歡迎洽詢。":["Availability: meeting rooms at both branches can be booked directly. The waiting list is open for registration addresses, private offices and dedicated desks — ask us for details.", "空き状況：会議室は両館とも直接ご予約いただけます。登記住所・個室オフィス・専用デスクはキャンセル待ちを受付中です。お気軽にご相談ください。"],
+"目前名額：會議室兩館皆可直接預約；世貿館借址登記尚有名額，可直接申請；信義館借址、獨立辦公室與共享座位開放候補登記，歡迎洽詢。":["Availability: meeting rooms at both branches can be booked directly. Registration addresses are available at the WTC Branch and you can apply now. The waiting list is open for Xinyi Branch registration addresses, private offices and dedicated desks.", "空き状況：会議室は両館とも直接ご予約いただけます。世貿館の登記住所は空きがあり、直接お申し込みいただけます。信義館の登記住所、個室オフィス、専用デスクはキャンセル待ちを受付中です。"],
+"借址登記開放候補，歡迎洽詢":["The waiting list for address registration is open — ask us", "住所登記はキャンセル待ちを受付中です。お気軽にご相談ください"],
+"；獨立辦公室開放候補登記，歡迎洽詢。":["; the waiting list for private offices is open — ask us for details.", "。個室オフィスはキャンセル待ちを受付中です。お気軽にご相談ください。"],
+"平日 10:00–17:00 歡迎預約參觀，實際走一趟最清楚。借址登記開放候補、暫不安排借址參觀，可先登記候補，有名額會依序通知。":["Visits are welcome by appointment on weekdays 10:00–17:00 — seeing the space is the best way to decide. Address registration is open for waiting-list sign-up and we are not arranging visits for it at the moment; join the waiting list and we will notify you in order when a place opens.", "平日10:00〜17:00にご予約いただければ見学できます。実際にご覧いただくのが一番です。住所登記はキャンセル待ちを受付中で、住所登記の見学は現在ご案内しておりません。先にご登録いただければ、空きが出た際に順番にご連絡します。"],
+"目前獨立辦公室與借址登記開放候補":["The waiting list is currently open for private offices and address registration", "現在、個室オフィスと住所登記はキャンセル待ちを受付中です"],
+"目前開放候補":["is currently open for waiting-list sign-up", "現在キャンセル待ちを受付中です"],
+"同樣開放候補":["is also open for waiting-list sign-up", "同じくキャンセル待ちを受付中です"],
+"：信義館借址開放候補；":[": the waiting list for Xinyi address registration is open; ", "：信義館の住所登記はキャンセル待ちを受付中です。"],
+"同樣開放候補，歡迎洽詢。":[" also has a waiting list open — ask us for details.", "も同じくキャンセル待ちを受付中です。お気軽にご相談ください。"],
+"：目前需先候補，歡迎洽詢釋出時間。":[": you would need to join the waiting list first — ask us about expected openings.", "：現在はキャンセル待ちのご登録が必要です。空き時期はお気軽にお問い合わせください。"],
+"（繳 11 送 1，含設址；信義館設址需候補）":[" (pay 11 months, get 1 free; includes registered address — waiting list applies to the Xinyi address)", "（11か月分で12か月利用、登記住所込み。信義館の登記住所はキャンセル待ち）"],
+"；年繳 49,500 含設址（信義館設址需候補），":["; the annual plan at NT$49,500 includes the registered address (waiting list applies to the Xinyi address), ", "。年払い49,500元は登記住所込み（信義館の登記住所はキャンセル待ち）で、"],
+"目前開放候補登記":["The waiting list is currently open", "現在キャンセル待ちを受付中です"],
+"平日 10:00–17:00 歡迎預約參觀。獨立辦公室開放候補登記，最快 2027 年 2 月可能有 1 間釋出（視現有租約而定），先登記候補比較不會錯過。":["Visits are welcome by appointment on weekdays 10:00–17:00. The waiting list for private offices is open; one may become available in February 2027 at the earliest (depending on current leases), so joining early helps you not miss out.", "平日10:00〜17:00に見学予約を受け付けています。個室オフィスはキャンセル待ちを受付中で、早ければ2027年2月に1室空く可能性があります（現在の契約状況によります）。早めのご登録がおすすめです。"],
+"兩館借址登記開放候補，歡迎洽詢":["The waiting list for address registration is open at both branches — ask us", "住所登記は両館ともキャンセル待ちを受付中です。お気軽にご相談ください"],
+"（兩館開放候補登記，歡迎洽詢）":[" (waiting list open at both branches, enquiries welcome)", "（両館ともキャンセル待ち受付中・お気軽にご相談ください）"],
+"獨立辦公室：兩館開放候補。信義館最快 2027 年 2 月可能有 1 間辦公室釋出，視現有租約而定，尚未確定。":["Private offices: waiting list open at both branches. One office at the Xinyi Branch may become available in February 2027 at the earliest, depending on existing leases — not yet confirmed.", "個室オフィス：両館ともキャンセル待ちを受付中です。信義館では早ければ2027年2月に1室空きが出る可能性がありますが、現契約次第のため未確定です。"],
+"共享座位：兩館開放候補。":["Dedicated desks: waiting list open at both branches.", "コワーキング席：両館ともキャンセル待ちを受付中です。"],
+"年費 18,000 元含稅（平均每月 1,500 元）＋押金 1,500 元，首期 19,500 元；開放候補登記，歡迎洽詢":["NT$18,000/year incl. tax (about NT$1,500/month) + NT$1,500 deposit; first payment NT$19,500. Waiting list open, enquiries welcome", "年額18,000元税込（月平均1,500元）＋保証金1,500元、初回19,500元。キャンセル待ち受付中、お気軽にご相談ください"],
+"年費 21,600 元含稅（平均每月 1,800 元）＋押金 1,800 元，首期 23,400 元；開放候補登記，歡迎洽詢":["NT$21,600/year incl. tax (about NT$1,800/month) + NT$1,800 deposit; first payment NT$23,400. Waiting list open, enquiries welcome", "年額21,600元税込（月平均1,800元）＋保証金1,800元、初回23,400元。キャンセル待ち受付中、お気軽にご相談ください"],
+"兩館開放候補登記，歡迎洽詢；費用與服務內容請看方案頁。":["The waiting list is open at both branches; see the plan page for fees and services.", "両館ともキャンセル待ちを受付中です。料金とサービス内容はプランページをご覧ください。"],
+"，以及多數特許行業，也無法或不建議以借址登記辦理。食品類型公司（製造、批發、零售、進口、網路販售），本中心亦不受理登記。影音、直播類型的公司世貿館不受理，僅能登記信義館（目前開放候補）。可先用官網的":[", and most licensed industries also cannot, or are not advised to, use address registration. We also do not accept registration of food companies (manufacturing, wholesale, retail, import, online sales). Video and live-streaming companies are not accepted at the WTC Branch and can only register at the Xinyi Branch (waiting list open). You can first check with the website's ", "、そして多くの許可業種も住所登記はできない、またはおすすめできません。食品関連の会社（製造、卸売、小売、輸入、ネット販売）の登記もお受けしていません。映像・ライブ配信関連の会社は世貿館では受け付けておらず、信義館のみ登記できます（キャンセル待ち受付中）。まずはサイトの"]
+});
 Object.assign(T, { // 2026-12-08 辦公室／座位額滿句、價格頁辰星段
 "目前兩館滿租，可登記候補。":["Both branches are currently fully let; waitlist available.", "現在、両拠点とも満室です。キャンセル待ちを受け付けています。"]
 ,"（目前兩館皆額滿，可登記候補）":[" (currently full at both branches; waitlist available)", "（現在、両拠点とも満室・キャンセル待ち受付中）"]
