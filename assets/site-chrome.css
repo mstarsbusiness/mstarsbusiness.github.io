@@ -356,3 +356,9 @@ html body.lux:has(.gal .imgbox) .gal figure > figcaption{color:#D8D2C4!important
 html body :is(.hero2,.journal-hero) h1,html body header.top ~ * .article-card h1{text-wrap:balance}
 @media(max-width:430px){html[lang^="en"] body header.top .btxt small,html[lang^="en"] body header.top .brand small{display:none}}
 html body:has(.stage) header.top ~ .wrap a{border-radius:10px!important}
+/* 12/24 手機頁首：英文、日文的按鈕字比較長，會蓋到店名 → 店名不縮、按鈕縮字距，不夠就換兩行 */
+@media(max-width:430px){
+  html body header.top .brand{flex:none}
+  html body header.top .topnav{min-width:0}
+  html:is([lang^="en"],[lang^="ja"]) body header.top .topnav a.book{min-width:0;white-space:normal;text-align:center;font-size:.75rem!important;line-height:1.2;letter-spacing:.02em!important;padding:5px 9px!important}
+}
