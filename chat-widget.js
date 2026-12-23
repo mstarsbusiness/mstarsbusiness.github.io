@@ -7,14 +7,37 @@
   if (window.__msChatLoaded) return; window.__msChatLoaded = true;
   var ENDPOINT = 'https://morning-stars-right.netlify.app/.netlify/functions/web-chat';
   var GOLD = '#b08642';
-  var GREET = '您好！我是辰星商務中心線上客服 😊 想了解公司設址登記、辦公室，或會議室預約嗎？';
-  var CHIPS = ['公司設址怎麼收費？', '會議室如何預約？', '我想預約參觀'];
+  /* 三種語言（2026-12-24 老闆：英文頁與日文頁的開場白和按鈕也要換）。
+     英文頁（/en/）沒有載入字典，日文是在中文頁上切換的 → 聊天視窗自己帶三種文字，不靠 i18n.js；
+     快速問題按下去送出的就是畫面上那一句，AI 才會用同一種語言回。日文、英文跟 i18n.js 字典裡的一樣，兩邊不會搶著換。 */
+  var TXT = {
+    zh: { greet: '您好！我是辰星商務中心線上客服 😊 想了解公司設址登記、辦公室，或會議室預約嗎？',
+      chips: ['公司設址怎麼收費？', '會議室如何預約？', '我想預約參觀'],
+      open: '線上客服', head: '辰星商務中心 線上客服', sub: '一般約幾秒回覆 · AI 即時為您服務', close: '關閉', ph: '輸入訊息…', send: '送出',
+      note: '由 AI 即時回覆、細節由專人確認；對話保存 180 天，請勿輸入身分證號或帳號等敏感資料', privacy: '隱私權政策',
+      again: '不好意思，請再說一次好嗎？😊', fail: '不好意思，連線出了點狀況，您可以加 LINE @mstars 或電 0903-368-856 🙏' },
+    en: { greet: 'Hello! This is Morning Stars live chat 😊 Would you like to know about company registration addresses, offices, or booking a meeting room?',
+      chips: ['How much does a registered address cost?', 'How do I book a meeting room?', "I'd like to book a tour"],
+      open: 'Live Chat', head: 'Morning Stars Live Chat', sub: 'Usually replies in seconds · AI assists you instantly', close: 'Close', ph: 'Type a message…', send: 'Send',
+      note: 'Instant replies by AI; details confirmed by our staff. Chats are kept for 180 days — please do not enter ID or account numbers.', privacy: 'Privacy',
+      again: 'Sorry, could you say that again? 😊', fail: 'Sorry, we have a connection problem. Please add us on LINE (@mstars) or call 0903-368-856.' },
+    ja: { greet: 'こんにちは！辰星商務中心のオンラインサポートです 😊 会社の住所登記、オフィス、会議室のご予約についてお知りになりたいですか？',
+      chips: ['住所登記の料金は？', '会議室はどう予約しますか？', '見学を予約したい'],
+      open: 'オンラインサポート', head: '辰星商務中心 オンラインサポート', sub: '通常数秒で返信 · AIが即時対応', close: '閉じる', ph: 'メッセージを入力…', send: '送信',
+      note: 'AIが即時に返信し、詳細は担当者が確認します。会話は180日間保存されます。身分証番号や口座番号などの機密情報は入力しないでください', privacy: 'プライバシーポリシー',
+      again: '申し訳ございません、もう一度お願いできますか？😊', fail: '申し訳ございません、接続に問題が発生しました。LINE（@mstars）または 0903-368-856 までご連絡ください。' }
+  };
+  function pageLang() {
+    if (location.pathname.indexOf('/en/') === 0) return 'en';
+    var l = ''; try { l = localStorage.getItem('ms_lang') || ''; } catch (e) {}
+    return l === 'en' || l === 'ja' ? l : 'zh';
+  }
+  var L = pageLang(), t = TXT[L];
   var STORE = 'ms_chat_v1';
   // 2026-12-24 客服人物頭像（插畫，跟自助簽收頁同一位）；圖讀不到就退回原本的 💬，不影響聊天。
   // 樣式名稱一律 msc- 開頭：內頁自己有 .head 這種名字，撞到會把頭像撐成長條
   var FACE = '/images/kefu/kefu-face-192.webp';
   function face(cls) { return '<img class="msc-av ' + cls + '" src="' + FACE + '" alt="" width="192" height="192" onerror="this.remove()">'; }
-  var EN = location.pathname.indexOf('/en/') === 0;
   // 對話代碼（2026-11-06）：瀏覽器隨機產生、不含個資，讓伺服器把同一位訪客的多句話串在一起存檔（保存 180 天，見隱私權政策）
   var SID = '';
   try { SID = localStorage.getItem('ms_chat_sid') || ''; } catch (e) {}
@@ -23,9 +46,6 @@
     SID = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
     try { localStorage.setItem('ms_chat_sid', SID); } catch (e) {}
   }
-  var NOTE = EN ? 'Instant replies by AI; details confirmed by our staff. Chats are kept for 180 days — please do not enter ID or account numbers.'
-                : '由 AI 即時回覆、細節由專人確認；對話保存 180 天，請勿輸入身分證號或帳號等敏感資料';
-
   // ---- 對話記錄（跨頁延續，存 localStorage）----
   var history = [];
   try { history = JSON.parse(localStorage.getItem(STORE) || '[]') || []; } catch (e) { history = []; }
@@ -87,16 +107,16 @@
 
   // ---- DOM ----
   var bubble = document.createElement('div');
-  bubble.className = 'msc-bubble'; bubble.setAttribute('aria-label', '線上客服');
+  bubble.className = 'msc-bubble'; bubble.setAttribute('role', 'button');
   bubble.innerHTML = '<span>💬</span>' + face('msc-av-big') + '<span class="dot"></span>';
   var panel = document.createElement('div');
   panel.className = 'msc-panel';
   panel.innerHTML =
-    '<div class="msc-head">' + face('msc-av-head') + '<div class="t">辰星商務中心 線上客服<small>一般約幾秒回覆 · AI 即時為您服務</small></div><div class="x" role="button" aria-label="關閉">×</div></div>' +
+    '<div class="msc-head">' + face('msc-av-head') + '<div class="t"><span id="mscHead"></span><small id="mscSub"></small></div><div class="x" role="button">×</div></div>' +
     '<div class="msc-body" id="mscBody"></div>' +
     '<div class="msc-chips" id="mscChips"></div>' +
-    '<div class="msc-foot"><input id="mscInput" type="text" placeholder="輸入訊息…" autocomplete="off"><button id="mscSend">送出</button></div>' +
-    '<div class="msc-note">' + NOTE + ' <a href="/privacy-policy.html" target="_blank" rel="noopener" style="color:inherit">' + (EN ? 'Privacy' : '隱私權政策') + '</a></div>';
+    '<div class="msc-foot"><input id="mscInput" type="text" autocomplete="off"><button id="mscSend"></button></div>' +
+    '<div class="msc-note"><span id="mscNote"></span> <a id="mscPriv" href="/privacy-policy.html" target="_blank" rel="noopener" style="color:inherit"></a></div>';
   document.body.appendChild(bubble); document.body.appendChild(panel);
 
   var body = panel.querySelector('#mscBody');
@@ -115,11 +135,11 @@
     chipsBox.innerHTML = '';
     if (history.length > 1) { chipsBox.style.display = 'none'; return; }
     chipsBox.style.display = 'flex';
-    CHIPS.forEach(function (c) { var b = document.createElement('div'); b.className = 'msc-chip'; b.textContent = c; b.onclick = function () { send(c); }; chipsBox.appendChild(b); });
+    t.chips.forEach(function (c) { var b = document.createElement('div'); b.className = 'msc-chip'; b.textContent = c; b.onclick = function () { send(c); }; chipsBox.appendChild(b); });
   }
   function renderHistory() {
     body.innerHTML = '';
-    if (!history.length) addRow('assistant', GREET);
+    if (!history.length) addRow('assistant', t.greet);
     else history.forEach(function (m) { addRow(m.role, m.content); });
     showChips();
   }
@@ -130,7 +150,7 @@
     input.value = '';
     history.push({ role: 'user', content: text }); save();
     addRow('user', text); showChips();
-    if (!gaMsg) { gaMsg = true; ga('chat_message', { msg_count: history.filter(function (m) { return m.role === 'user'; }).length, lang: EN ? 'en' : 'zh' }); }
+    if (!gaMsg) { gaMsg = true; ga('chat_message', { msg_count: history.filter(function (m) { return m.role === 'user'; }).length, lang: L }); }
     busy = true; sendBtn.disabled = true;
     var typing = document.createElement('div'); typing.className = 'msc-row b';
     typing.innerHTML = '<div class="msc-msg"><div class="msc-typing"><span></span><span></span><span></span></div></div>';
@@ -139,14 +159,14 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         typing.remove();
-        var reply = (j && j.reply) ? j.reply : '不好意思，請再說一次好嗎？😊';
+        var reply = (j && j.reply) ? j.reply : t.again;
         history.push({ role: 'assistant', content: reply }); save();
         addRow('assistant', reply);
         if (j && j.handoff && !gaHandoff) { gaHandoff = true; ga('chat_handoff', { handoff_type: String(j.handoff).slice(0, 10) }); }
       })
       .catch(function () {
         typing.remove();
-        addRow('assistant', '不好意思，連線出了點狀況，您可以加 LINE @mstars 或電 0903-368-856 🙏');
+        addRow('assistant', t.fail);
       })
       .then(function () { busy = false; sendBtn.disabled = false; input.focus(); });
   }
@@ -173,5 +193,15 @@
   sendBtn.onclick = function () { send(); };
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });
 
-  renderHistory();
+  // ---- 換語言：開頁時套一次；訪客在頁面上切換中文／日文（html 的 lang 會變）就跟著換，已經聊過的內容不動 ----
+  function setText(id, v) { panel.querySelector('#' + id).textContent = v; }
+  function relabel() {
+    L = pageLang(); t = TXT[L];
+    bubble.setAttribute('aria-label', t.open); panel.querySelector('.x').setAttribute('aria-label', t.close);
+    setText('mscHead', t.head); setText('mscSub', t.sub); setText('mscSend', t.send); setText('mscNote', t.note); setText('mscPriv', t.privacy);
+    input.placeholder = t.ph;
+    if (history.length) showChips(); else renderHistory();
+  }
+  renderHistory(); relabel();
+  if (typeof MutationObserver !== 'undefined') new MutationObserver(function () { if (pageLang() !== L) relabel(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
