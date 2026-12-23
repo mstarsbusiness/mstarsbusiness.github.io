@@ -1450,6 +1450,23 @@ Object.assign(T, { // 2026-12-06 台北借址登記價格比較固定頁（taipe
 Object.assign(T, { // 2026-12-06 會議室預約：已比對到既有客戶（免先付款）時，按鈕改顯示這一句（原本一律「下一步：付款」）
 "下一步：完成預約":["Next: Complete booking", "次へ：予約を完了"]
 });
+Object.assign(T, { // 2026-12-23 方案指南：獨立辦公室兩館價格分開列
+"信義館月租 NT$10,000 起":["Xinyi Branch: from NT$10,000 / month", "信義館 月額 NT$10,000〜"],
+"世貿館月租 NT$20,000 起":["WTC Branch: from NT$20,000 / month", "世貿館 月額 NT$20,000〜"],
+"信義館 NT$10,000 起":["Xinyi: NT$10,000 up", "信義館 NT$10,000〜"],
+"世貿館 NT$20,000 起":["WTC: NT$20,000 up", "世貿館 NT$20,000〜"],
+"月租，視空間大小而定":["Monthly rent, depending on size", "月額・広さにより異なります"],
+"信義館 月 10,000 起":["Xinyi: from $10,000/mo", "信義館 月額10,000〜"],
+"世貿館 月 20,000 起":["WTC: from $20,000/mo", "世貿館 月額20,000〜"],
+"本頁資訊更新日期：2026 年 12 月 23 日":["Last updated: December 23, 2026", "最終更新日：2026年12月23日"],
+"獨立辦公室｜月租信義館 NT$10,000 起、世貿館 NT$20,000 起（開放候補）→":["Private office | Xinyi from NT$10,000/month, WTC from NT$20,000/month (waiting list open) →", "個室オフィス｜月額 信義館NT$10,000〜・世貿館NT$20,000〜（キャンセル待ち受付中）→"],
+"有。辰星的小坪數獨立辦公室最小即適合一人使用，許多租用夥伴就是把它當成自己的獨立工作室——可上鎖、可自由佈置，能專心工作也能接待客戶，月租信義館 NT$10,000 元起、世貿館 NT$20,000 元起。":["Yes. Our smallest private offices are sized for one person, and many members use them as their own independent studio — lockable, freely furnished, great for focused work and client meetings, from NT$10,000 per month at the Xinyi Branch and NT$20,000 per month at the WTC Branch.", "はい。最小の個室オフィスは一人利用にぴったりで、多くの方が自分専用のスタジオとして利用しています。施錠可能・自由にレイアウトでき、集中作業にも来客対応にも最適。月額は信義館 NT$10,000 から、世貿館 NT$20,000 から。"],
+"信義館月租 NT$10,000 元起、世貿館月租 NT$20,000 元起，實際金額視空間大小而定，已包含水電管理、辦公桌椅與基本服務。":["From NT$10,000/month at the Xinyi Branch and NT$20,000/month at the WTC Branch; the actual amount depends on size and includes utilities and management, desks and chairs, and basic services.", "月額は信義館NT$10,000〜、世貿館NT$20,000〜。実際の金額は広さにより異なり、水道光熱・管理、デスク・椅子、基本サービスを含みます。"],
+"一至八人團隊若需要每天固定使用、可上鎖並能接待客戶的空間，獨立辦公室比共享座位合適。辰星月租信義館 NT$10,000 起、世貿館 NT$20,000 起，包含公共空間、辦公設備與基本服務，實際依館別、坪數及空房狀況報價。":["For teams of one to eight who need daily use of a lockable space where clients can be received, a private office suits better than a shared desk. Morning Stars starts from NT$10,000 per month at the Xinyi Branch and NT$20,000 per month at the WTC Branch, including common areas, office equipment and basic services; the actual quote depends on branch, size and availability.", "1〜8名のチームが毎日利用でき、施錠可能で来客対応もできるスペースが必要なら、シェアデスクより個室オフィスが適しています。辰星は信義館が月額 NT$10,000〜、世貿館が月額 NT$20,000〜、共用スペース・オフィス設備・基本サービスを含み、実際の見積は拠点・広さ・空室状況によります。"],
+"事業成長後可升級：共享座位月租 4,500 元起（押金兩個月），1–8 人獨立辦公室月租信義館 10,000 元起、世貿館 20,000 元起":["Upgrade as you grow: shared desks from NT$4,500/month (two months' deposit), private offices for 1–8 people from NT$10,000/month (Xinyi Branch) or NT$20,000/month (WTC Branch)", "事業の成長に合わせてアップグレード可能：シェアデスク月額4,500元〜（保証金2か月分）、1〜8名用個室オフィス月額 信義館10,000元〜・世貿館20,000元〜"],
+"事業成長後可彈性升級，從共享座位（月租 4,500 元起、押金兩個月）到 1–8 人獨立辦公室（月租信義館 10,000 元起、世貿館 20,000 元起）。":["Upgrade flexibly as your business grows — from a co-working seat (from NT$4,500/mo plus a two-month deposit) to a 1–8 person private office (from NT$10,000/mo at Xinyi, NT$20,000/mo at WTC).", "事業の成長に合わせて柔軟にアップグレード。コワーキング席（月額4,500〜・保証金2ヶ月分）から1〜8名の個室オフィス（月額 信義館10,000〜・世貿館20,000〜）まで。"],
+"資訊更新：2026 年 12 月 23 日":["Updated: December 23, 2026", "更新日：2026年12月23日"]
+});
 Object.assign(T, { // 2026-12-22 老闆：減少「額滿」、改「開放候補・歡迎洽詢」（各頁常見問題保留一次明說額滿）
 "獨立辦公室｜月租 NT$10,000 起（開放候補）→":["Private office | from NT$10,000/month (waiting list open) →", "個室オフィス｜月額NT$10,000〜（キャンセル待ち受付中）→"],
 "借址登記｜世貿館年繳 NT$18,000 起（開放候補）→":["Registered address | WTC Branch from NT$18,000/year (waiting list open) →", "登記住所｜世貿館 年額NT$18,000〜（キャンセル待ち受付中）→"],
