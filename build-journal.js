@@ -224,7 +224,7 @@ function postPage(post, allPosts) {
 <link rel="icon" href="../favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="../assets/pages.css?v=20261024b">
-<link rel="stylesheet" href="../assets/site-chrome.css?v=2026121703">
+<link rel="stylesheet" href="../assets/site-chrome.css?v=2026122302">
 ${BODY_CSS}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
@@ -274,7 +274,7 @@ ${header('../')}
 </main>
 ${footer('../')}
 ${mobileContactBar('../')}
-<script src="../i18n-boot.js?v=2026122301" data-full="../i18n.js?v=2026122301"></script>
+<script src="../i18n-boot.js?v=2026122302" data-full="../i18n.js?v=2026122302"></script>
 <script src="../assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -327,7 +327,7 @@ function journalPage(posts) {
 <link rel="icon" href="favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="assets/pages.css?v=20261024b">
-<link rel="stylesheet" href="assets/site-chrome.css?v=2026121703">
+<link rel="stylesheet" href="assets/site-chrome.css?v=2026122302">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -401,7 +401,7 @@ ${header('', 'journal.html')}
 </script>
 ${footer('')}
 ${mobileContactBar('')}
-<script src="i18n-boot.js?v=2026122301" data-full="i18n.js?v=2026122301"></script>
+<script src="i18n-boot.js?v=2026122302" data-full="i18n.js?v=2026122302"></script>
 <script src="assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>

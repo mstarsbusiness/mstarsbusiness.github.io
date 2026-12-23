@@ -1,0 +1,263 @@
+/* 首頁版面（2026-12-23 老闆：「把整體視覺質感再提升」）：暖／暗／白三版共用，放在 home.css、site-chrome.css 之後；只動版面與照片呈現，標題、內文、連結、結構化資料不變。
+   規則：一頁只有三種底（象牙白、紙色、曜石黑）、框線只用 1px 細線、照片與按鈕同一種圓角 10px、標題一律靠左。 */
+html body.v2{--ivory:#FAF8F3;--paper:#F1EBDD;--night:#1A1712;--gold:#A9803F;--gold-deep:#84602A;--gold-lit:#D9B878;
+  --txt:#2E2419;--txt-2:#574A3A;--line:rgba(58,46,34,.16);--line-d:rgba(217,184,120,.24);--btn:#84602A;--field:#FFFDF8;--r:10px;background:var(--ivory)}
+/* 暗版、白版：只換顏色，版面同一份 */
+html body.v2.t-dark{--ivory:#16140F;--paper:#1F1B14;--night:#0E0C08;--gold-deep:#D9B878;--txt:#F3EDE0;--txt-2:#C9C0B0;--line:rgba(245,241,232,.16);--field:#26221A;
+  --ink:#16140F;--ink-2:#211E18;--bone:#F3EDE0;--bone-dim:#D8D2C4;--champagne:#C9A24B;--champagne-lt:#D9B878;--stone:#A59C8C;--hair:rgba(245,241,232,.16);color:var(--txt)}
+html body.v2.t-light{--ivory:#FFFFFF;--paper:#F6F4F0;--txt:#1F1B16;--txt-2:#4A443C;--line:rgba(31,27,22,.14);--field:#FFFFFF;
+  --ink:#FFFFFF;--ink-2:#F6F4F0;--bone:#1F1B16;--bone-dim:#3E3933;--stone:#6F6960;--hair:rgba(31,27,22,.12);color:var(--txt)}
+html body.v2.t-dark #page-home :is(input,select,textarea){color:var(--txt)}
+html body.v2 #page-home section{padding:clamp(76px,9vw,136px) 0;border:0;background:var(--ivory)}
+html body.v2 .wrap{width:min(100%,1240px);max-width:1240px}
+html body.v2 #page-home :is(.venue,.price,.xcard,.vcard,.pcard,.guide-card,.os-card,.post,.svc){background:none!important;box-shadow:none!important;border:0!important;transform:none!important;overflow:visible}
+html body.v2 #page-home :is(.price,.xcard,.vcard,.guide-card,.os-card,.pcard)::before,html body.v2 #page-home .vcard::after,html body.v2 .imgbox::before,html body.v2 .ph::before,html body.v2 .ph.imgbox::after{display:none!important}
+html body.v2 .reveal{transform:translateY(14px);transition-duration:.7s}
+html body.v2 .reveal.in{transform:none}
+
+/* 頁首：首屏時透明疊在照片上，往下捲才變黑底 */
+html body.v2 header#hdr{background:linear-gradient(180deg,rgba(14,11,7,.6),rgba(14,11,7,0)) no-repeat;box-shadow:none;border-bottom:0;transition:background-color .2s}
+html body.v2 header#hdr.solid{background:rgba(26,23,18,.96);border-bottom:1px solid rgba(201,162,75,.2)}
+html body.v2:not(:has(#page-home.active)) header#hdr{background:rgba(26,23,18,.96)!important}
+html body.v2 .nav{max-width:1320px;min-height:84px}
+html body.v2 .sealwrap,html body.v2 .seal,html body.v2 .seal-img{width:46px!important;height:46px!important}
+html body.v2 .logo b{font-size:1.16rem!important}
+html body.v2 .logo small{color:#CDB488!important}
+html body.v2 .menu{gap:clamp(14px,1.7vw,28px)!important}
+html body.v2 .menu a{font-size:.85rem!important;color:#EFE8DA}
+
+/* 區塊標題：英文小標一行、中文大標一行，靠左 */
+html body.v2 .sec-head,html body.v2 .sec-head.center{text-align:left;margin-bottom:clamp(34px,4.4vw,64px)}
+html body.v2 .sec-head h2{font-size:clamp(1.9rem,3.5vw,2.9rem)!important;font-weight:600;letter-spacing:.03em;line-height:1.3;color:var(--txt)}
+html body.v2 #page-home .sec-head h2{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px}
+html body.v2 #page-home .sec-head h2 .en{display:block;margin:0!important;font-family:"Cormorant Garamond",serif;font-size:.95rem!important;font-weight:600;letter-spacing:.2em!important;line-height:1.3;text-transform:uppercase;color:var(--gold-deep)!important}
+html body.v2 #page-home :is(#introvideo,.pricing,.booking) .sec-head h2 .en{color:var(--gold-lit)!important}
+
+/* 首屏 */
+html body.v2 #page-home section.hero{height:100vh;height:100svh;min-height:640px;padding:0!important;align-items:flex-end;justify-content:flex-start;background:var(--night)}
+html body.v2 .hero::before{display:none}
+html body.v2 .hero::after{background:linear-gradient(90deg,rgba(14,11,7,.72) 0%,rgba(14,11,7,.4) 38%,rgba(14,11,7,0) 70%),linear-gradient(0deg,rgba(14,11,7,.62) 0%,rgba(14,11,7,0) 46%)}
+html body.v2 .hero .bg .hslide img{object-position:60% 40%;animation:v2drift 26s ease-out both}
+@keyframes v2drift{from{transform:scale(1.07)}to{transform:none}}
+html body.v2 .hero-content{text-align:left;width:min(100%,1240px);max-width:1240px;margin:0 auto;padding:0 40px clamp(56px,9vh,104px);filter:none}
+html body.v2 .hero h1{position:relative}
+html body.v2 .hero h1 .en{position:absolute;left:0;bottom:100%;display:block;margin:0 0 20px!important;white-space:nowrap!important;font-family:"Cormorant Garamond",serif;font-size:1.05rem!important;line-height:1.4!important;letter-spacing:.2em!important;font-weight:600!important;text-transform:uppercase;color:#EBD3A0!important;text-shadow:0 1px 3px rgba(0,0,0,.55),0 1px 16px rgba(0,0,0,.6)}
+html body.v2 .hero h1{font-size:clamp(2.7rem,5.3vw,4.7rem)!important;line-height:1.28!important;font-weight:600;letter-spacing:.02em!important;color:#FBF6EC;text-shadow:0 1px 26px rgba(0,0,0,.35)}
+html body.v2 .hero h1 .svc{font-size:clamp(1rem,1.5vw,1.25rem);letter-spacing:.22em;color:#F0E4CC;margin-top:22px;font-weight:500}
+html body.v2 .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:36px}
+html body.v2 .hero .cta,html body.v2 .hero-quick a,html body.v2 .hero-quick a.primary{margin:0!important;min-height:54px!important;min-width:0;padding:0 34px!important;font-size:.94rem!important;letter-spacing:.12em!important;box-shadow:none!important}
+html body.v2 .hero-quick{margin:0;gap:14px;align-items:center}
+html body.v2 .hero-quick a.primary{background:rgba(251,246,236,.1);border-color:rgba(251,246,236,.55);color:#FBF6EC}
+html body.v2 .hero-quick a:not(.primary){background:none;border-color:transparent;padding:0 12px!important;color:#F0E4CC;letter-spacing:.06em!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.v2 .hero-quick a:not(.primary):hover{color:#fff;text-decoration:underline;text-underline-offset:6px;transform:none}
+
+/* 關於：窗外就是 101 的那張照片靠左滿版 */
+html body.v2 .about-grid{grid-template-columns:1.12fr 1fr;gap:clamp(36px,6vw,92px);align-items:center}
+html body.v2 .about-grid .ph{aspect-ratio:auto;height:clamp(420px,52vw,680px);margin-left:calc((min(100vw,1240px) - 100vw)/2 - 40px);border-radius:0 var(--r) var(--r) 0!important;overflow:hidden}
+html body.v2 .about-grid .ph .ph-img{filter:none;object-position:60% 50%}
+html body.v2 #page-home #about .sec-head{margin-bottom:22px!important}
+html body.v2 #page-home #about p:not(.lead){margin-bottom:14px;color:var(--txt-2)}
+html body.v2 #page-home #about p.lead{margin-bottom:20px;line-height:1.7!important;color:var(--txt)}
+
+/* 影片：曜石黑底，左邊標題、右邊影片 */
+html body.v2 #page-home #introvideo{background:var(--night)!important;padding:clamp(64px,7vw,104px) 0}
+html body.v2 #introvideo .wrap{display:grid;grid-template-columns:1fr 1.9fr;gap:clamp(28px,5vw,76px);align-items:center}
+html body.v2 #introvideo .sec-head{margin:0}
+html body.v2 #introvideo .sec-head h2{color:#F5EFE2}
+html body.v2 #introvideo .film{position:static}
+html body.v2 #introvideo .film>div{border-radius:var(--r)!important;box-shadow:none!important}
+html body.v2 #introvideo .film p{text-align:left!important;color:#CFC4B0;opacity:1!important}
+
+/* 哪種方案適合你：一行一個情境，照著讀就選得到 */
+html body.v2 #page-home .quick-guide{background:var(--ivory)}
+html body.v2 #page-home #guide .sec-head{margin-bottom:14px}
+html body.v2 #page-home #guide p.guide-intro{margin:0 0 34px;text-align:left;max-width:none;color:var(--txt-2)}
+html body.v2 .guide-grid{display:block;border-top:1px solid var(--line)}
+html body.v2 #page-home .guide-card{display:grid;grid-template-columns:minmax(180px,.62fr) 1.5fr 1.12fr;gap:2px clamp(20px,3.4vw,52px);align-items:center;min-height:0;padding:26px 4px;border-bottom:1px solid var(--line)!important;transition:background-color .25s,padding .25s}
+html body.v2 #page-home .guide-card:hover{background:var(--paper)!important;padding-left:20px;padding-right:20px}
+html body.v2 #page-home .guide-card .eyebrow{display:block;grid-column:1;grid-row:1;margin:0;font-size:.8rem!important;letter-spacing:.14em!important;color:var(--gold-deep);align-self:end}
+html body.v2 #page-home .guide-card h3{grid-column:1;grid-row:2;align-self:start}
+html body.v2 #page-home .guide-card p{grid-column:2;grid-row:1/3}
+html body.v2 #page-home .guide-card strong{grid-column:3;grid-row:1/3}
+html body.v2 #page-home .guide-card h3{margin:0}
+html body.v2 #page-home .guide-card p{margin:0;color:var(--txt-2)}
+html body.v2 #page-home .guide-card strong{margin:0;text-align:right;color:var(--gold-deep);font-weight:600}
+html body.v2 .guide-more{text-align:left}
+
+/* 兩館：兩面招牌牆完整露出，文字放照片下面 */
+html body.v2 #page-home .venues{background:var(--paper)!important}
+html body.v2 .venue-grid{gap:clamp(24px,3vw,44px)}
+html body.v2 .venue{aspect-ratio:auto}
+html body.v2 .venue::after{display:none}
+html body.v2 .venue .ph{position:relative;inset:auto;aspect-ratio:3/2;border-radius:var(--r)!important;overflow:hidden}
+html body.v2 .venue:hover .ph{transform:none}
+html body.v2 .venue .ph-img{transition:transform 1s cubic-bezier(.2,.7,.3,1)}
+html body.v2 .venue:hover .ph-img{transform:scale(1.03)}
+html body.v2 .venue .cap{position:static;text-align:left;padding:24px 0 0;display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center}
+html body.v2 #page-home .venue .cap .en{display:block;grid-column:1/4;margin:0 0 2px;font-size:.8rem!important;letter-spacing:.16em!important;color:var(--gold-deep)}
+html body.v2 .venue .cap h3{color:var(--txt)!important;margin:0;font-size:1.7rem;font-weight:600;grid-column:1;grid-row:2}
+html body.v2 .venue .cap p{color:var(--txt-2)!important;grid-column:1;grid-row:3}
+html body.v2 .venue .cap .enter,html body.v2 .venue .cap .venue-nav{grid-row:2/4;margin:0!important;letter-spacing:.06em!important;padding:0 20px!important}
+html body.v2 .venue .cap .enter{grid-column:2;background:var(--btn)!important;border-color:var(--btn)!important;color:#FFF9EF!important}
+html body.v2 .venue .cap .venue-nav{grid-column:3;background:none!important;border-color:var(--line)!important;color:var(--txt)!important}
+
+/* 服務項目：直幅實景 */
+html body.v2 .svc-grid{gap:clamp(18px,2.2vw,32px)}
+html body.v2 #page-home .svc{padding-top:0}
+html body.v2 .svc .imgbox{aspect-ratio:4/5;border-radius:var(--r)!important;overflow:hidden;margin-bottom:20px}
+html body.v2 .svc h3{margin:0 0 8px}
+html body.v2 #page-home .svc p{color:var(--txt-2)}
+
+/* 還有更多：左標題、右邊兩欄條列 */
+html body.v2 #page-home .extra{background:var(--paper)}
+html body.v2 #extra .wrap{display:grid;grid-template-columns:.8fr 2fr;gap:0 clamp(32px,6vw,96px)}
+html body.v2 #extra .sec-head{margin:0}
+html body.v2 .extra-grid{grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,60px);margin:0}
+html body.v2 #page-home .xcard{padding:26px 0 28px;border-top:1px solid var(--line)!important;display:grid;grid-template-columns:34px 1fr;gap:0 18px;align-content:start}
+html body.v2 .xcard .ic{width:28px;height:28px;margin:2px 0 0;stroke:var(--gold-deep);grid-row:1/3}
+html body.v2 .xcard h3{margin-bottom:6px}
+html body.v2 #page-home .xcard p{grid-column:2;color:var(--txt-2)}
+html body.v2 #extra p.note{grid-column:2;text-align:left;margin-top:10px}
+
+/* 一站式：四個階段用晨星串成一條線 */
+html body.v2 #page-home #onestop .sec-head{margin-bottom:16px}
+html body.v2 #page-home #onestop p.lead{text-align:left!important;margin:0 0 56px!important;max-width:46em!important;color:var(--txt-2)!important}
+html body.v2 .onestop-grid{grid-template-columns:repeat(4,1fr)!important;gap:0!important}
+html body.v2 #page-home .os-card{border-top:1px solid var(--gold)!important;padding:34px clamp(16px,2.2vw,34px) 0 0!important}
+html body.v2 #page-home .os-card::before{display:block!important;left:0;right:auto;top:-10px;width:19px;height:19px;opacity:1;background:var(--gold);clip-path:polygon(50% 0,58% 34%,85% 15%,66% 42%,100% 50%,66% 58%,85% 85%,58% 66%,50% 100%,42% 66%,15% 85%,34% 58%,0 50%,34% 42%,15% 15%,42% 34%)}
+html body.v2 #page-home #onestop .os-card>span{color:var(--gold-deep)!important}
+html body.v2 #page-home #onestop p.note{text-align:left!important}
+html body.v2 #onestop .wrap>div:last-child{text-align:left!important;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:30px!important}
+html body.v2 #page-home #onestop a.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 30px;background:var(--btn);color:#FFF9EF!important;border-radius:var(--r)!important;letter-spacing:.08em}
+
+/* 費用：整頁唯一的深色內容區，價格最大 */
+html body.v2 #page-home .pricing{background:var(--night)}
+html body.v2 .pricing .sec-head h2{color:#F5EFE2}
+html body.v2 .price-grid{gap:0;grid-template-columns:1fr 1.06fr 1fr}
+html body.v2 #page-home .price{padding:6px clamp(20px,2.7vw,40px) 6px!important;border-left:1px solid var(--line-d)!important}
+html body.v2 #page-home .price:first-child{padding-left:0!important;border-left:0!important}
+html body.v2 #page-home #pricing .price>span.en{color:var(--gold-lit)}
+html body.v2 .price h3{color:#F5EFE2;margin:8px 0 12px}
+html body.v2 #page-home .price p{color:#CFC4B0}
+html body.v2 #page-home #pricing .price .rate{color:var(--gold-lit)!important;font-size:1.45rem!important;line-height:1.55;font-weight:600}
+html body.v2 #page-home #pricing .price .rate small{color:#CFC4B0;font-size:.85rem!important;margin-top:4px;font-family:inherit}
+html body.v2 #page-home #pricing .price>a{color:#F5EFE2!important;border-bottom-color:var(--gold)!important;align-self:flex-start}
+
+/* 評價：三則並排 */
+html body.v2 #vgrid{grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.6vw,56px)}
+html body.v2 #page-home .vcard{padding:26px 0 0;border-top:1px solid var(--line)!important;display:flex;flex-direction:column}
+html body.v2 #page-home .vgrid.collapsed .vcard:not(.vc-top){display:none}
+html body.v2 #page-home #voices .vcard span.vgsrc{position:static;border:0!important;padding:0;font-family:inherit;order:3;margin-top:10px;color:var(--txt-2);opacity:1}
+html body.v2 #page-home .vcard .vtxt{color:var(--txt);padding:0;margin-bottom:22px}
+html body.v2 #page-home .vcard .vmeta{border:0;padding:0;margin-top:auto}
+html body.v2 .vcard .vavatar{background:var(--night);color:var(--gold-lit);border-radius:50%!important;font-family:"Noto Serif TC",serif}
+html body.v2 .vcard .vname{color:var(--txt)}
+html body.v2 .vmore-wrap{text-align:left}
+
+/* 會議室預約：實景滿版 */
+html body.v2 #page-home .booking{background:var(--night);display:flex;align-items:flex-end;min-height:clamp(440px,44vw,640px);padding:0 0 clamp(48px,6vw,84px)}
+html body.v2 .bk-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 45%}
+html body.v2 .booking::after{content:"";position:absolute;inset:0;background:linear-gradient(75deg,rgba(14,11,7,.88) 0%,rgba(14,11,7,.56) 40%,rgba(14,11,7,.06) 74%)}
+html body.v2 .booking .wrap{position:relative;z-index:1;margin:0 auto}
+html body.v2 .booking .sec-head{margin-bottom:14px}
+html body.v2 .booking .sec-head h2{color:#FBF6EC}
+html body.v2 #page-home #booking p.bk-note{text-align:left;color:#EADFCB;max-width:34em;margin:0 0 26px}
+html body.v2 .bk-cta{text-align:left!important;margin:0!important}
+html body.v2 #page-home #booking .bk-cta a{display:inline-flex!important;align-items:center;min-height:52px;padding:0 30px!important;background:var(--gold);border:0!important;border-radius:var(--r)!important;color:#FFF9EF!important}
+
+/* 貼文、夥伴、常見問題、聯絡 */
+html body.v2 #page-home .journal{background:var(--ivory)!important}
+html body.v2 .post .post-thumb{border-radius:var(--r)!important}
+html body.v2 #page-home .post .pbody{padding:18px 0 0}
+html body.v2 .journal .more{text-align:left}
+html body.v2 #page-home .partners{background:var(--paper)!important;padding:clamp(60px,6vw,92px) 0}
+html body.v2 .pgrid{gap:clamp(22px,3vw,44px)}
+html body.v2 #page-home .pcard{padding:22px 0 0;border-top:1px solid var(--line)!important}
+html body.v2 #faq .wrap{display:grid;grid-template-columns:.8fr 2fr;gap:0 clamp(32px,6vw,96px)}
+html body.v2 #faq .sec-head{margin:0}
+html body.v2 .faq-list{max-width:none;margin:0;border-top:1px solid var(--line)}
+html body.v2 .faq-item{border-color:var(--line)}
+html body.v2 #page-home .contact{background:var(--paper)!important}
+html body.v2 .contact-grid{align-items:start}
+html body.v2 #contact .frow{align-items:end}
+html body.v2 #page-home p{text-wrap:pretty}
+html body.v2 :is(.field input,.field select,.field textarea){background:var(--field);border-color:var(--line)!important;border-radius:8px!important}
+html body.v2 #page-home #contact .submit{background:var(--btn);border-color:var(--btn);color:#FFF9EF;border-radius:var(--r)!important;min-height:52px;box-shadow:none}
+html body.v2 :is(.journal .more a,.vmore-btn){border-radius:var(--r)!important;border-color:var(--gold-deep)!important;color:var(--gold-deep)!important;box-shadow:none}
+html body.v2 #page-home .locmap{background:var(--ivory)}
+html body.v2 .locmap-title{text-align:left;max-width:1240px;margin:0 auto 28px;padding:0 40px}
+html body.v2 .locmap-grid{max-width:1240px;padding:0 40px}
+html body.v2 .locmap-item iframe{border-radius:var(--r)!important}
+html body.v2 .locmap-nav+.locmap-nav{margin-left:20px}
+
+/* 浮動按鈕減量：配色切換進頁尾；電腦版右側只留 LINE；AI 客服照舊 */
+html body.v2 .theme-switch{position:static;display:inline-flex;background:none!important;border:1px solid var(--line-d)!important;box-shadow:none!important;margin-top:34px}
+html body.v2 .side-contact a:not(.primary){display:none}
+html body.v2 .side-contact a.primary{padding:20px 11px;letter-spacing:.2em}
+
+@media(max-width:1000px){
+  html body.v2 #page-home .guide-card{grid-template-columns:1fr 1.3fr}
+  html body.v2 #page-home .guide-card p{grid-row:1/2}
+  html body.v2 #page-home .guide-card{gap:6px 28px;align-items:start}
+  html body.v2 #page-home .guide-card strong{grid-column:2;grid-row:2;text-align:left}
+  html body.v2 .onestop-grid{grid-template-columns:1fr 1fr!important;gap:44px 0!important}
+  html body.v2 .svc-grid,html body.v2 .pgrid{grid-template-columns:1fr 1fr}
+  html body.v2 :is(#extra,#faq,#introvideo) .wrap{grid-template-columns:1fr;gap:28px 0}
+  html body.v2 #extra p.note{grid-column:1}
+  html body.v2 .venue .cap{grid-template-columns:auto 1fr}
+  html body.v2 .venue .cap h3,html body.v2 .venue .cap p{grid-column:1/3}
+  html body.v2 .venue .cap .enter{grid-row:4;grid-column:1;margin-top:12px!important}
+  html body.v2 .venue .cap .venue-nav{grid-row:4;grid-column:2;justify-self:start;margin-top:12px!important}
+}
+@media(max-width:760px){
+  html body.v2 .nav{min-height:66px}
+  html body.v2 .sealwrap,html body.v2 .seal,html body.v2 .seal-img{width:40px!important;height:40px!important}
+  html body.v2 .logo b{font-size:1.04rem!important}
+  html body.v2 .menu a{color:#EFE8DA;font-size:.94rem!important}
+  html body.v2 #page-home section.hero{min-height:600px}
+  html body.v2 .hero::after{background:linear-gradient(0deg,rgba(14,11,7,.9) 0%,rgba(14,11,7,.52) 44%,rgba(14,11,7,.06) 78%)}
+  html body.v2 .hero .bg .hslide img{object-position:56% 30%}
+  html body.v2 .hero-content{padding:0 22px 112px}
+  html body.v2 .hero h1 .en{font-size:clamp(.68rem,3.05vw,.82rem)!important;letter-spacing:.08em!important;margin-bottom:12px!important}
+  html body.v2 .hero h1{font-size:clamp(2.15rem,10.2vw,2.7rem)!important;line-height:1.3!important}
+  html body.v2 .hero h1 .svc{letter-spacing:.1em;margin-top:14px}
+  html body.v2 .hero-act{margin-top:24px}
+  html body.v2 .hero .cta{width:calc(100% - 78px)}
+  html body.v2 .price-grid{grid-template-columns:1fr}
+  html body.v2 .hero-quick{display:none}
+  html body.v2 .scrollcue{display:none!important}
+  html body.v2 .about-grid{grid-template-columns:1fr;gap:34px}
+  html body.v2 .about-grid .ph{margin:0 -20px;height:auto;aspect-ratio:4/3.4;border-radius:0!important}
+  html body.v2 #page-home #about{padding-top:0}
+  html body.v2 #page-home .guide-card,html body.v2 #page-home .guide-card:hover{grid-template-columns:1fr;gap:6px;padding:22px 0}
+  html body.v2 #page-home .guide-card :is(.eyebrow,h3,p,strong){grid-column:1;grid-row:auto}
+  html body.v2 .venue-grid{gap:44px}
+  html body.v2 .svc-grid{grid-template-columns:1fr 1fr;gap:30px 16px}
+  html body.v2 .extra-grid{grid-template-columns:1fr}
+  html body.v2 .onestop-grid{grid-template-columns:1fr!important;gap:46px!important}
+  html body.v2 .price-grid{gap:0}
+  html body.v2 #page-home .price{padding:30px 0!important;border-left:0!important;border-top:1px solid var(--line-d)!important}
+  html body.v2 #page-home .price:first-child{border-top:0!important;padding-top:0!important}
+  html body.v2 #vgrid{grid-template-columns:1fr;gap:34px}
+  html body.v2 #page-home .booking{min-height:560px}
+  html body.v2 .bk-bg{object-position:22% 50%}
+  html body.v2 .booking::after{background:linear-gradient(0deg,rgba(14,11,7,.92) 0%,rgba(14,11,7,.7) 46%,rgba(14,11,7,.05) 84%)}
+  html body.v2 .locmap-grid,html body.v2 .locmap-title{padding:0 20px}
+  html body.v2 .pgrid{gap:26px 18px}
+}
+@media(prefers-reduced-motion:reduce){html body.v2 .hero .bg .hslide img{animation:none}}
+
+@media(min-width:1180px){html body.v2 #page-home #pricing .price .rate{white-space:nowrap}}
+@media(max-width:1100px) and (min-width:761px){html body.v2 .menu{gap:11px!important}html body.v2 .menu a{font-size:.78rem!important;letter-spacing:.02em!important}html body.v2 .menu a.book{padding:8px 14px!important}html body.v2 .nav{padding-left:24px!important;padding-right:24px!important;gap:12px}html body.v2 .logo b{font-size:1rem!important;letter-spacing:.1em!important}html body.v2 .nav>.langsw{margin-left:0}}
+@media(max-width:1000px) and (min-width:641px){html body.v2 .post-grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+html body.v2 #page-home #pricing .price .rate small{white-space:normal}
+@media(min-width:761px) and (max-width:1179px){html body.v2 #page-home #pricing .price .rate{font-size:1.15rem!important}html body.v2 #page-home #pricing .price:nth-child(2) .rate{white-space:nowrap}}
+
+/* 小字與按鈕的對比（4.5 以上） */
+html body.v2 #page-home :is(#onestop .os-card li > span,#onestop .os-card li small,#onestop a.sec-quick,#journal .ptag,#partners .p-new){color:var(--gold-deep)!important}
+html body.v2 #page-home :is(.hero a.cta,#booking .bk-cta a),html body.v2 .sf .theme-switch a.cur,html body.v2 :is([class*="mobile-contact"],[class*="quick-contact"]) a.primary{background:#8E6A2C!important;border-color:#8E6A2C!important;color:#FBF6EC!important}
+/* 時間軸：右欄價格較長時換行，左欄不要被擠成直排（日文、英文） */
+html body.v2 #page-home #onestop .os-card li > span:first-child{flex:0 1 auto;min-width:5.6em}
+html body.v2 #page-home #onestop .os-card li > span:last-child{white-space:normal!important;text-align:right;max-width:62%}
+html body.v2 #page-home #partners .p-new{color:#6A4A1A!important;background:none!important;opacity:1}
+html body.v2 .side-contact a.primary{background:#8E6A2C!important;border-color:#8E6A2C!important;color:#FBF6EC!important}

@@ -1520,6 +1520,32 @@ Object.assign(T, { // 2026-12-21 借址知識文的內部連結（借址頁、�
 ,"台北借址登記方案與費用":["Taipei registered address plans and fees","台北の登記住所プランと料金"]
 ,"想先弄清楚規定再比價，可以先看這三篇：":["Want to understand the rules before comparing prices? Start with these three articles:","料金を比べる前にルールを確認したい方は、まずこの3本をどうぞ："]
 });
+Object.assign(T, { // 2026-12-23 版面更新：拿掉文字前面的小圖示（字沒有變）、新照片的說明文字
+"信義館完整介紹 →":["About Xinyi Branch →","信義館の詳細 →"]
+,"世貿館完整介紹 →":["About WTC Branch →","世貿館の詳細 →"]
+,"導航前往":["Directions","ナビで行く"]
+,"開啟 Google 導航 →":["Open in Google Maps →","Googleマップで開く →"]
+,"預約須知":["Booking Notes","予約のご案内"]
+,"想先看空間長什麼樣子？":["Want to see the space first?","まずは空間をご覧になりますか？"]
+,"離峰優惠：":["Off-Peak Offer: ","オフピーク割引："]
+,"容納人數：兩館會議室每間皆可容納 6 至 8 人，適合小型商務會議、面試、顧問諮詢與一對一洽談；如需 10 人以上場地，建議另尋較大型會議空間。":["Capacity: each meeting room at both branches seats 6 to 8 people — ideal for small business meetings, interviews, consultations and one-on-one discussions. For groups of 10 or more, we suggest a larger venue.","収容人数：両館とも会議室は1室あたり6〜8名までご利用いただけます。少人数の商談・面接・コンサルティング・1対1のお打ち合わせに最適です。10名以上の場合は、より大きな会場をご検討ください。"]
+,"信件與包裹代收服務完整說明 →":["Full guide to our mail & parcel handling service (Chinese) →","郵便物・宅配便受取サービスの詳細（中国語）→"]
+,"會議室費用與計費規則完整說明 →":["Full meeting-room pricing & billing rules (Chinese) →","会議室の料金・計算ルールの詳細（中国語）→"]
+,"外來客戶付款方式（兩館會議室）":["Payment for External Guests (Both Branches)","外部のお客様のお支払い方法（両拠点の会議室）"]
+,"世貿館會議室":["WTC Branch meeting room","世貿館の会議室"]
+,"信義館共用會議桌與獨立辦公室":["Shared meeting table and private offices at the Xinyi Branch","信義館の共用会議テーブルと個室オフィス"]
+,"世貿館公共區長桌與玻璃隔間辦公室":["Common-area table and glass-walled offices at the WTC Branch","世貿館の共用エリアのロングテーブルとガラス張りのオフィス"]
+,"台北信義區與台北 101 市景":["Taipei 101 and the Xinyi District skyline","台北101と信義区の街並み"]
+,"信義館獨立辦公室，窗外是信義區市景":["Private office at the Xinyi Branch with a view of Xinyi District","信義区の街並みが見える信義館の個室オフィス"]
+,"世貿館會議室與 75 吋電視":["WTC Branch meeting room with a 75-inch TV","75インチテレビのある世貿館の会議室"]
+,"信義館共用會議桌":["Shared meeting table at the Xinyi Branch","信義館の共用会議テーブル"]
+,"信義館玻璃隔間辦公室":["Glass-walled office at the Xinyi Branch","信義館のガラス張りオフィス"]
+,"世貿館茶水區與置物櫃":["Pantry and lockers at the WTC Branch","世貿館の給湯スペースとロッカー"]
+,"世貿館獨立辦公室":["Private office at the WTC Branch","世貿館の個室オフィス"]
+,"信義館門面招牌":["Entrance sign at the Xinyi Branch","信義館の入口サイン"]
+,"世貿館接待區招牌":["Reception sign at the WTC Branch","世貿館の受付サイン"]
+,"世貿館靠窗座位，窗外看得到台北 101":["Window seat at the WTC Branch with a view of Taipei 101","台北101が見える世貿館の窓側席"]
+});
   /* 有「獨立英文頁」的頁面，按 English 直接前往該頁（不做前端翻譯），
      避免同一內容出現兩個英文版本。清單以中文檔名對應 /en/ 下的檔名。 2026-08-07 */
   var EN_PAGES={'':'/en/index.html','index.html':'/en/index.html','light.html':'/en/index.html','dark.html':'/en/index.html','meeting-room.html':'/en/meeting-room.html','virtual-office.html':'/en/virtual-office.html'};

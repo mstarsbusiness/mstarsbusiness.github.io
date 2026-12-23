@@ -164,3 +164,195 @@ html body header.top,html body header.top *,html body .hero2,html body .hero2 *,
 /* 手機：品牌下面的英文小字不斷成兩行（預約鈕字比較長的頁面原本會斷）；很窄的手機收起來 */
 @media(max-width:760px){html body header.top .brand small,html body header.top .btxt small{white-space:nowrap;letter-spacing:.2em!important}}
 @media(max-width:380px){html body header.top .brand small,html body header.top .btxt small{display:none}}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   內頁版面（2026-12-23 老闆：「把整體視覺質感再提升」→「各頁面及各語言網頁都依照你的規劃執行」）
+   規則跟首頁（home-v2.css）同一套，寫在這一檔最後面＝所有內頁、英文頁、Journal、文章頁一起變：
+   ・一頁只有三種底：象牙白 #FAF8F3、紙色 #F1EBDD、曜石黑 #1A1712（不用漸層、光暈）。
+   ・卡片、表格只用 1px 細線，不用陰影、金色上緣線、左側粗線；重點說明用紙色底。
+   ・照片、卡片、按鈕、標籤同一種圓角 10px；標題一律靠左，不加底線。
+   ・服務頁開頭用兩館自己拍的照片：<section class="hero2 hero2-photo"><img class="h2bg" …><div class="wrap">…。
+   只動版面呈現：標題、內文、連結、結構化資料都不在這裡。
+   ══════════════════════════════════════════════════════════════════════════ */
+html body:has(> header.top):not(:has(> main.nf, .gal .imgbox, .stage)){background:#FAF8F3!important}
+
+/* ── 開頭 ── */
+html body .hero2{background:#1A1712!important;border-bottom:0!important;padding:clamp(84px,10vw,144px) 0 clamp(44px,5vw,68px)!important}
+html body .hero2::before,html body .hero2::after{display:none}
+html body .hero2 .kick,html body .journal-hero .kick{font-size:.95rem!important;font-weight:600!important;letter-spacing:.2em!important;color:#D9B878!important;margin-bottom:14px!important}
+html body .hero2 h1,html body .journal-hero h1{font-size:clamp(2rem,4.3vw,3rem)!important;line-height:1.3!important;letter-spacing:.03em!important;max-width:20em;margin:0!important;color:#FBF6EC!important;text-shadow:none!important}
+html body .hero2 p.sub,html body .journal-hero p.sub{font-weight:400;max-width:46em;font-size:1rem!important;line-height:1.9;color:#E9E0CF!important}
+html body .hero2 p.hero-note{letter-spacing:.16em}
+html body .hero2.hero2-photo{display:flex;align-items:flex-end;min-height:clamp(380px,37vw,560px);padding-top:110px!important}
+html body .hero2-photo > .wrap{width:100%}
+html body .hero2-photo .h2bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;border-radius:0}
+html body .hero2-photo::before{content:"";display:block;position:absolute;inset:0;width:auto;height:auto;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(14,11,7,.76) 0%,rgba(14,11,7,.42) 46%,rgba(14,11,7,.06) 78%),linear-gradient(0deg,rgba(14,11,7,.78),rgba(14,11,7,0) 72%)}
+html body .hero2-photo > .wrap{z-index:2}
+html body .hero2-photo :is(h1,p.sub,.kick){text-shadow:0 1px 18px rgba(0,0,0,.45)!important}
+@media(max-width:760px){
+  html body .hero2{padding:76px 0 42px!important}
+  html body .hero2.hero2-photo{min-height:min(86vw,440px);padding-top:120px!important}
+  html body .hero2 .kick,html body .journal-hero .kick{font-size:.8rem!important;letter-spacing:.16em!important;margin-bottom:10px!important}
+  html body .hero2-photo::before{background:linear-gradient(0deg,rgba(14,11,7,.9) 0%,rgba(14,11,7,.68) 46%,rgba(14,11,7,.12) 100%)}
+}
+/* 場館頁開頭下面的三張照片 */
+html body .venue-shots{display:grid;grid-template-columns:1.62fr 1fr;grid-template-rows:1fr 1fr;gap:14px;margin:12px 0 0}
+html body .wrap:has(> .venue-shots) + section{padding-top:clamp(36px,4vw,56px)!important}
+html body .venue-shots figure{margin:0;border-radius:10px!important;overflow:hidden}
+html body .venue-shots figure:first-child{grid-row:1/3}
+html body .venue-shots img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+html body .venue-shots figure:first-child img{aspect-ratio:auto}
+@media(max-width:760px){
+  html body .venue-shots{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px}
+  html body .venue-shots figure:first-child{grid-column:1/3;grid-row:auto}
+  html body .venue-shots figure:first-child img{aspect-ratio:3/2}
+}
+
+/* ── 區塊與標題 ── */
+html body header.top ~ main section:not(.hero2){border-bottom:0!important;padding-top:clamp(56px,7vw,98px)!important;padding-bottom:clamp(56px,7vw,98px)!important}
+html body header.top ~ main > section:first-child:not(.hero2){padding-top:clamp(30px,3.6vw,48px)!important}
+html body header.top ~ main :is(.featured-post,.journal-shell,.more-posts),html body header.top ~ main:not(.nf){background:none!important}
+html body header.top ~ * :is(h2.sec,h2.blk,.section-head h2,.guide-strip h2),html body header.top ~ section.cta h2,html body header.top ~ main section.cta h2{font-size:clamp(1.5rem,2.7vw,1.95rem)!important;letter-spacing:.03em;padding-bottom:0!important;border-bottom:0!important;text-align:left}
+html body header.top ~ * :is(h2.sec,h2.blk)::after{display:none!important}
+html body header.top ~ * h2.sec{margin-bottom:clamp(22px,2.6vw,34px)}
+html body header.top ~ * h2.blk{margin:clamp(52px,6vw,78px) 0 18px!important}
+
+/* 內文欄靠左，跟頁首、大標、照片同一條左邊線（原本置中，左邊跟標題對不齊） */
+html body header.top ~ * :is(.tool-wrap,.au-wrap,.pz-wrap),html body header.top ~ .tool-wrap,html body header.top ~ main:not(:has(section)) > .wrap,html body header.top ~ .wrap:has(> h2){max-width:1100px!important;padding-left:clamp(20px,4vw,32px);padding-right:clamp(20px,4vw,32px)}
+html body header.top ~ * :is(.tool-wrap,.au-wrap) > *,html body header.top ~ main:not(:has(section)) > .wrap > *,html body header.top ~ .wrap:has(> h2) > *{max-width:840px}
+html body header.top ~ main:not(:has(section)) > .wrap > h2,html body header.top ~ .wrap:has(> h2) > h2{border-left:0!important;padding-left:0!important;font-size:1.45rem!important;margin-top:46px}
+html body header.top ~ * .tool-wrap > figure{margin-left:0!important}
+html body header.top ~ * :is(p,ul,ol,div,.table-scroll) + h2.sec{margin-top:clamp(52px,6vw,78px)}
+
+/* ── 重點說明：紙色底，不用左側粗線 ── */
+html body header.top ~ * :is(.ans:not(details *),.answer,.answer-lead,.pz-ans,.au-card,.next-step-note,.tool-wrap > .cta){background:#F1EBDD!important;border:0!important;border-radius:10px!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:clamp(20px,2.6vw,32px)!important}
+html body header.top ~ * .tool-wrap > .gal{background:none!important;border:0!important;border-block:1px solid rgba(58,46,34,.15)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:18px 0!important;justify-content:space-between}
+/* 同一段只有第一個重點用底色，後面的補充說明是一般段落（原本會連續疊三、四個方塊） */
+html body header.top ~ * .answer-lead ~ .answer-lead{background:none!important;padding:0!important;margin:0 0 14px}
+html body header.top ~ * .tool-wrap > .cta{text-align:left!important}
+html body header.top ~ * .tool-wrap > .cta :is(p,div){text-align:left!important;justify-content:flex-start!important}
+html body header.top ~ * .avail-bar{background:#FFFDF8!important;border:1px solid rgba(132,96,42,.34)!important;border-radius:10px!important;box-shadow:none!important;padding:clamp(18px,2.2vw,26px)!important}
+html body header.top ~ * .avail-bar a.primary{background:#84602A;border-color:#84602A;color:#FFF9EF!important}
+
+/* 會議室頁「預約須知」「付款方式」兩個說明框（寫在標籤上的樣式） */
+html body header.top ~ main div:is([style*="border-left:3px solid #C9A24B"],[style*="border-left:3px solid #06C755"]):not(#mb_pay){border:1px solid rgba(58,46,34,.15)!important;border-radius:10px!important;background:#FFFDF8!important;padding:clamp(20px,2.4vw,30px)!important}
+
+/* ── 卡片：細線、同一種圓角 ── */
+html body header.top ~ * :is(.card:not(.stage *),.decision,.fit-card,.fact,.step,.wl-step,.tool,.regc-tool,.venue-split .v,.box,.verdict,.divert){box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:10px!important}
+html body header.top ~ * :is(.card:not(.stage *),.decision,.fit-card:not(.accent),.step,.wl-step,.tool,.regc-tool,.venue-split .v,.divert){background:#FFFDF8!important;border:1px solid rgba(58,46,34,.15)!important}
+html body header.top ~ * .fit-card.accent{background:#1A1712!important;border:1px solid rgba(217,184,120,.3)!important}
+html body header.top ~ * :is(.card:not(.stage *),.decision,.fit-card,.box)::before,html body header.top ~ * :is(.fit-card,.post-card)::after{display:none!important}
+html body header.top ~ * :is(.card,.decision,.fit-card,.svc a.card,.venue-split .v):hover{transform:none!important;box-shadow:none!important}
+html body header.top ~ * a.card:hover{border-color:#A9803F!important}
+/* 交通與停車：左邊項目、右邊內容，用細線分開 */
+html body header.top ~ * .fact{position:relative;background:none!important;border:0!important;border-top:1px solid rgba(58,46,34,.15)!important;border-radius:0!important;margin:0!important;padding:16px 0 16px 128px!important}
+html body header.top ~ * .fact:not(:has(+ .fact)){border-bottom:1px solid rgba(58,46,34,.15)!important}
+html body header.top ~ * .fact > b.lb{position:absolute;left:0;top:18px;margin:0;letter-spacing:.06em}
+@media(max-width:560px){html body header.top ~ * .fact{padding:14px 0!important}html body header.top ~ * .fact > b.lb{position:static;margin:0 0 4px}}
+html body header.top ~ main figure[style*="max-width:460px"],html body header.top ~ * .tool-wrap > figure{max-width:360px!important;margin-left:0!important}
+html body header.top ~ * figure > figcaption{text-align:left!important}
+html body header.top ~ * .step b.no{background:#F1EBDD;color:#84602A}
+html body header.top ~ * ol.steps li::before{background:#84602A}
+html body header.top ~ * :is(figure,.imgbox,.post-hero-img,.locmap-item iframe,iframe.locmap,details){box-shadow:none!important;filter:none!important}
+html body header.top ~ main :is(.venue,.svc-split) figure,html body header.top ~ main :is(.venue,.svc-split) figure img{border-radius:10px!important;border:0!important;overflow:hidden}
+html body header.top ~ * :is(.locmap-item iframe,iframe.locmap,.post-hero-img,.post-hero-img img){border-radius:10px!important;border:0!important}
+
+/* ── 表格：只留橫線 ── */
+html body header.top ~ * :is(table.pt,table.tb,table.cmp){border-collapse:separate!important;border-spacing:0;border:1px solid rgba(58,46,34,.15)!important;border-radius:10px!important;overflow:hidden;background:#FFFDF8!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body header.top ~ * :is(table.pt,table.tb,table.cmp) :is(th,td){border-width:0 0 1px!important;border-color:rgba(58,46,34,.13)!important}
+html body header.top ~ * table.cmp :is(th,td){padding:12px 16px;text-align:left}
+html body header.top ~ * :is(table.pt,table.tb,table.cmp) tr:last-child > *{border-bottom-width:0!important}
+html body header.top ~ * :is(table.pt,table.tb,table.cmp) thead tr:last-child > *{border-bottom-width:1px!important}
+html body header.top ~ * :is(table.pt,table.tb,table.cmp) th{background:#F1EBDD!important}
+html body header.top ~ * :is(table.pt,.compare) tr:nth-child(even) :is(td,th){background-image:none}
+html body header.top ~ * table.pt tr:nth-child(even) td{background:none!important}
+html body header.top ~ * .table-scroll{box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(58,46,34,.15)!important;border-radius:10px!important;background:#FFFDF8!important}
+html body header.top ~ * .compare thead th{background:#1A1712!important}
+html body header.top ~ * .compare tbody tr:nth-child(even){background:none}
+@media(max-width:560px){
+html body header.top ~ * :is(table.pt,table.tb){display:block;overflow-x:auto;max-width:100%}
+html body header.top ~ * :is(table.pt,table.tb) :is(th,td){padding:11px 10px!important}
+html body header.top ~ * :is(table.pt,table.tb) thead th{white-space:normal!important}
+html body header.top ~ * :is(table.pt,table.tb) :is(.tag-ok,.tag-no){border-radius:8px;padding:3px 9px}
+html body header.top ~ * .pz-wrap table{min-width:0}
+html body header.top ~ * .pz-wrap table :is(th,td):nth-child(2){min-width:6.5em}
+html body header.top ~ * .pz-wrap table :is(th,td):nth-child(3){min-width:12em}
+html body header.top ~ * .pz-wrap table :is(th,td):nth-child(4){min-width:5.5em}
+}
+
+/* ── 按鈕、標籤、常見問題 ── */
+html body header.top ~ * .btn{box-shadow:none!important;font-weight:500}
+html body header.top ~ * .btn::after{display:none}
+html body header.top ~ :is(section:not(.cta),main) section:not(.cta,.seg-brown) .btn:not(.solid),html body header.top ~ section:not(.cta) .btn:not(.solid){color:#84602A;border-color:rgba(132,96,42,.55)}
+html body header.top ~ :is(section,main) .btn.solid{background:#84602A!important;border-color:#84602A!important;color:#FFF9EF!important}
+html body header.top ~ :is(section,main) .btn:hover{background:#A9803F!important;border-color:#A9803F!important;color:#FFF9EF!important}
+html body header.top ~ * :is(.related a,.chip,.gal a.btn2,.tag-ok,.tag-no,.oth,.tag-pill,.hero-pills span,.films button,.badge),html body header.top ~ .wrap :is(.films button,p a[class],.links a,.act a){border-radius:10px!important;box-shadow:none!important}
+html body header.top ~ * .related a:not(.article-cta a){background:none;border:1px solid rgba(58,46,34,.18);padding:10px 18px;color:#574A3A}
+html body header.top ~ * .related{gap:10px!important}
+html body header.top ~ * .related a:hover{border-color:#A9803F;color:#84602A;background:none}
+html body header.top ~ * .faqs details[open]{background:none!important;padding-left:0;padding-right:0}
+
+/* ── 頁尾上方的邀請段、交通位置 ── */
+html body header.top ~ section.cta,html body header.top ~ main section.cta{background:#1A1712!important;text-align:left!important;padding:clamp(56px,7vw,98px) max(24px,calc(50% - 518px))!important}
+html body header.top ~ section.cta::before,html body header.top ~ main section.cta::before{display:none}
+html body header.top ~ :is(main,*) section.cta .btn,html body header.top ~ section.cta .btn{margin:0 12px 10px 0}
+html body header.top ~ * section.locmap,html body header.top ~ section.locmap{background:#F1EBDD!important;border-top:0!important}
+html body header.top ~ * section.locmap .locmap-title,html body header.top ~ section.locmap .locmap-title{text-align:left;max-width:1080px;margin:0 auto 26px;font-size:clamp(1.5rem,2.7vw,1.95rem)!important;font-weight:600!important;letter-spacing:.03em}
+html body header.top ~ section.locmap .locmap-item :is(h4,.locmap-nav),html body header.top ~ * section.locmap .locmap-item :is(h4,.locmap-nav){color:#84602A!important}
+
+/* ── Journal 與文章頁 ── */
+html body header.top ~ * .section-head{display:block;margin-bottom:clamp(20px,2.4vw,30px)}
+html body header.top ~ * .section-head > span{display:block;margin-bottom:8px;color:#84602A;font-weight:600}
+/* 文章封面是直式圖卡，完整顯示、不切掉上下的字 */
+html body header.top ~ * .post-hero-img{background:none!important}
+html body header.top ~ * .post-hero-img img{width:auto;max-width:100%;height:auto;max-height:640px;object-fit:contain}
+html body .journal-hero{background:#1A1712!important;padding:clamp(84px,10vw,144px) 0 clamp(44px,5vw,68px)!important}
+html body .journal-hero::after{display:none}
+html body .journal-hero .hero-panel{background:none!important;border:0!important;border-left:1px solid rgba(217,184,120,.28)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:4px 0 4px 28px!important}
+html body header.top ~ * .post-card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+html body header.top ~ * .post-card:hover{transform:none;box-shadow:none}
+html body header.top ~ * .post-card .thumb{border-radius:10px!important}
+html body header.top ~ * .post-card:hover .thumb img{transform:scale(1.025)}
+html body header.top ~ * .post-card .pb{padding:16px 0 0}
+html body header.top ~ * .post-card.featured .pb{padding:0 0 0 clamp(24px,3.4vw,48px)}
+html body header.top ~ * .post-tag{border:0;padding:0;margin-bottom:8px;color:#84602A;letter-spacing:.12em}
+html body header.top ~ main .journal-guide{background:#1A1712!important}
+html body header.top ~ * .article-card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0!important}
+html body header.top ~ * .article-summary{border-left:0;padding-left:0}
+html body header.top ~ * .aside-card{background:none!important;border:0!important;border-top:1px solid rgba(58,46,34,.18)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:20px 0 0!important}
+html body header.top ~ * .article-cta{background:#1A1712!important;border:0!important;border-radius:10px!important;box-shadow:none!important;padding:clamp(24px,3vw,38px)}
+@media(max-width:860px){html body header.top ~ * .post-card.featured .pb{padding:18px 0 0}}
+
+/* ── 相簿：兩欄、不加外框 ── */
+html body.lux:has(.gal .imgbox){--bg:#1A1712;--bg2:#211D16;--hair:rgba(217,184,120,.2)}
+html body.lux:has(.gal .imgbox) :is(.gal,.info,.cta-band) > .wrap{max-width:1100px;padding-left:clamp(20px,4vw,32px);padding-right:clamp(20px,4vw,32px)}
+html body .gal > .wrap:has(> figure){columns:2;column-gap:clamp(18px,2.4vw,34px)}
+html body .gal > .wrap > figure{break-inside:avoid;margin:0 0 clamp(34px,4vw,58px)!important;filter:none!important}
+html body .gal .imgbox{border:0!important;border-radius:10px!important;box-shadow:none!important}
+html body .gal .imgbox::before{display:none!important}
+@media(max-width:760px){html body .gal > .wrap:has(> figure){columns:1}}
+html body header.top ~ .cta-band{text-align:left}
+html body header.top ~ .cta-band a{border-radius:10px!important}
+
+/* ── 找不到頁面 ── */
+html body main.nf{display:block;max-width:1100px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(20px,4vw,32px) clamp(80px,10vw,140px);text-align:left}
+html body main.nf .box{max-width:none;padding:0;border:0!important;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ── 小字的顏色：淺底用深金、深底用亮金，對比都在 4.5 以上 ── */
+html body header.top ~ * :is(.fact > b.lb,.fit-card:not(.accent) > span,.decision > span,.card .en,span.en:not(.seg-brown *),.wl-step > b){color:#84602A!important}
+html body header.top ~ * :is(.tag-no){color:#7A5A22!important}
+html body header.top ~ * .gal span{color:#574A3A!important}
+html body header.top ~ * figure > figcaption{color:#6B5D4A!important}
+html body header.top ~ main .seg-brown span.en{color:#D9B878!important}
+html body header.top ~ main #regcheck > p{color:#C9C0AF!important}
+html body header.top ~ main #regcheck > p a{color:#D9B878!important}
+html body header.top ~ * .locmap-item > p{opacity:1!important;color:#574A3A!important}
+html body header.top ~ main:not(.nf):not(:has(section)) > .wrap :is(p,li) a{color:#84602A}
+html body:has(.stage) header.top ~ .wrap p.note{color:#A59C8C!important}
+html body .mobile-contact-bar a.primary{background:#8E6A2C!important;border-color:#8E6A2C!important}
+html body.lux:has(.gal .imgbox) .gal figure > figcaption{color:#D8D2C4!important}
+html body :is(.hero2,.journal-hero) h1,html body header.top ~ * .article-card h1{text-wrap:balance}
+@media(max-width:430px){html[lang^="en"] body header.top .btxt small,html[lang^="en"] body header.top .brand small{display:none}}
+html body:has(.stage) header.top ~ .wrap a{border-radius:10px!important}
