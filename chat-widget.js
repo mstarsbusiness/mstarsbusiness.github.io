@@ -10,6 +10,10 @@
   var GREET = '您好！我是辰星商務中心線上客服 😊 想了解公司設址登記、辦公室，或會議室預約嗎？';
   var CHIPS = ['公司設址怎麼收費？', '會議室如何預約？', '我想預約參觀'];
   var STORE = 'ms_chat_v1';
+  // 2026-12-24 客服人物頭像（插畫，跟自助簽收頁同一位）；圖讀不到就退回原本的 💬，不影響聊天。
+  // 樣式名稱一律 msc- 開頭：內頁自己有 .head 這種名字，撞到會把頭像撐成長條
+  var FACE = '/images/kefu/kefu-face-192.webp';
+  function face(cls) { return '<img class="msc-av ' + cls + '" src="' + FACE + '" alt="" width="192" height="192" onerror="this.remove()">'; }
   var EN = location.pathname.indexOf('/en/') === 0;
   // 對話代碼（2026-11-06）：瀏覽器隨機產生、不含個資，讓伺服器把同一位訪客的多句話串在一起存檔（保存 180 天，見隱私權政策）
   var SID = '';
@@ -42,6 +46,13 @@
   .msc-bubble{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:' + GOLD + ';color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.28);z-index:2147483600;transition:transform .15s;font-size:26px;}\
   .msc-bubble:hover{transform:scale(1.06);}\
   .msc-bubble .dot{position:absolute;top:6px;right:8px;width:10px;height:10px;background:#e74c3c;border-radius:50%;border:2px solid #fff;}\
+  html body img.msc-av{display:block;margin:0;padding:0;border-radius:50%!important;object-fit:cover;max-width:none;filter:none!important;background:#F1EBDD;pointer-events:none;}\
+  .msc-bubble .msc-av-big{position:absolute;inset:0;width:100%;height:100%;z-index:1;border:2px solid ' + GOLD + ';box-sizing:border-box;}\
+  .msc-bubble .dot{z-index:2;}\
+  html body .msc-bubble::after{content:"AI";position:absolute;z-index:2;top:-6px;left:-6px;min-width:26px;height:20px;padding:0 6px;border-radius:10px;background:#1A1712;border:1px solid #E0BD75;color:#E0BD75;font:700 11px/18px Georgia,serif;letter-spacing:.06em;text-align:center;box-sizing:border-box;}\
+  .msc-av-head{width:42px;height:42px;border:2px solid rgba(255,255,255,.85);flex:none;}\
+  html body img.msc-av-mini{width:28px;height:28px;margin-right:7px;flex:none;align-self:flex-end;}\
+  html body .msc-panel{border-radius:16px!important;}html body .msc-chip{border-radius:16px!important;}html body .msc-foot input,html body .msc-foot button{border-radius:10px!important;}html body .msc-msg{border-radius:14px!important;}html body .msc-row.b .msc-msg{border-bottom-left-radius:4px!important;}html body .msc-row.u .msc-msg{border-bottom-right-radius:4px!important;}html body .msc-typing span{border-radius:50%!important;}\
   .msc-panel{position:fixed;right:20px;bottom:20px;width:370px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 90px);background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.28);z-index:2147483601;display:none;flex-direction:column;overflow:hidden;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;}\
   .msc-panel.open{display:flex;}\
   .msc-head{background:' + GOLD + ';color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px;}\
@@ -77,11 +88,11 @@
   // ---- DOM ----
   var bubble = document.createElement('div');
   bubble.className = 'msc-bubble'; bubble.setAttribute('aria-label', '線上客服');
-  bubble.innerHTML = '<span>💬</span><span class="dot"></span>';
+  bubble.innerHTML = '<span>💬</span>' + face('msc-av-big') + '<span class="dot"></span>';
   var panel = document.createElement('div');
   panel.className = 'msc-panel';
   panel.innerHTML =
-    '<div class="msc-head"><div class="t">辰星商務中心 線上客服<small>一般約幾秒回覆 · AI 即時為您服務</small></div><div class="x" role="button" aria-label="關閉">×</div></div>' +
+    '<div class="msc-head">' + face('msc-av-head') + '<div class="t">辰星商務中心 線上客服<small>一般約幾秒回覆 · AI 即時為您服務</small></div><div class="x" role="button" aria-label="關閉">×</div></div>' +
     '<div class="msc-body" id="mscBody"></div>' +
     '<div class="msc-chips" id="mscChips"></div>' +
     '<div class="msc-foot"><input id="mscInput" type="text" placeholder="輸入訊息…" autocomplete="off"><button id="mscSend">送出</button></div>' +
@@ -97,7 +108,7 @@
   function linkify(s) { return esc(s).replace(/(https?:\/\/[^\s）)]+)/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>'; }); }
   function addRow(role, text) {
     var row = document.createElement('div'); row.className = 'msc-row ' + (role === 'user' ? 'u' : 'b');
-    row.innerHTML = '<div class="msc-msg">' + linkify(text) + '</div>';
+    row.innerHTML = (role === 'user' ? '' : face('msc-av-mini')) + '<div class="msc-msg">' + linkify(text) + '</div>';
     body.appendChild(row); body.scrollTop = body.scrollHeight; return row;
   }
   function showChips() {
