@@ -261,3 +261,5 @@ html body.v2 #page-home #onestop .os-card li > span:first-child{flex:0 1 auto;mi
 html body.v2 #page-home #onestop .os-card li > span:last-child{white-space:normal!important;text-align:right;max-width:62%}
 html body.v2 #page-home #partners .p-new{color:#6A4A1A!important;background:none!important;opacity:1}
 html body.v2 .side-contact a.primary{background:#8E6A2C!important;border-color:#8E6A2C!important;color:#FBF6EC!important}
+html body.v2 .hero .bg .hslide:nth-child(2) img{object-position:60% 0}
+@media(max-width:760px){html body.v2 .hero .bg .hslide:nth-child(2) img{object-position:56% 0}}
