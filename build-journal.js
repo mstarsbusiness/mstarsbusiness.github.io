@@ -140,7 +140,7 @@ const footer = prefix => `<footer class="sf">
     </div>
     <div class="sf-bot">
       <span>© 2026 辰星商務中心 Morning Stars Ltd. All rights reserved.</span>
-      <nav><a href="${prefix}mail-handling.html">信件代收說明</a><a href="${prefix}meeting-room-price.html">會議室費用說明</a><a href="${prefix}privacy-policy.html">隱私權政策</a><a href="${prefix}terms.html">服務條款</a></nav>
+      <nav><a href="${prefix}mail-handling.html">信件代收說明</a><a href="${prefix}meeting-room-price.html">會議室費用說明</a><a href="${prefix}taipei-registered-address-prices.html">借址登記價格比較</a><a href="${prefix}video.html">影片導覽</a><a href="${prefix}privacy-policy.html">隱私權政策</a><a href="${prefix}terms.html">服務條款</a></nav>
     </div>
   </div>
 </footer>`;
@@ -178,6 +178,53 @@ function redirectStub(post) {
 </html>`;
 }
 
+/* 2026-12-24：文章依主題導流。以前每一篇（含會議室、辦公室的文章）側欄與文末都推借址登記，
+   而且「延伸閱讀」固定放最新 3 篇＝大部分文章只有 Journal 列表一個連結連進來。
+   主題由標題判斷；要指定就在 posts.json 該篇加 "topic"（addr／meeting／office／about）。 */
+const topicOf = post => {
+  if (post.topic) return post.topic;
+  const t = String(post.title);
+  if (/會議室|面試場地/.test(t) && !/共享辦公室/.test(t)) return 'meeting';
+  if (/^租辦公室/.test(t)) return 'office';
+  if (/借址|虛擬辦公室|成立公司|登記地址/.test(t)) return 'addr';
+  if (/辦公室|座位/.test(t) && !/聖誕|入夏/.test(t)) return 'office';
+  if (/兩館位置|客戶怎麼說|為什麼設立|午餐|端午|聖誕|入夏|老闆們/.test(t)) return 'about';
+  return 'addr';
+};
+const TOPIC = {
+  addr: {
+    aside: ['Registered Address', '需要台北的公司登記地址？', '辰星世貿館提供借址登記，含郵件包裹代收與 LINE 到件通知。', 'virtual-office.html', '看台北借址登記方案'],
+    cta: ['需要台北信義區的公司登記地址嗎？', '辰星世貿館提供借址登記（公司登記地址），年繳制、含郵件包裹代收與 LINE 到件通知，公司設立可由 Simpany 簡單開公司或配合的會計師承辦。'],
+    links: [['virtual-office.html', '台北借址登記方案 →'], ['taipei-registered-address-prices.html', '借址登記價格比較'], ['waitlist.html', '登記候補']]
+  },
+  meeting: {
+    aside: ['Meeting Room', '需要按小時租的會議室？', '信義館、世貿館各有一間 6–8 人會議室，每小時 400 元、離峰 300 元。', 'meeting-room.html', '看會議室空檔與線上預約'],
+    cta: ['需要台北信義區的會議室嗎？', '世貿館每天 09:00–21:00 都能預約，週末和國定假日整天是離峰價每小時 300 元；信義館開放上班日 10:00–18:00。'],
+    links: [['meeting-room.html', '會議室租借與線上預約 →'], ['meeting-room-price.html', '會議室價格表'], ['wtc.html', '世貿館（近台北 101／世貿站）']]
+  },
+  office: {
+    aside: ['Private Office', '想找信義區的辦公室？', '1–8 人獨立辦公室，月租已包含公司登記地址。', 'private-office.html', '看獨立辦公室與費用'],
+    cta: ['需要台北信義區的辦公室嗎？', '獨立辦公室月租信義館 10,000 元起、世貿館 20,000 元起，押金兩個月，月租包含公司登記地址。兩館開放候補，有空位時依登記順序通知。'],
+    links: [['private-office.html', '獨立辦公室出租 →'], ['office-guide.html', '比較辦公方案'], ['waitlist.html', '登記候補']]
+  },
+  about: {
+    aside: ['Morning Stars', '想知道哪個方案適合您？', '借址登記、辦公室、座位與會議室，一頁看完差別。', 'office-guide.html', '看方案比較'],
+    cta: ['想先看看兩館的環境嗎？', '信義館近捷運六張犁站，世貿館近捷運台北 101／世貿站，兩館的照片和影片都可以先看。'],
+    links: [['wtc.html', '世貿館（近台北 101／世貿站）'], ['xinyi.html', '信義館（近六張犁站）'], ['video.html', '兩館影片導覽']]
+  }
+};
+/* 延伸閱讀 3 篇：2 篇標題最像的＋1 篇同主題輪流（輪流那篇保證每一篇至少有一篇文章連進來） */
+const grams = t => { const c = String(t).replace(/[^\u4e00-\u9fffA-Za-z0-9]/g, ''), g = new Set(); for (let i = 0; i < c.length - 1; i++) g.add(c.slice(i, i + 2)); return g; };
+function relatedOf(post, allPosts) {
+  const same = allPosts.filter(item => !isMerged(item) && topicOf(item) === topicOf(post));
+  const at = same.findIndex(item => item.id === post.id), next = same.length > 1 ? same[(at + 1) % same.length] : null, mine = grams(post.title);
+  const near = same.filter(item => item.id !== post.id && item !== next).map((item, i) => {
+    const g = grams(item.title); let n = 0; g.forEach(x => { if (mine.has(x)) n++; });
+    return { item, score: n / Math.sqrt((g.size || 1) * (mine.size || 1)), i };
+  }).sort((a, b) => b.score - a.score || a.i - b.i).slice(0, 2).map(x => x.item);
+  return near.concat(next || []);
+}
+
 function postPage(post, allPosts) {
   if (isMerged(post)) return redirectStub(post);
   const text = paras(post.body);
@@ -188,7 +235,8 @@ function postPage(post, allPosts) {
   const canonicalUrl = isMerged(post) ? post.canonical : url;
   const displayImage = safeImagePath(post.img);
   const image = absoluteImageUrl(post.img);
-  const relatedPosts = allPosts.filter(item => item.id !== post.id && !isMerged(item)).slice(0, 3);
+  const relatedPosts = relatedOf(post, allPosts);
+  const topic = TOPIC[topicOf(post)] || TOPIC.addr;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -202,6 +250,12 @@ function postPage(post, allPosts) {
     /* 2026-12-06 老闆：文章與報告以「辰星商務中心營運長 沈傳堯」署名（取代 10/28「作者寫公司名」）；作者頁＝/author.html */
     author: { '@type': 'Person', '@id': `${SITE}/author.html#shen`, name: '沈傳堯', jobTitle: '營運長', url: `${SITE}/author.html`, worksFor: { '@id': `${SITE}/#brand` } },
     publisher: { '@type': 'Organization', name: BRAND, logo: { '@type': 'ImageObject', url: `${SITE}/images/logo-dark.png` } }
+  };
+
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [['首頁', `${SITE}/`], ['最新貼文', `${SITE}/journal.html`], [post.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
   };
 
   return `<!DOCTYPE html>
@@ -224,9 +278,10 @@ function postPage(post, allPosts) {
 <link rel="icon" href="../favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="../assets/pages.css?v=20261024b">
-<link rel="stylesheet" href="../assets/site-chrome.css?v=2026122401">
+<link rel="stylesheet" href="../assets/site-chrome.css?v=2026122403">
 ${BODY_CSS}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
+<script type="application/ld+json">${JSON.stringify(crumbs)}</script>
 </head>
 <body>
 ${header('../')}
@@ -237,10 +292,10 @@ ${header('../')}
       <aside class="article-aside">
         <a class="back-link" href="../journal.html">← 返回 Journal</a>
         <div class="aside-card">
-          <span>Registered Address</span>
-          <b>需要台北的公司登記地址？</b>
-          <p>辰星世貿館提供借址登記，含郵件包裹代收與 LINE 到件通知。</p>
-          <a href="../virtual-office.html">看台北借址登記方案</a>
+          <span>${topic.aside[0]}</span>
+          <b>${topic.aside[1]}</b>
+          <p>${topic.aside[2]}</p>
+          <a href="../${topic.aside[3]}">${topic.aside[4]}</a>
         </div>
       </aside>
       <article class="article-card">
@@ -254,17 +309,15 @@ ${header('../')}
         </div>
         <p class="article-summary">${esc(description)}</p>
         ${canonicalUrl !== url ? `<p class="article-summary">📌 這個主題的完整、最新說明：<a href="${esc(canonicalUrl)}">${esc(post.canonicalText || '前往完整說明')} →</a></p>` : ''}
-        <div class="post-hero-img"><img src="${esc(displayImage)}" alt="${esc(post.title)}" loading="eager" decoding="async"></div>
+        <div class="post-hero-img"><img src="${esc(displayImage)}" alt="${esc(post.title)}" loading="eager" fetchpriority="high" decoding="async"></div>
         <div class="article-body">${renderBody(text)}</div>
         ${post.link ? `<p class="article-action"><a class="btn solid" href="${esc(post.link)}" target="_blank" rel="noopener">${esc(post.linkText || '查看更多')}</a></p>` : ''}
         <div class="article-cta">
           <span>下一步</span>
-          <h2>需要台北信義區的公司登記地址嗎？</h2>
-          <p>辰星世貿館提供借址登記（公司登記地址），年繳制、含郵件包裹代收與 LINE 到件通知，公司設立可由 Simpany 簡單開公司或配合的會計師承辦。</p>
+          <h2>${topic.cta[0]}</h2>
+          <p>${topic.cta[1]}</p>
           <div class="related">
-            <a href="../virtual-office.html">台北借址登記方案 →</a>
-            <a href="../office-guide.html">比較辦公方案</a>
-            <a href="../waitlist.html">登記候補</a>
+            ${topic.links.map(([href, label]) => `<a href="../${href}">${label}</a>`).join('\n            ')}
           </div>
         </div>
       </article>
@@ -274,7 +327,7 @@ ${header('../')}
 </main>
 ${footer('../')}
 ${mobileContactBar('../')}
-<script src="../i18n-boot.js?v=2026122401" data-full="../i18n.js?v=2026122401"></script>
+<script src="../i18n-boot.js?v=2026122403" data-full="../i18n.js?v=2026122403"></script>
 <script src="../assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -327,7 +380,7 @@ function journalPage(posts) {
 <link rel="icon" href="favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="assets/pages.css?v=20261024b">
-<link rel="stylesheet" href="assets/site-chrome.css?v=2026122401">
+<link rel="stylesheet" href="assets/site-chrome.css?v=2026122403">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -401,7 +454,7 @@ ${header('', 'journal.html')}
 </script>
 ${footer('')}
 ${mobileContactBar('')}
-<script src="i18n-boot.js?v=2026122401" data-full="i18n.js?v=2026122401"></script>
+<script src="i18n-boot.js?v=2026122403" data-full="i18n.js?v=2026122403"></script>
 <script src="assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>

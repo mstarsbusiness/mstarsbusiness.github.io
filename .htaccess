@@ -81,6 +81,8 @@ Redirect 301 /posts/wtc-coming-soon-2025.html https://www.morning-stars.com.tw/w
 Redirect 301 /posts/332a0b44-f332-4ce4-b418-68b597e94177.html https://www.morning-stars.com.tw/posts/3b328087-1d64-474d-80cc-51a9ec7aaa6e.html
 Redirect 301 /posts/cca1bd3e-ba35-436d-93e7-7915f5ab3166.html https://www.morning-stars.com.tw/posts/968ea4f9-a04a-47c0-875d-25b8febad707.html
 Redirect 301 /posts/a11340fb-3aa2-4d1a-8a0d-06b3b057fe33.html https://www.morning-stars.com.tw/posts/ea985636-f9a8-476e-992d-444be757baef.html
+# 2026-12-24：這篇已不在 posts.json、沒有任何頁面連到它，但舊檔還在線上（462 字、內容過時）→ 導到同題目的現存貼文
+Redirect 301 /posts/e3da12f1-627c-4d99-9476-448e2f69006a.html https://www.morning-stars.com.tw/posts/d47ee4b1-7669-4ac8-b427-a60edc9c6fde.html
 </IfModule>
 
 # 純文字檔（llms.txt / robots.txt / humans.txt）宣告 UTF-8，
@@ -95,11 +97,16 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript text/jav
 
 # 效能：靜態資源快取——PSI「快取 TTL 全為 None、可省 1,060KiB」項
 # 注意：i18n.js 靠 ?v= 破快取（改 i18n 必 bump ?v=，既有鐵則）；posts.json 給 10 分鐘讓新貼文快速可見
+<IfModule mod_mime.c>
+AddType font/woff2 .woff2
+</IfModule>
+
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType image/jpeg "access plus 30 days"
 ExpiresByType image/png "access plus 30 days"
 ExpiresByType image/webp "access plus 30 days"
+ExpiresByType font/woff2 "access plus 1 year"
 ExpiresByType image/svg+xml "access plus 30 days"
 ExpiresByType image/x-icon "access plus 30 days"
 ExpiresByType text/css "access plus 7 days"

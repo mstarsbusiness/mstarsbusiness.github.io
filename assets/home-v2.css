@@ -12,7 +12,7 @@ html body.v2 #page-home section{padding:clamp(76px,9vw,136px) 0;border:0;backgro
 html body.v2 .wrap{width:min(100%,1240px);max-width:1240px}
 html body.v2 #page-home :is(.venue,.price,.xcard,.vcard,.pcard,.guide-card,.os-card,.post,.svc){background:none!important;box-shadow:none!important;border:0!important;transform:none!important;overflow:visible}
 html body.v2 #page-home :is(.price,.xcard,.vcard,.guide-card,.os-card,.pcard)::before,html body.v2 #page-home .vcard::after,html body.v2 .imgbox::before,html body.v2 .ph::before,html body.v2 .ph.imgbox::after{display:none!important}
-html body.v2 .reveal{transform:translateY(14px);transition-duration:.7s}
+html body.v2 .reveal{opacity:1;transform:translateY(14px);transition-duration:.7s}
 html body.v2 .reveal.in{transform:none}
 
 /* 頁首：首屏時透明疊在照片上，往下捲才變黑底 */
@@ -39,7 +39,7 @@ html body.v2 .hero::before{display:none}
 html body.v2 .hero::after{background:linear-gradient(90deg,rgba(14,11,7,.72) 0%,rgba(14,11,7,.4) 38%,rgba(14,11,7,0) 70%),linear-gradient(0deg,rgba(14,11,7,.62) 0%,rgba(14,11,7,0) 46%)}
 html body.v2 .hero .bg .hslide img{object-position:60% 40%;animation:v2drift 26s ease-out both}
 @keyframes v2drift{from{transform:scale(1.07)}to{transform:none}}
-html body.v2 .hero-content{text-align:left;width:min(100%,1240px);max-width:1240px;margin:0 auto;padding:0 40px clamp(56px,9vh,104px);filter:none}
+html body.v2 .hero-content{opacity:1;animation-delay:0s;animation-duration:.8s;text-align:left;width:min(100%,1240px);max-width:1240px;margin:0 auto;padding:0 40px clamp(56px,9vh,104px);filter:none}
 html body.v2 .hero h1{position:relative}
 html body.v2 .hero h1 .en{position:absolute;left:0;bottom:100%;display:block;margin:0 0 20px!important;white-space:nowrap!important;font-family:"Cormorant Garamond",serif;font-size:1.05rem!important;line-height:1.4!important;letter-spacing:.2em!important;font-weight:600!important;text-transform:uppercase;color:#EBD3A0!important;text-shadow:0 1px 3px rgba(0,0,0,.55),0 1px 16px rgba(0,0,0,.6)}
 html body.v2 .hero h1{font-size:clamp(2.7rem,5.3vw,4.7rem)!important;line-height:1.28!important;font-weight:600;letter-spacing:.02em!important;color:#FBF6EC;text-shadow:0 1px 26px rgba(0,0,0,.35)}
