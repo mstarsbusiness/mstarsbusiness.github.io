@@ -25,7 +25,8 @@ const stripMdLinks = value => String(value == null ? '' : value)
   .replace(/\[([^\]\n]{1,80})\]\(([^)\s]*)\)/g, '$1');
 
 /* 2026-12-08：小標「## 」與清單「- 」的記號不進摘要與搜尋描述 */
-const stripMarks = value => String(value).replace(/^##\s+/, '').replace(/^-\s+/, '');
+/* 2026-12-24：**粗體** 的星號也不進（文章頁由 renderPara 轉成 <strong>） */
+const stripMarks = value => String(value).replace(/^##\s+/, '').replace(/^-\s+/, '').replace(/\*\*([^*\n]+)\*\*/g, '$1');
 const plainText = value => paras(value).map(stripMarks).map(stripMdLinks).join(' ').replace(/\s+/g, ' ').trim();
 
 /* 內文段落渲染：先 esc（防 XSS）再把 Markdown 連結 [文字](網址) 轉成 <a>。
@@ -39,7 +40,7 @@ const renderPara = value => esc(value).replace(
     if (!/^(https?:\/\/|\/|[a-z0-9][a-z0-9-]*\.html)/i.test(href)) return m;
     const ext = /^https?:\/\//i.test(href) && href.indexOf('morning-stars.com.tw') < 0;
     return `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
-  });
+  }).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
 
 /* 2026-12-08 老闆：「人進入網站後的停留時間」——長文要好讀：一行「## 」開頭＝小標（h2），連續「- 」開頭＝清單，其餘照舊一行一段。
    每一段都還是先經過 renderPara（先 esc 再轉連結），安全邊界不變。 */
@@ -278,7 +279,7 @@ function postPage(post, allPosts) {
 <link rel="icon" href="../favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="../assets/pages.css?v=20261024b">
-<link rel="stylesheet" href="../assets/site-chrome.css?v=2026122403">
+<link rel="stylesheet" href="../assets/site-chrome.css?v=2026122404">
 ${BODY_CSS}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
@@ -327,7 +328,7 @@ ${header('../')}
 </main>
 ${footer('../')}
 ${mobileContactBar('../')}
-<script src="../i18n-boot.js?v=2026122403" data-full="../i18n.js?v=2026122403"></script>
+<script src="../i18n-boot.js?v=2026122404" data-full="../i18n.js?v=2026122404"></script>
 <script src="../assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -380,7 +381,7 @@ function journalPage(posts) {
 <link rel="icon" href="favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="assets/pages.css?v=20261024b">
-<link rel="stylesheet" href="assets/site-chrome.css?v=2026122403">
+<link rel="stylesheet" href="assets/site-chrome.css?v=2026122404">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -454,7 +455,7 @@ ${header('', 'journal.html')}
 </script>
 ${footer('')}
 ${mobileContactBar('')}
-<script src="i18n-boot.js?v=2026122403" data-full="i18n.js?v=2026122403"></script>
+<script src="i18n-boot.js?v=2026122404" data-full="i18n.js?v=2026122404"></script>
 <script src="assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>

@@ -1578,7 +1578,11 @@ Object.assign(T, { // 2026-12-23 版面更新：拿掉文字前面的小圖示�
 ,"看世貿館位置與方案 →":["WTC Branch location & plans →", "世貿館の場所とプラン →"]
 ,"台北市信義區基隆路二段 145 號 10 樓，捷運六張犁站步行約 6 分鐘。":["10F, No. 145, Sec. 2, Keelung Rd., Xinyi Dist., Taipei; about 6 minutes' walk from MRT Liuzhangli Station.", "台北市信義区基隆路二段145号10階、MRT六張犁駅から徒歩約6分。"]
 ,"台北市信義區基隆路一段 398 號 4 樓，捷運台北 101／世貿站步行約 5 分鐘。":["4F, No. 398, Sec. 1, Keelung Rd., Xinyi Dist., Taipei; about 5 minutes' walk from MRT Taipei 101/World Trade Center Station.", "台北市信義区基隆路一段398号4階、MRT台北101／世貿駅から徒歩約5分。"]
-,"資訊更新：2026 年 12 月 24 日":["Updated: December 24, 2026", "更新日：2026年12月24日"]
+,"月租內含":["Included in rent", "月額に含む"],
+"借址登記：兩館目前額滿，可登記候補。":["Address registration: both branches are currently full; you can join the waiting list.", "住所登記：両館とも現在満室です。キャンセル待ちを受け付けています。"],
+"會議室兩館都可以直接線上預約，按小時計費；借址登記可以先用 LINE 登記候補。":["Meeting rooms at both branches can be booked online and are charged by the hour; for address registration, you can join the waiting list on LINE.", "会議室は両館ともオンラインで予約でき、時間単位の料金です。住所登記は、LINEでキャンセル待ちにご登録いただけます。"],
+"本頁資訊為辰星商務中心營運實務，更新日期 2026-12-24，僅供參考，非稅務或法律意見。｜相關頁面：":["This page reflects Morning Stars Business Center's current practice, last updated 2026-12-24, for reference only and not tax or legal advice. | Related pages: ", "本ページの情報は辰星商務中心の運営実務に基づき、2026-12-24に更新したもので、参考情報であり税務・法律上の助言ではありません。｜関連ページ："],
+"資訊更新：2026 年 12 月 24 日":["Updated: December 24, 2026", "更新日：2026年12月24日"]
 ,"台北信義區，兩個據點":["Two locations in Xinyi District, Taipei", "台北・信義区に2つの拠点"]
 ,"公司登記地址、辦公室、座位、會議室。":["Registered address, offices, desks and meeting rooms.", "会社の登記住所、オフィス、座席、会議室。"]
 ,"給公司一個信義區的地址":["A Xinyi District address for your company", "会社に信義区の住所を"]
