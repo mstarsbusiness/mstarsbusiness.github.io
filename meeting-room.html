@@ -315,6 +315,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         </div>
       </div>
       <div id="mb_lnote" role="status" style="display:none;margin:0 0 12px;font-size:.88rem;line-height:1.55;border:1px solid #ecd9b0;background:#fdf6e3;color:#8a6d1a;border-radius:8px;padding:9px 12px"></div>
+      <div id="mb_ok" role="status" style="display:none;margin:0 0 12px;background:#fff;border:1px solid #e3d6b8;border-left:3px solid #06C755;border-radius:8px;padding:12px 14px;font-size:.9rem;line-height:1.75;color:#5A4A34"></div>
       <div id="mb_grid"></div>
       <div id="mb_day" style="display:none;margin-top:18px;border-top:1px solid #eee;padding-top:16px">
         <h3 id="mb_dayTitle" style="font-size:1rem;margin:0 0 10px;color:#6b5a36"></h3>
@@ -511,7 +512,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         renderSlots();
       }
       function pickDur(d){
-        selDur=d; renderSlots();
+        selDur=d; renderSlots(); if($('mb_ok').getAttribute('data-k')==='taken') $('mb_ok').style.display='none';
         var _r=mbRate($('mb_venue').value,selDate,selStart,selStart+d*60);
         mbBaseTxt=selDate+' '+fmt(selStart)+'–'+fmt(selStart+d*60)+mbT('total')+d+mbT('totalHr')+(d*_r)+(_r===300?mbT('offpeak'):'');
         $('mb_cost').textContent=mbBaseTxt;
@@ -876,6 +877,11 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         need5:{zh:'匯款請填寫帳號末五碼（5 碼數字）。',en:'For bank transfer, please enter the last 5 digits of your account.',ja:'銀行振込の場合は口座の下5桁を入力してください。'},
         needAgree:{zh:'請勾選確認已完成付款。',en:'Please tick the box to confirm your payment.',ja:'お支払い完了のチェックを入れてください。'},
         sending:{zh:'送出中…',en:'Sending…',ja:'送信中…'},
+        busy:{zh:'目前沒辦法在線上幫您完成預約（換時段也一樣），請先不要付款。請加官方 LINE @mstars 或來電 0903-368-856，由我們協助您預約。',en:'We cannot take this booking online right now (changing the time will not help), so please do not pay yet. Add our official LINE @mstars or call +886-903-368-856 and we will book it for you.',ja:'現在、オンラインではご予約を承ることができません（時間帯を変えても同様です）。まだお支払いはしないでください。公式LINE @mstars を追加いただくか、0903-368-856 までお電話ください。こちらで予約をお手伝いします。'},
+        busyPaid:{zh:'這次沒有訂成功。如果您已經付款，請不要重複付款，把付款截圖傳到官方 LINE @mstars，我們會核對並與您聯絡；也可以來電 0903-368-856。',en:'This booking was not completed. If you have already paid, please do not pay again: send your payment screenshot to our official LINE @mstars and we will check it and contact you. You can also call +886-903-368-856.',ja:'今回の予約は完了していません。すでにお支払い済みの場合は、重ねてお支払いにならず、お支払いのスクリーンショットを公式LINE @mstars にお送りください。確認のうえご連絡します。0903-368-856 へのお電話でも承ります。'},
+        dup:{zh:'您剛才已經送出這個時段的預約，請不要重複付款。請加官方 LINE @mstars 傳付款截圖，我們核對入帳後為您確認。',en:'You have already submitted this booking, so please do not pay again. Add our official LINE @mstars and send your payment screenshot; we will confirm once the payment is verified.',ja:'この時間枠のご予約はすでに送信済みです。重ねてお支払いにならないでください。公式LINE @mstars にお支払いのスクリーンショットをお送りください。入金確認後に予約を確定します。'},
+        taken:{zh:'這個時段（含前後 30 分鐘）剛被訂走了，請先不要付款，改選其他時段。如果就是您剛才送出的預約，請直接加官方 LINE @mstars 傳付款截圖，不用再訂一次。',en:'This time slot (including 30 minutes before and after) has just been taken. Please do not pay; choose another time. If this is the booking you just submitted, simply add our official LINE @mstars and send your payment screenshot — no need to book again.',ja:'この時間枠（前後30分を含む）は、ただいま予約が入りました。お支払いはせず、別の時間をお選びください。先ほどご自身で送信されたご予約の場合は、公式LINE @mstars にお支払いのスクリーンショットをお送りください。再度のご予約は不要です。'},
+        busyLogin:{zh:'請先用上方的登入按鈕登入，登入後就能直接完成預約。沒有登入的話，目前沒辦法在線上完成，請先不要付款，改用官方 LINE @mstars 或來電 0903-368-856 預約。',en:'Please log in with the button above; you can then complete the booking right away. Without logging in we cannot take this booking online right now, so please do not pay — book via our official LINE @mstars or call +886-903-368-856.',ja:'上のボタンからログインすると、そのまま予約を完了できます。ログインされない場合、現在オンラインではご予約を承れませんので、お支払いはせず、公式LINE @mstars または 0903-368-856 でご予約ください。'},
         fail:{zh:'送出失敗，請稍後再試或來電 0903-368-856。',en:'Failed to submit. Please try again later or call +886-903-368-856.',ja:'送信に失敗しました。時間をおいて再度お試しいただくか、0903-368-856 までお電話ください。'},
         okTitle:{zh:'✅ 已收到您的預約',en:'✅ Booking received',ja:'✅ ご予約を受け付けました'},
         okCode:{zh:'預約編號：',en:'Booking code: ',ja:'予約番号：'},
@@ -886,6 +892,14 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
       function twPhoneOk(v){var d=String(v||'').replace(/\D/g,''); if(/^(\d)\1+$/.test(d))return false; return /^09\d{8}$/.test(d)||/^0[2-8]\d{7,8}$/.test(d)||/^8869\d{8}$/.test(d)||/^886[2-8]\d{7,8}$/.test(d);}
       function mbEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
       function mbErr(t){$('mb_msg').innerHTML='<span style="color:#c0392b">'+mbEsc(t)+'</span>';}
+      /* 結果（訂成功、時段被訂走、付了款卻沒訂成）放在月曆上面這一格：重抓月曆會把時段區整塊收起來，寫在裡面客人看不到。again＝重抓後把同一天再打開讓他改選 */
+      function mbTell(k,html,again){
+        var b=$('mb_ok'); b.innerHTML=html; b.setAttribute('data-k',k); b.style.borderLeftColor=(k==='ok')?'#06C755':'#c0392b'; b.style.display='block'; mbLinks(b);
+        $('mb_pay').style.display='none'; $('mb_pay').innerHTML=''; $('mb_msg').innerHTML=''; selStart=null; selDur=null;
+        if(again&&selDate) mbLRestore={date:selDate};
+        loadMonth();
+        try{ window.scrollTo(0,b.getBoundingClientRect().top+(window.pageYOffset||0)-120); }catch(e){}
+      }
       function mbData(){return {venue:$('mb_venue').value,date:selDate,start:fmt(selStart),end:fmt(selStart+selDur*60),name:$('mb_name').value.trim(),phone:$('mb_phone').value.trim(),company:$('mb_company').value.trim(),email:$('mb_email').value.trim()};}
       function mbLinks(root){ var a=root.querySelectorAll('[data-lp]'); for(var i=0;i<a.length;i++) a[i].href=LP_URL; var b=root.querySelectorAll('[data-lineadd]'); for(var k=0;k<b.length;k++) b[k].href=LINE_ADD; }
       var mbPayMode='';   // 'pay'＝需先付款｜'member'＝既有客戶免付款
@@ -924,10 +938,13 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         mbQuoteCall(data).then(function(j){
           $('mb_msg').innerHTML=''; mbPayVia='';
           if(j&&!j.error) mbQuoteShow(j);
-          if(j&&j.member){ mbPayVia=j.via||''; mbShowPay('member',j.cost||0); }
+          if(j&&j.taken&&!j.busy) mbTell('taken',mbEsc(mpT('taken')),true);   // 月曆是開頁時抓的，填資料這段時間可能被別人訂走＝付款之前就講
+          else if(j&&j.member){ mbPayVia=j.via||''; mbShowPay('member',j.cost||0); }
           else if(j&&(j.google==='choose'||j.line==='choose')){ mbErr(mgT('needPick')); }  // 同一個 Email（或 LINE）對到多家公司：先選再按下一步
           else if(j&&(j.line==='expired'||j.line==='retry')){ mbErr(j.line==='retry'?mgT('retry'):mlT('expired')); }
           else if(j&&(j.google==='expired'||j.google==='retry')){ mbErr(mgT(j.google)); }   // 登入過期／暫時驗不了：不要直接叫既有客戶付款
+          else if(j&&j.busy&&j.google==='login'){ $('mb_pay').style.display='none'; mbErr(mpT('busyLogin')); }   // 既有客戶只是沒登入：登入後不受上限影響
+          else if(j&&j.busy){ $('mb_pay').style.display='none'; mbErr(mpT('busy')); }   // 2026-12-25：伺服器說這次會被上限擋下＝付款之前就講，不要讓客人付完錢才被擋（meeting-book.js guestBusy）
           else mbShowPay('pay',(j&&j.cost)||base);
         }).catch(function(){ $('mb_msg').innerHTML=''; mbShowPay('pay',base); });
       };
@@ -955,14 +972,14 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
           if(j.ok){
             if(window.msTrack)msTrack('booking_submit',{venue:data.venue,matched:j.matched?'yes':'no'});/*GA4 2026-09-27*/
             var code=j.code||'';
-            $('mb_pay').innerHTML='<div style="font-weight:700;color:#1a7f37;font-size:1rem">'+mbEsc(mpT('okTitle'))+'</div>'
+            mbTell('ok','<div style="font-weight:700;color:#1a7f37;font-size:1rem">'+mbEsc(mpT('okTitle'))+'</div>'
               +'<div style="margin-top:4px">'+mbEsc(data.venue+' '+data.date+' '+data.start+'–'+data.end)+(code?('　'+mbEsc(mpT('okCode'))+'<b>'+mbEsc(code)+'</b>'):'')+'</div>'
               +'<div style="white-space:pre-line;margin-top:6px;color:#5A4A34">'+mbEsc(j.message||'')+'</div>'
               +(j.matched?'':('<a data-lineadd="1" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;padding:12px 20px;background:#06C755;color:#fff;border-radius:9px;font-weight:700;text-decoration:none">'+mbEsc(mpT('okLine'))+'</a>'
-              +'<div style="margin-top:8px;color:#8a4b00">'+mbEsc(mpT('okLineTip'))+'</div>'));
-            $('mb_pay').style.display='block'; mbLinks($('mb_pay'));
-            loadMonth();
+              +'<div style="margin-top:8px;color:#8a4b00">'+mbEsc(mpT('okLineTip'))+'</div>')));
           } else if(j.code==='pay_first'){ mbErr(j.error); mbShowPay('pay',Math.round(selDur*mbRate(data.venue,selDate,selStart,selStart+selDur*60))); }
+          else if(j.code==='guest_busy'){ mbTell('paid',mbEsc(mpT('busyPaid')),true); }
+          else if(j.code==='dup'){ mbTell('paid',mbEsc(mpT('dup')),true); }
           else if(j.code==='google_expired'){ mbGExpired(); mbErr(mgT('expired')); }
           else if(j.code==='google_choose'){ $('mb_pay').style.display='none'; mbGChoose(j.choices); mbErr(mgT('needPick')); }
           else if(j.code==='google_retry'||j.code==='line_retry'){ mbErr(mgT('retry')); }

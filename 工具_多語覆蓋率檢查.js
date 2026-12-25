@@ -158,10 +158,10 @@ let noVer = [], noBoot = [];
 for (const f of htmls) {
   const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   /* 2026-11-23 起頁面載 i18n-boot.js（data-full 指向 i18n.js）；兩個版本號都要有、且一致 */
-  const m = src.match(/(?:src|data-full)="(?:\.\.\/)?i18n\.js(\?v=(\d+))?"/);
+  const m = src.match(/(?:src|data-full)="(?:\.\.\/|\/)?i18n\.js(\?v=(\d+))?"/);
   if (!m) continue;
   if (!m[2]) noVer.push(f); else vers.add(m[2]);
-  const b = src.match(/src="(?:\.\.\/)?i18n-boot\.js(\?v=(\d+))?"/);
+  const b = src.match(/src="(?:\.\.\/|\/)?i18n-boot\.js(\?v=(\d+))?"/);
   if (!b) noBoot.push(f); else if (!b[2]) noVer.push(f + '（i18n-boot.js）'); else vers.add(b[2]);
 }
 console.log('\n【快取檢查】i18n.js 版本參數');
