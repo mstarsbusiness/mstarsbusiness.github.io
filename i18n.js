@@ -166,7 +166,7 @@
   "信義館・2026 年 4 月":["Xinyi · Apr 2026", "信義館・2026年4月"],
   "信義館・2025 年":["Xinyi · 2025", "信義館・2025年"],
   "是否需要簽長期合約？可以短期嗎？":["Do I need a long-term contract? Is short-term possible?","長期契約は必要ですか？短期も可能ですか？"],
-  "我們提供各種靈活方案，無論依小時計的臨時辦公、短期月繳，或長期的季繳、年繳，都能滿足您的需求（其中借址登記為年繳制）。":["We offer flexible plans — hourly ad-hoc use, short-term monthly, or long-term quarterly and yearly (note: the virtual office is billed annually).","時間単位のスポット利用、短期の月払い、長期の四半期・年払いまで柔軟なプランをご用意（バーチャルオフィスは年払い制です）。"],
+  "獨立辦公室以一年約為基準，租金可以月繳、季繳或年繳。租期中想提前退租，一個月前用書面通知就可以，官方 LINE 訊息也算；點交完、費用結清後，押金和未使用月份的租金會退還。沒有提前一個月通知，押金不退，另付一個月租金的違約金。共享座位可以月繳或年繳，月繳的提前退租規則相同；借址登記是一年一約、年繳。座位年繳和借址的年費，繳了不退。只用幾個小時，可以訂會議室，以小時計費。":["Private offices are based on a one-year term, and rent can be paid monthly, quarterly or yearly. To leave before the term ends, give us written notice one month ahead; a message to our official LINE account counts. After handover and once all charges are settled, the deposit and the rent for unused months are refunded. Without one month's notice, the deposit is not refunded and a penalty of one month's rent applies. Co-working seats can be paid monthly or yearly, and the same early-exit rule applies to monthly seats. Address registration is a one-year contract, paid annually. Annual seat fees and annual registration fees are non-refundable. If you only need a few hours, you can book a meeting room by the hour.","個室オフィスは1年契約が基準で、賃料は月払い・四半期払い・年払いから選べます。契約期間の途中で退去する場合は、1か月前までに書面でお知らせください（公式LINEのメッセージも書面として扱います）。引き渡しと費用の精算が終わり次第、保証金と未使用月分の賃料を返金します。1か月前までにお知らせがない場合、保証金は返金されず、別途1か月分の賃料を違約金としてお支払いいただきます。コワーキング席は月払いまたは年払いで、月払いの途中退去は同じ規則です。住所登記は1年契約の年払いです。座席の年払い料金と住所登記の年間費用は、お支払い後の返金はできません。数時間だけのご利用なら、会議室を1時間単位で予約できます。"],
   "方便停車嗎？":["Is parking convenient?","駐車は便利ですか？"],
   "兩處據點大樓地下皆有月租機械式車位。附近至少有二處步行 2 分鐘可達的停車場可臨時停車。":["Both buildings have monthly mechanical parking in the basement, and there are at least two car parks within a 2-minute walk for temporary parking.","両拠点ともビル地下に月極の機械式駐車場があります。徒歩2分圏内に少なくとも2か所、一時利用可能な駐車場もあります。"],
   "聯絡辰星":["Contact","お問い合わせ"],
@@ -208,7 +208,7 @@
   "即時訊息通知":["Instant Notifications","リアルタイム通知"],
   "郵件包裹到件、訪客來訪，透過 LINE 即時通知，人不在也安心掌握。":["Get instant LINE alerts when mail, parcels or visitors arrive — stay in control even when you’re away.","郵便・荷物の到着や来客を、LINEでリアルタイムにお知らせ。不在でも安心して把握できます。"],
   "彈性方案調整":["Flexible Plans","柔軟なプラン変更"],
-  "從共享座位到獨立辦公室，隨團隊規模升降級，不被長約綁死。":["Scale from a co-working seat to a private office as your team grows or shrinks — no long-term lock-in.","コワーキング席から個室オフィスまで、チーム規模に応じて変更可能。長期契約に縛られません。"],
+  "從共享座位到獨立辦公室，隨團隊規模升降級；辦公室以一年約為基準，提前一個月書面通知就能退租。":["Scale from a co-working seat to a private office as your team grows or shrinks. Offices are on a one-year term, and you can leave early with one month's written notice.","コワーキング席から個室オフィスまで、チーム規模に応じて変更可能。オフィスは1年契約が基準で、1か月前までに書面でお知らせいただければ途中退去もできます。"],
   "會晤與接待空間":["Meeting & Reception","商談・接客スペース"],
   "需要體面地接待客戶？專為辦公而設的環境，比咖啡廳更專業、更不受打擾。":["Need to host clients professionally? A purpose-built office environment — more professional and undisturbed than a café.","クライアントをきちんとお迎えしたい時に。オフィス専用の環境で、カフェより専門的で邪魔が入りません。"],
   "＊ 以上服務內容可依您的實際需求洽詢調整。":["* The services above can be tailored to your actual needs.","※上記の内容はご要望に応じて調整可能です。"],
@@ -304,7 +304,7 @@
   "／ 獨立辦公室出租":[" / Private Office Rental"," / 個室オフィス"],
   "獨立辦公室出租":["Private Office Rental","個室オフィス賃貸"],
   "台北信義區 1–8 人小坪數辦公室":["Compact 1–8 Person Offices in Xinyi, Taipei","台北・信義区の1〜8名向け小規模オフィス"],
-  "想要一個專屬、可上鎖、能掛上自己招牌的辦公空間，又不想被大坪數長約綁住？辰星提供信義區黃金地段的小坪數獨立辦公室，採光佳、可自由佈置，租用即享共享空間與各項免費設備。":["Want a private, lockable office where you can put up your own sign — without being tied to a large space and a long lease? Morning Stars offers compact private offices in prime Xinyi: great light, freely arrangeable, with access to shared spaces and complimentary facilities.","専用で施錠でき、自社の看板も掲げられるオフィスが欲しいけれど、広い面積の長期契約には縛られたくない？辰星は信義区の一等地に小規模個室オフィスをご提供。採光が良く自由にレイアウトでき、共用スペースや各種無料設備もご利用いただけます。"],
+  "想要一個專屬、可上鎖、能掛上自己招牌的辦公空間，又用不到大坪數？辰星提供信義區黃金地段的小坪數獨立辦公室，採光佳、可自由佈置，租用即享共享空間與各項免費設備。":["Want a private, lockable office where you can put up your own sign, but don’t need a large space? Morning Stars offers compact private offices in prime Xinyi: great light, freely arrangeable, with access to shared spaces and complimentary facilities.","専用で施錠でき、自社の看板も掲げられるオフィスが欲しいけれど、広い面積は必要ない？辰星は信義区の一等地に小規模個室オフィスをご提供。採光が良く自由にレイアウトでき、共用スペースや各種無料設備もご利用いただけます。"],
   "給一人到八人團隊剛剛好的辦公室——專屬空間的安定感，加上共享中心的彈性與服務。":["The right-sized office for teams of one to eight — the stability of a private space, plus the flexibility and services of a shared center.","1〜8名のチームにちょうど良いオフィス——専用空間の安心感に、シェアセンターの柔軟性とサービスをプラス。"],
   "辰星的獨立辦公室位於台北市信義區基隆路，":["Morning Stars’ private offices are on Keelung Rd. in Xinyi, Taipei, ","辰星の個室オフィスは台北・信義区の基隆路にあり、"],
   "近捷運六張犁站與台北 101／世貿站":["near Liuzhangli MRT and Taipei 101 / WTC MRT","MRT六張犁駅と台北101／世貿駅に近接"],
@@ -336,7 +336,7 @@
   "月租 NT$10,000 元起，實際金額視空間大小而定，已包含水電管理、辦公桌椅與基本服務。":["From NT$10,000/month; the actual amount depends on size and includes utilities and management, desks and chairs, and basic services.","月額NT$10,000〜。実際の金額は広さにより異なり、水道光熱・管理、デスク・椅子、基本サービスを含みます。"],
   "租金包含哪些？會有額外費用嗎？":["What does the rent include? Are there extra charges?","賃料には何が含まれますか？追加費用はありますか？"],
   "需要簽長期合約嗎？":["Do I need to sign a long-term contract?","長期契約は必要ですか？"],
-  "不需要。辰星提供彈性方案，可隨團隊規模升降級，從月繳到季繳、年繳皆可配合，不被長約綁死。":["No. Morning Stars offers flexible plans you can scale up or down with your team — monthly, quarterly or yearly — without being locked into a long contract.","いいえ。辰星はチーム規模に応じて変更できる柔軟なプランをご用意。月払い・四半期・年払いに対応し、長期契約に縛られません。"],
+  "獨立辦公室以一年約為基準，租金可以月繳、季繳或年繳。租期中想提前退租，一個月前用書面通知就可以，官方 LINE 訊息也算；點交完、費用結清後，押金和未使用月份的租金會退還。沒有提前一個月通知，押金不退，另付一個月租金的違約金。":["Private offices are based on a one-year term, and rent can be paid monthly, quarterly or yearly. To leave before the term ends, give us written notice one month ahead; a message to our official LINE account counts. After handover and once all charges are settled, the deposit and the rent for unused months are refunded. Without one month's notice, the deposit is not refunded and a penalty of one month's rent applies.","個室オフィスは1年契約が基準で、賃料は月払い・四半期払い・年払いから選べます。契約期間の途中で退去する場合は、1か月前までに書面でお知らせください（公式LINEのメッセージも書面として扱います）。引き渡しと費用の精算が終わり次第、保証金と未使用月分の賃料を返金します。1か月前までにお知らせがない場合、保証金は返金されず、別途1か月分の賃料を違約金としてお支払いいただきます。"],
   "借址登記・虛擬辦公室 →":["Virtual Office →","バーチャルオフィス →"],
   "來看看屬於你的那間辦公室":["Come find the office that’s right for you","あなたにぴったりのオフィスを見に来ませんか"],
   "歡迎預約參觀，親自感受空間，我們會依您的團隊規模推薦合適方案。":["Book a tour to experience the space in person — we’ll recommend a plan based on your team size.","ぜひ見学予約をして空間を体感してください。チーム規模に合わせて最適なプランをご提案します。"],
@@ -703,7 +703,7 @@ Object.assign(T, { // 2026-11-03 補譯：wtc／xinyi／meeting-room-price／mai
 "重視生活機能勝過門面的事業":["Businesses that value everyday convenience over prestige", "見栄えより生活の便利さを重視する事業"],
 "：臨江夜市商圈，樓下有銀行、超商與公車站。":[": in the Linjiang Night Market area, with a bank, convenience store and bus stop downstairs.", "：臨江夜市エリアにあり、階下に銀行、コンビニ、バス停があります。"],
 "打算長期進駐、隨團隊成長調整空間的人":["People planning to stay long term and adjust space as the team grows", "長期入居し、チームの成長に合わせてスペースを調整したい方"],
-"：從共享座位到獨立辦公室可彈性升降級，不被長約綁死。":[": move flexibly between shared desks and private offices without being locked into a long lease.", "：シェアデスクから個室オフィスまで柔軟に切り替えでき、長期契約に縛られません。"],
+"：從共享座位到獨立辦公室可彈性升降級；辦公室以一年約為基準，提前一個月書面通知就能退租。":[": move flexibly between shared desks and private offices. Offices are on a one-year term, and you can leave early with one month's written notice.","：シェアデスクから個室オフィスまで柔軟に切り替えできます。オフィスは1年契約が基準で、1か月前までに書面でお知らせいただければ途中退去もできます。"],
 "以下情形建議你考慮世貿館或其他選項。":["In the following cases, we suggest considering the WTC Branch or other options.", "以下の場合は、世貿館または他の選択肢をご検討ください。"],
 "只需要一個登記地址":["Only need a registration address", "登記住所だけが必要"],
 "：信義館借址目前額滿可候補；":[": Xinyi address registration is currently full with a waitlist; ", "：信義館の住所登記は現在満員でキャンセル待ちです。"],
@@ -1180,14 +1180,13 @@ Object.assign(T, { // 2026-10-19 名額狀態列（private-office／virtual-offi
 "平日晚上可以租會議室嗎？":["Can I book a meeting room on weekday evenings?","平日の夜に会議室を借りられますか？"],
 "可以，限世貿館：平日 18:00–21:00 開放預約，且屬離峰時段，每小時 300 元。信義館平日 18:00 後大樓門禁關閉，不開放預約。":["Yes, at the WTC Branch: weekdays 18:00–21:00 are bookable and count as off-peak at NT$300 per hour. The Xinyi Branch building is closed to visitors after 18:00 on weekdays, so it is not bookable then.","はい、世貿館のみ可能です。平日18:00〜21:00はご予約いただけ、オフピーク料金の1時間300元です。信義館は平日18:00以降ビルの入館が閉鎖されるため、予約できません。"],
 "會議室可以當面試場地嗎？":["Can the meeting room be used for interviews?","会議室を面接会場として使えますか？"],
-"可以。會議室是獨立的密閉空間，適合一對一或小組面試；以小時計費，單次 1 至 3 小時。世貿館平日晚間與週末也能預約，方便配合求職者的時間。":["Yes. The meeting room is a private, enclosed space suited to one-on-one or small-group interviews. It is billed by the hour, 1 to 3 hours per booking. The WTC Branch is also bookable on weekday evenings and weekends to fit candidates' schedules.","はい。会議室は独立した個室で、1対1や少人数の面接に適しています。1時間単位の料金で、1回1〜3時間までご利用いただけます。世貿館は平日の夜や週末も予約でき、応募者の都合に合わせやすくなっています。"],
+"可以，建議訂世貿館：獨立隔間、可以關門，平日晚間與週末也能預約，方便配合求職者的時間。信義館會議室是開放式空間，談薪資這類內容比較不適合。以小時計費，單次 1 至 3 小時。":["Yes. We suggest the WTC Branch: it is a separate room with a door, and it can be booked on weekday evenings and weekends to fit candidates' schedules. The Xinyi Branch meeting room is an open-plan space, so it is less suitable for topics such as salary. Billed by the hour, 1 to 3 hours per booking.","はい。世貿館をおすすめします。ドアを閉められる独立した部屋で、平日の夜や週末も予約でき、応募者の都合に合わせやすくなっています。信義館の会議室はオープンスペースのため、給与などの話には向いていません。1時間単位の料金で、1回1〜3時間までご利用いただけます。"],
 "目前名額：借址登記世貿館尚有名額、信義館額滿可候補；獨立辦公室與共享座位兩館皆額滿，開放候補；會議室兩館皆可直接預約。":["Availability: registered addresses are available at the WTC Branch, while the Xinyi Branch is full with a waiting list; private offices and dedicated desks are full at both branches with a waiting list open; meeting rooms at both branches can be booked directly.", "空き状況：登記住所は世貿館に空きあり、信義館は満室（キャンセル待ち受付）。個室オフィス・専用デスクは両館とも満室で、キャンセル待ちを受け付けています。会議室は両館とも直接予約できます。"],
 });
 Object.assign(T, { // 2026-09-29 世貿館會議室 LINE Pay 付款區（meeting-room.html·外來客戶付款方式）
 "💳 外來客戶付款方式（世貿館會議室）":["💳 Payment for External Guests (WTC Meeting Room)","💳 外部のお客様のお支払い方法（世貿館会議室）"],
 "外來（非進駐）客戶預約世貿館會議室，送出申請後可用以下任一方式付款：":["External (non-tenant) guests booking the World Trade Center Branch meeting room can pay by either method below after submitting a request:","外部（非入居）のお客様が世貿館会議室をご予約の場合、お申し込み送信後、以下のいずれかの方法でお支払いいただけます："],
 "① LINE Pay：掃描左方 QR Code，手機用戶可直接點 QR 圖開啟 LINE Pay 付款頁（收款商店：辰星管理顧問有限公司）。":["① LINE Pay: scan the QR code on the left, or tap the QR image on your phone to open the LINE Pay payment page (merchant: Morning Stars Ltd.).","① LINE Pay：左のQRコードをスキャン、またはスマートフォンでQR画像をタップしてLINE Pay決済ページを開けます（加盟店：辰星管理顧問有限公司）。"],
-"② 銀行匯款：國泰世華銀行(013) 1150-3500-6232（戶名：辰星管理顧問有限公司）。":["② Bank transfer: Cathay United Bank (013), account 1150-3500-6232 (account name: Morning Stars Ltd.).","② 銀行振込：国泰世華銀行(013) 1150-3500-6232（名義：辰星管理顧問有限公司）。"],
 "付款完成後，請加 LINE @mstars 傳送付款截圖與預約編號（MR 開頭），我們核對入帳後即為您確認預約。":["After payment, please add LINE @mstars and send us the payment screenshot together with your booking code (starting with MR); we will confirm your booking once the payment is verified.","お支払い後、LINE @mstars を追加のうえ、お支払いのスクリーンショットとご予約番号（MRで始まる）をお送りください。入金確認後、ご予約を確定いたします。"],
 "信義館會議室的付款方式，將由專員與您聯繫時說明。":["For Xinyi Branch meeting rooms, our staff will contact you with payment details.","信義館会議室のお支払い方法は、担当者よりご連絡の際にご案内いたします。"],
 "LINE Pay 付款 QR Code（辰星管理顧問有限公司）":["LINE Pay payment QR code (Morning Stars Ltd.)","LINE Pay 決済QRコード（辰星管理顧問有限公司）"],
@@ -1266,10 +1265,21 @@ Object.assign(T, { // 2026-11-07 老闆：信義館與世貿館的 LINE PAY 一�
 "💳 外來客戶付款方式（兩館會議室）":["💳 Payment for External Guests (Both Branches)","💳 外部のお客様のお支払い方法（両拠点の会議室）"],
 "外來（非進駐）客戶預約會議室，送出申請後可用以下任一方式付款：":["External (non-tenant) guests can pay by either method below after submitting a meeting room booking request:","外部（非入居）のお客様は、会議室の予約申請後、以下のいずれかの方法でお支払いいただけます："],
 "① LINE Pay（兩館共用）：掃描左方 QR Code，手機用戶可直接點 QR 圖開啟 LINE Pay 付款頁（收款商店：辰星管理顧問有限公司）。":["① LINE Pay (both branches): scan the QR code on the left, or tap the QR image on your phone to open the LINE Pay payment page (merchant: Morning Stars Ltd.).","① LINE Pay（両拠点共通）：左のQRコードをスキャン、またはスマートフォンでQR画像をタップしてLINE Pay決済ページを開けます（加盟店：辰星管理顧問有限公司）。"],
-"② 世貿館銀行匯款：國泰世華銀行(013) 1150-3500-6232（戶名：辰星管理顧問有限公司）。":["② Bank transfer (WTC Branch): Cathay United Bank (013), account 1150-3500-6232 (account name: Morning Stars Ltd.).","② 世貿館の銀行振込：国泰世華銀行(013) 1150-3500-6232（口座名義：辰星管理顧問有限公司）。"],
 "信義館會議室同樣可用上方 LINE Pay 付款；如需匯款，帳號將於送出預約後由官方 LINE 提供。":["Xinyi Branch meeting rooms can also be paid with the LINE Pay QR code above; if you prefer a bank transfer, we will send the account details via our official LINE after you book.","信義館の会議室も上記のLINE Payでお支払いいただけます。振込をご希望の場合は、予約後に公式LINEで口座をご案内します。"],
 "同樣可用 LINE Pay（與世貿館共用同一個付款 QR Code，收款商店：辰星管理顧問有限公司）；如需匯款，帳號將於送出預約後由官方 LINE 提供。":["LINE Pay is also available (the same payment QR code as the WTC Branch; merchant: Morning Stars Ltd.); if you prefer a bank transfer, we will send the account details via our official LINE after you book.","LINE Payもご利用いただけます（世貿館と同じ決済QRコード、加盟店：辰星管理顧問有限公司）。振込をご希望の場合は、予約後に公式LINEで口座をご案内します。"],
 "本頁資訊為辰星商務中心營運實務，更新日期 2026-11-07。價格皆為含稅價。實際檔期以系統顯示為準。｜相關頁面：":["This page reflects Morning Stars Business Center's current practice, last updated 2026-11-07. All prices include tax. Actual availability is as shown in the booking system. | Related pages: ","本ページの情報は辰星商務中心の運営実務に基づき、2026-11-07 に更新しました。価格はすべて税込です。実際の空き状況はシステムの表示をご確認ください。｜関連ページ："],
+});
+Object.assign(T, { // 2026-12-25 會議室：先選時段、頁面才顯示金額與付款方式；預約編號傳到官方 LINE（meeting-room／meeting-room-price）
+"選擇館別與日期查看空檔，挑好時段、填好聯絡方式，頁面就會顯示金額與付款方式。付款後按「我已付款，完成預約」，再把預約編號與付款截圖傳到官方 LINE @mstars，我們核對好就在 LINE 通知您。若需協助，歡迎來電 0903-368-856 或加 LINE @mstars。":["Choose a branch and date to see open slots, pick a time and enter your contact details, and the page will show the amount and how to pay. After paying, click “I have paid — complete booking”, then send your booking code and payment screenshot to our official LINE @mstars; we will notify you on LINE once it is verified. Need help? Call +886-903-368-856 or add LINE @mstars.", "館と日付を選んで空き状況をご確認ください。時間帯を選び、ご連絡先をご入力いただくと、料金とお支払い方法が表示されます。お支払い後に「支払い済み・予約を完了」を押し、予約番号とお支払い画面を公式LINE @mstars にお送りください。確認でき次第、LINEでお知らせします。お困りの際は 0903-368-856 またはLINE @mstars までどうぞ。"],
+"先選時段、再付款":["Choose your slot first, then pay", "先に時間帯を選び、その後お支払い"],
+"：外部使用者請先選好時段、填好資料，再依頁面顯示的金額付款，並按「我已付款，完成預約」；最後把預約編號與付款截圖傳到官方 LINE @mstars。完成畫面會寫明時段保留到幾點，到時候還沒收到付款截圖，時段會先釋出。":[": External guests, please choose a slot and fill in your details first, pay the amount shown on the page, and click “I have paid — complete booking”. Finally, send your booking code and payment screenshot to our official LINE @mstars. The final screen tells you until when the slot is held; if we have not received your screenshot by then, the slot will be released.", "：外部の方は、まず時間帯を選んでご連絡先をご入力ください。画面に表示される料金をお支払いのうえ「支払い済み・予約を完了」を押し、最後に予約番号とお支払い画面を公式LINE @mstars にお送りください。お時間を確保している期限は完了画面に表示されます。それまでに確認できない場合、お時間は一旦解放されます。"],
+"可以用 LINE Pay（兩館共用）或銀行匯款。":["You can pay by LINE Pay (both branches) or bank transfer.", "LINE Pay（両拠点共通）または銀行振込でお支払いいただけます。"],
+"請先在下面選好館別、日期與時段，填好姓名和電話；頁面會顯示這次的金額、LINE Pay 付款鈕和該館的匯款帳號。":["Please choose the branch, date and time below and enter your name and phone number. The page will then show the amount, a LINE Pay button and the bank account for that branch.", "まず下で館・日付・時間帯を選び、お名前とお電話番号をご入力ください。料金、LINE Payのボタン、該当館の振込先が表示されます。"],
+"還沒選好時段之前，請先不要付款，免得時段已經被別人訂走。":["Please do not pay before you have chosen a slot, in case someone else has already booked it.", "時間帯をお選びになる前のお支払いはご遠慮ください。先に他の方の予約が入っている場合があります。"],
+"非承租客戶線上預約：先選好時段、填好資料，頁面會顯示金額與付款方式；付款後按「我已付款，完成預約」，再把預約編號與付款截圖傳到官方 LINE @mstars。線上預約僅接受台灣電話；款項確認後恕不取消。":["For non-tenants booking online: choose a slot and fill in your details first, and the page will show the amount and how to pay. After paying, click “I have paid — complete booking”, then send your booking code and payment screenshot to our official LINE @mstars. Online booking accepts Taiwan phone numbers only; once payment is confirmed, bookings cannot be cancelled.", "入居者以外の方のオンライン予約：先に時間帯を選んでご連絡先をご入力いただくと、料金とお支払い方法が表示されます。お支払い後に「支払い済み・予約を完了」を押し、予約番号とお支払い画面を公式LINE @mstars にお送りください。オンライン予約は台湾の電話番号のみ受け付けています。入金確認後のキャンセルはお受けできません。"],
+"可用 LINE Pay（兩館共用）或銀行匯款。到會議室頁面選好時段、填好姓名電話後，頁面就會顯示金額、LINE Pay 付款鈕和該館的匯款帳號。":["You can pay by LINE Pay (both branches) or bank transfer. Choose a slot and enter your name and phone number on the meeting room page, and it will show the amount, a LINE Pay button and the bank account for that branch.", "LINE Pay（両拠点共通）または銀行振込でお支払いいただけます。会議室ページで時間帯を選び、お名前とお電話番号をご入力いただくと、料金、LINE Payのボタン、該当館の振込先が表示されます。"],
+"還沒選好時段之前請先不要付款，免得時段已經被別人訂走。":["Please do not pay before you have chosen a slot, in case someone else has already booked it.", "時間帯をお選びになる前のお支払いはご遠慮ください。先に他の方の予約が入っている場合があります。"],
+"用官方 LINE 預約的，系統會在對話裡直接給付款方式。":["If you book through our official LINE, the payment details are sent to you in the chat.", "公式LINEでご予約の場合は、トーク内でお支払い方法をご案内します。"]
 });
 Object.assign(T, { // 2026-11-13 老闆：會議室線上預約防呆（台灣電話、先付款再完成預約、加官方 LINE）
 "選擇館別與日期查看空檔，挑好時段、填寫聯絡方式後，請先完成付款，再按「我已付款，完成預約」。完成後請加入官方 LINE @mstars，傳送預約編號與付款截圖，我們核對入帳後即為您確認。若需協助，歡迎來電 0903-368-856 或加 LINE @mstars。":["Choose a venue and date to view availability, pick a time slot and fill in your contact details, then complete payment first and click “I have paid — complete booking”. Afterwards, please add our official LINE @mstars and send your booking code and payment screenshot; we will confirm once the payment is verified. For help, call 0903-368-856 or add LINE @mstars.", "拠点と日付を選んで空き状況を確認し、時間帯と連絡先を入力したら、先にお支払いを済ませてから「支払い済み・予約を完了」を押してください。完了後、公式LINE @mstars を追加し、予約番号とお支払いのスクリーンショットをお送りください。入金確認後に予約を確定します。サポートが必要な場合は 0903-368-856 またはLINE @mstars までご連絡ください。"],
@@ -1278,13 +1288,11 @@ Object.assign(T, { // 2026-11-13 老闆：會議室線上預約防呆（台灣�
 "僅接受台灣電話":["Taiwan phone numbers only", "台湾の電話番号のみ"],
 "：線上預約需填寫台灣手機或市話；使用海外電話者，請加官方 LINE @mstars 由專員協助預約。":[": Online booking requires a Taiwan mobile or landline number. If you have an overseas number, please add our official LINE @mstars and our staff will help you book.", "：オンライン予約には台湾の携帯電話または固定電話の番号が必要です。海外の電話番号をお使いの方は、公式LINE @mstars を追加いただければ担当者が予約をお手伝いします。"],
 "外來（非進駐）客戶預約會議室，請先以下列任一方式付款，再按「我已付款，完成預約」：":["External (non-tenant) guests: please pay by any method below first, then click “I have paid — complete booking”:", "外部（非入居）のお客様は、以下のいずれかの方法で先にお支払いのうえ、「支払い済み・予約を完了」を押してください："],
-"③ 信義館銀行匯款：合作金庫銀行(006) 0560-7175-04238（戶名：辰星商務中心有限公司）。":["③ Bank transfer (Xinyi Branch): Taiwan Cooperative Bank (006), account 0560-7175-04238 (account name: Morning Stars Business Center Co., Ltd.).", "③ 信義館の銀行振込：合作金庫銀行(006) 0560-7175-04238（口座名義：辰星商務中心有限公司）。"],
 "下一步：付款":["Next: Payment", "次へ：お支払い"],
 "限台灣手機或市話":["Taiwan mobile or landline only", "台湾の携帯・固定電話のみ"],
-"＊ 外部客戶請先付款再完成預約，款項核對後正式成立；線上預約限台灣電話；每次最長 3 小時、最短 1 小時、可分段預約。進駐／設址客戶選好時段後，請先用 Google 登入（請用留在我們這裡的 Email），即可使用每月贈送時數並直接完成預約；也可以改用官方 LINE 預約。":["* External guests pay first and then complete the booking; it is confirmed once payment is verified. Online booking requires a Taiwan phone number. Up to 3 hours and at least 1 hour each time, bookable in segments. Resident / registered-address clients: after choosing a time, sign in with Google (use the email address we have on file) to use your monthly complimentary hours and confirm right away; you can also book via the official LINE.", "※外部のお客様は先にお支払いのうえ予約を完了してください。入金確認後に成立します。オンライン予約は台湾の電話番号のみ。1回あたり最長3時間・最短1時間、分割予約も可能。入居・住所登記のお客様は、時間帯を選んだあと Google でログイン（当センターにご登録のメールアドレスをご利用ください）すると、毎月の無料時間を使ってそのまま予約を確定できます。公式LINEからのご予約も可能です。"],
+"＊ 外部客戶請先選好時段再付款，款項核對後正式成立；線上預約限台灣電話；每次最長 3 小時、最短 1 小時、可分段預約。進駐／設址客戶選好時段後，請先用 Google 登入（請用留在我們這裡的 Email），即可使用每月贈送時數並直接完成預約；也可以改用官方 LINE 預約。":["* External guests, please choose a slot before paying; the booking is confirmed once payment is verified. Online booking requires a Taiwan phone number. Up to 3 hours and at least 1 hour each time, bookable in segments. Resident / registered-address clients: after choosing a time, sign in with Google (use the email address we have on file) to use your monthly complimentary hours and confirm right away; you can also book via the official LINE.", "※外部のお客様は、時間帯を選んでからお支払いください。入金確認後に成立します。オンライン予約は台湾の電話番号のみ。1回あたり最長3時間・最短1時間、分割予約も可能。入居・住所登記のお客様は、時間帯を選んだあと Google でログイン（当センターにご登録のメールアドレスをご利用ください）すると、毎月の無料時間を使ってそのまま予約を確定できます。公式LINEからのご予約も可能です。"],
 "當您於本網站「會議室線上預約」選擇以 Google 帳號登入時，本單位僅會自 Google 取得該帳號之電子郵件地址與名稱，用以核對您是否為本單位既有客戶，俾提供客戶專屬之預約條件；本單位不會取得您的 Google 密碼，亦無法讀取您的信件、通訊錄或其他 Google 資料。登入憑證僅於當次預約過程中使用，本單位不予保存；若該電子郵件地址不在本單位客戶資料中而您仍完成預約，該電子郵件地址將記錄於該筆預約，供後續聯繫之用。您亦可選擇不使用 Google 登入，改以一般方式或官方 LINE 預約。":["When you choose to sign in with your Google account in the online meeting-room booking on this website, we receive from Google only the email address and name of that account. We use them to check whether you are an existing client so that client booking terms can be applied. We do not obtain your Google password and cannot read your mail, contacts or any other Google data. The sign-in credential is used only during that booking session and is not stored by us. If the email address is not in our client records and you still complete a booking, that email address is recorded with the booking for follow-up contact. You may also choose not to sign in with Google and book in the usual way or via our official LINE instead.", "本ウェブサイトの「会議室オンライン予約」で Google アカウントによるログインを選択された場合、当方が Google から受け取るのは当該アカウントのメールアドレスとお名前のみであり、ご契約中のお客様かどうかを確認し、お客様向けの予約条件を適用するために利用します。Google のパスワードを取得することはなく、メール、連絡先その他の Google データを読み取ることもできません。ログイン時の認証情報は当該予約の手続き中にのみ使用し、当方では保存しません。当該メールアドレスが当方のお客様情報に登録されていない場合でも予約を完了されたときは、今後のご連絡のため、そのメールアドレスを当該予約に記録します。Google ログインを利用せず、通常の方法または公式LINEからご予約いただくことも可能です。"],
 "非承租客戶線上預約須先付款，再按「我已付款，完成預約」，並加入官方 LINE @mstars；線上預約僅接受台灣電話，未付款的預約不成立；款項確認後恕不取消。":["Non-tenants booking online must pay first, then click “I have paid — complete booking” and add our official LINE @mstars. Online booking accepts Taiwan phone numbers only; unpaid bookings are not valid. Once payment is confirmed, bookings cannot be cancelled.", "入居者以外のオンライン予約は、先にお支払いのうえ「支払い済み・予約を完了」を押し、公式LINE @mstars を追加してください。オンライン予約は台湾の電話番号のみ受け付け、未払いの予約は成立しません。入金確認後のキャンセルはできません。"],
-"同樣可用 LINE Pay（與世貿館共用同一個付款 QR Code，收款商店：辰星管理顧問有限公司）或銀行匯款（合作金庫銀行 0560-7175-04238，戶名：辰星商務中心有限公司）。":["LINE Pay is also available (the same payment QR code as the WTC Branch; merchant: Morning Stars Ltd.), or bank transfer (Taiwan Cooperative Bank 0560-7175-04238, account name: Morning Stars Business Center Co., Ltd.).", "LINE Pay（世貿館と同じ支払いQRコード、加盟店：辰星管理顧問有限公司）または銀行振込（合作金庫銀行 0560-7175-04238、口座名義：辰星商務中心有限公司）もご利用いただけます。"],
 "本頁資訊為辰星商務中心營運實務，更新日期 2026-11-13。價格皆為含稅價。實際檔期以系統顯示為準。｜相關頁面：":["This page reflects Morning Stars Business Center's current practice, last updated 2026-11-13. All prices include tax. Actual availability is as shown in the booking system. | Related pages: ", "本ページの情報は辰星商務中心の運営実務に基づき、2026-11-13 に更新しました。価格はすべて税込です。実際の空き状況はシステムの表示をご確認ください。｜関連ページ："],
 });
 Object.assign(T, { // 2026-11-19 老闆：世貿館 2027 年 1 月可能有辦公室釋出（翼品／準點續約未定，先開放候補找客戶）
@@ -1460,6 +1468,7 @@ Object.assign(T, { // 2026-12-23 方案指南：獨立辦公室兩館價格分�
 "信義館 月 10,000 起":["Xinyi: from $10,000/mo", "信義館 月額10,000〜"],
 "世貿館 月 20,000 起":["WTC: from $20,000/mo", "世貿館 月額20,000〜"],
 "本頁資訊更新日期：2026 年 12 月 23 日":["Last updated: December 23, 2026", "最終更新日：2026年12月23日"],
+"本頁資訊更新日期：2026 年 12 月 25 日":["Last updated: December 25, 2026","最終更新日：2026年12月25日"],
 "獨立辦公室｜月租信義館 NT$10,000 起、世貿館 NT$20,000 起（開放候補）→":["Private office | Xinyi from NT$10,000/month, WTC from NT$20,000/month (waiting list open) →", "個室オフィス｜月額 信義館NT$10,000〜・世貿館NT$20,000〜（キャンセル待ち受付中）→"],
 "有。辰星的小坪數獨立辦公室最小即適合一人使用，許多租用夥伴就是把它當成自己的獨立工作室——可上鎖、可自由佈置，能專心工作也能接待客戶，月租信義館 NT$10,000 元起、世貿館 NT$20,000 元起。":["Yes. Our smallest private offices are sized for one person, and many members use them as their own independent studio — lockable, freely furnished, great for focused work and client meetings, from NT$10,000 per month at the Xinyi Branch and NT$20,000 per month at the WTC Branch.", "はい。最小の個室オフィスは一人利用にぴったりで、多くの方が自分専用のスタジオとして利用しています。施錠可能・自由にレイアウトでき、集中作業にも来客対応にも最適。月額は信義館 NT$10,000 から、世貿館 NT$20,000 から。"],
 "信義館月租 NT$10,000 元起、世貿館月租 NT$20,000 元起，實際金額視空間大小而定，已包含水電管理、辦公桌椅與基本服務。":["From NT$10,000/month at the Xinyi Branch and NT$20,000/month at the WTC Branch; the actual amount depends on size and includes utilities and management, desks and chairs, and basic services.", "月額は信義館NT$10,000〜、世貿館NT$20,000〜。実際の金額は広さにより異なり、水道光熱・管理、デスク・椅子、基本サービスを含みます。"],
@@ -1510,9 +1519,9 @@ Object.assign(T, { // 2026-12-08 辦公室／座位額滿句、價格頁辰星�
 ,"本頁由辰星商務中心整理。辰星世貿館借址登記年費 18,000 元含稅（平均每月 1,500 元）＋押金 1,500 元，首期 19,500 元；信義館年費 21,600 元含稅（平均每月 1,800 元）＋押金 1,800 元，首期 23,400 元；兩館目前額滿，可登記候補。":["This page is compiled by Morning Stars. Registered address at the Morning Stars WTC Branch: NT$18,000/year incl. tax (about NT$1,500/month) + NT$1,500 deposit, NT$19,500 upfront; Xinyi Branch: NT$21,600/year incl. tax (about NT$1,800/month) + NT$1,800 deposit, NT$23,400 upfront. Both branches are currently full; waitlist available.", "本ページは辰星商務中心がまとめています。辰星 世貿館の住所登記は年間費用18,000元（税込、月平均約1,500元）＋保証金1,500元、初回19,500元。信義館は年間費用21,600元（税込、月平均約1,800元）＋保証金1,800元、初回23,400元。現在、両拠点とも満員で、キャンセル待ちを受け付けています。"]
 });
 Object.assign(T, { // 2026-12-17 官網會議室「用 LINE 登入」：有出現按鈕時兩句說明改成「LINE 或 Google 登入」（meeting-room.html mbLCopy）；隱私權政策 LINE 登入段
-"＊ 外部客戶請先付款再完成預約，款項核對後正式成立；線上預約限台灣電話；每次最長 3 小時、最短 1 小時、可分段預約。進駐／設址客戶選好時段後，請先用 LINE 或 Google 登入（LINE 請用平常與官方 LINE @mstars 聯絡的帳號；Google 請用留在我們這裡的 Email），即可使用每月贈送時數並直接完成預約；也可以改用官方 LINE 預約。":["* External guests pay first and then complete the booking; it is confirmed once payment is verified. Online booking requires a Taiwan phone number. Up to 3 hours and at least 1 hour each time, bookable in segments. Resident / registered-address clients: after choosing a time, log in with LINE or Google (for LINE, use the account you normally use to message our official LINE @mstars; for Google, use the email address we have on file) to use your monthly complimentary hours and confirm right away; you can also book via the official LINE.", "※外部のお客様は先にお支払いのうえ予約を完了してください。入金確認後に成立します。オンライン予約は台湾の電話番号のみ。1回あたり最長3時間・最短1時間、分割予約も可能。入居・住所登記のお客様は、時間帯を選んだあと LINE または Google でログイン（LINE は普段公式LINE @mstars とやり取りしているアカウント、Google は当センターにご登録のメールアドレスをご利用ください）すると、毎月の無料時間を使ってそのまま予約を確定できます。公式LINEからのご予約も可能です。"]
+"＊ 外部客戶請先選好時段再付款，款項核對後正式成立；線上預約限台灣電話；每次最長 3 小時、最短 1 小時、可分段預約。進駐／設址客戶選好時段後，請先用 LINE 或 Google 登入（LINE 請用平常與官方 LINE @mstars 聯絡的帳號；Google 請用留在我們這裡的 Email），即可使用每月贈送時數並直接完成預約；也可以改用官方 LINE 預約。":["* External guests, please choose a slot before paying; the booking is confirmed once payment is verified. Online booking requires a Taiwan phone number. Up to 3 hours and at least 1 hour each time, bookable in segments. Resident / registered-address clients: after choosing a time, log in with LINE or Google (for LINE, use the account you normally use to message our official LINE @mstars; for Google, use the email address we have on file) to use your monthly complimentary hours and confirm right away; you can also book via the official LINE.", "※外部のお客様は、時間帯を選んでからお支払いください。入金確認後に成立します。オンライン予約は台湾の電話番号のみ。1回あたり最長3時間・最短1時間、分割予約も可能。入居・住所登記のお客様は、時間帯を選んだあと LINE または Google でログイン（LINE は普段公式LINE @mstars とやり取りしているアカウント、Google は当センターにご登録のメールアドレスをご利用ください）すると、毎月の無料時間を使ってそのまま予約を確定できます。公式LINEからのご予約も可能です。"]
 ,"若你是外部客戶，線上送出後會由專員確認時段與付款；若你已是進駐或設址客戶，請在線上預約時先用 LINE 或 Google 登入，或直接用官方 LINE 預約，以便套用每月贈送時數。":["If you are an external customer, a staff member will confirm the time slot and payment after you submit online. If you are already a resident or registered-address customer, please log in with LINE or Google when booking online, or book through the official LINE, so your monthly complimentary hours can be applied.", "外部のお客様はオンライン送信後、担当者が時間帯とお支払いを確認します。入居・住所登記のお客様は、毎月の無料時間を適用できるよう、オンライン予約の際に LINE または Google でログインするか、公式LINEからご予約ください。"]
-,"當您於本網站「會議室線上預約」選擇以 LINE 帳號登入時，LINE 會依您同意之範圍提供該帳號之使用者識別碼、顯示名稱與大頭貼；本單位僅使用其中之使用者識別碼與顯示名稱，用以核對您是否為本單位既有客戶，俾提供客戶專屬之預約條件，大頭貼不予使用或保存。本單位不會取得您的 LINE 密碼、電子郵件地址或電話號碼，亦無法讀取您的聊天內容、好友名單或其他 LINE 資料。登入憑證僅於當次預約過程中使用（有效期間約一小時），本單位不予保存；使用者識別碼不記錄於預約資料，若該 LINE 帳號未連結本單位客戶資料而您仍完成預約，該 LINE 顯示名稱將記錄於該筆預約，供後續聯繫之用。為使您登入後回到原本畫面，本網站會於您的瀏覽器暫存所選之館別、日期、時段及已填寫之預約資料，於您回到本頁時即刪除，逾 10 分鐘即不再使用。您亦可選擇不使用 LINE 登入，改以一般方式或官方 LINE 預約。":["When you choose to log in with your LINE account in the online meeting-room booking on this website, LINE provides, within the scope you consent to, that account's user identifier, display name and profile picture. We use only the user identifier and display name, to check whether you are an existing client so that client booking terms can be applied; the profile picture is neither used nor stored. We do not obtain your LINE password, email address or phone number, and cannot read your chats, friends list or any other LINE data. The login credential is used only during that booking session (valid for about one hour) and is not stored by us. The user identifier is not recorded with the booking; if the LINE account is not linked to our client records and you still complete a booking, the LINE display name is recorded with the booking for follow-up contact. So that you can return to where you left off after logging in, this website temporarily stores in your browser the branch, date, time slot and booking details you have entered; they are deleted when you return to the page and are no longer used after 10 minutes. You may also choose not to log in with LINE and book in the usual way or via our official LINE instead.", "本ウェブサイトの「会議室オンライン予約」で LINE アカウントによるログインを選択された場合、LINE はお客様が同意された範囲で当該アカウントのユーザー識別子、表示名およびプロフィール画像を提供します。当方はこのうちユーザー識別子と表示名のみを、ご契約中のお客様かどうかを確認し、お客様向けの予約条件を適用するために利用し、プロフィール画像は利用・保存しません。LINE のパスワード、メールアドレス、電話番号を取得することはなく、トーク内容、友だちリストその他の LINE データを読み取ることもできません。ログイン時の認証情報は当該予約の手続き中にのみ使用し（有効期間は約1時間）、当方では保存しません。ユーザー識別子は予約データに記録しません。当該 LINE アカウントが当方のお客様情報に連携されていない場合でも予約を完了されたときは、今後のご連絡のため、その LINE 表示名を当該予約に記録します。ログイン後に元の画面へ戻れるよう、選択された拠点・日付・時間帯および入力済みの予約内容をお使いのブラウザに一時保存し、本ページに戻った時点で削除します（10分を過ぎると使用しません）。LINE ログインを利用せず、通常の方法または公式LINEからご予約いただくことも可能です。"]
+,"當您於本網站「會議室線上預約」選擇以 LINE 帳號登入時，LINE 會依您同意之範圍提供該帳號之使用者識別碼、顯示名稱與大頭貼；本單位僅使用其中之使用者識別碼與顯示名稱，用以核對您是否為本單位既有客戶，俾提供客戶專屬之預約條件，大頭貼不予使用或保存。本單位不會取得您的 LINE 密碼、電子郵件地址或電話號碼，亦無法讀取您的聊天內容、好友名單或其他 LINE 資料。登入憑證僅於當次預約過程中使用（有效期間約一小時），本單位不予保存；以此方式登入時，使用者識別碼不記錄於預約資料；您之後於官方 LINE 連結該筆預約者，該 LINE 識別碼將記錄於預約，用於傳送預約通知及供您查詢。若該 LINE 帳號未連結本單位客戶資料而您仍完成預約，該 LINE 顯示名稱將記錄於該筆預約，供後續聯繫之用。為使您登入後回到原本畫面，本網站會於您的瀏覽器暫存所選之館別、日期、時段及已填寫之預約資料，於您回到本頁時即刪除，逾 10 分鐘即不再使用。您亦可選擇不使用 LINE 登入，改以一般方式或官方 LINE 預約。":["When you choose to log in with your LINE account in the online meeting-room booking on this website, LINE provides, within the scope you consent to, that account's user identifier, display name and profile picture. We use only the user identifier and display name, to check whether you are an existing client so that client booking terms can be applied; the profile picture is neither used nor stored. We do not obtain your LINE password, email address or phone number, and cannot read your chats, friends list or any other LINE data. The login credential is used only during that booking session (valid for about one hour) and is not stored by us. The user identifier is not recorded with the booking at this login. If you later link the booking in our official LINE, that LINE identifier is recorded with the booking so that we can send you booking notices and let you look it up. If the LINE account is not linked to our client records and you still complete a booking, the LINE display name is recorded with the booking for follow-up contact. So that you can return to where you left off after logging in, this website temporarily stores in your browser the branch, date, time slot and booking details you have entered; they are deleted when you return to the page and are no longer used after 10 minutes. You may also choose not to log in with LINE and book in the usual way or via our official LINE instead.", "本ウェブサイトの「会議室オンライン予約」で LINE アカウントによるログインを選択された場合、LINE はお客様が同意された範囲で当該アカウントのユーザー識別子、表示名およびプロフィール画像を提供します。当方はこのうちユーザー識別子と表示名のみを、ご契約中のお客様かどうかを確認し、お客様向けの予約条件を適用するために利用し、プロフィール画像は利用・保存しません。LINE のパスワード、メールアドレス、電話番号を取得することはなく、トーク内容、友だちリストその他の LINE データを読み取ることもできません。ログイン時の認証情報は当該予約の手続き中にのみ使用し（有効期間は約1時間）、当方では保存しません。このログインではユーザー識別子を予約データに記録しません。後日、公式 LINE で当該予約を連携された場合は、その LINE 識別子を予約に記録し、予約に関するお知らせの送信とご照会のために利用します。当該 LINE アカウントが当方のお客様情報に連携されていない場合でも予約を完了されたときは、今後のご連絡のため、その LINE 表示名を当該予約に記録します。ログイン後に元の画面へ戻れるよう、選択された拠点・日付・時間帯および入力済みの予約内容をお使いのブラウザに一時保存し、本ページに戻った時点で削除します（10分を過ぎると使用しません）。LINE ログインを利用せず、通常の方法または公式LINEからご予約いただくことも可能です。"]
 });
 Object.assign(T, { // 2026-12-21 借址知識文的內部連結（借址頁、行業檢核頁、價格比較頁）
 "哪些行業不能用商務中心借址登記？":["Which businesses can't register at a business center address?","ビジネスセンターの住所で登記できない業種は？"]
@@ -1603,12 +1612,200 @@ Object.assign(T, { // 2026-12-23 版面更新：拿掉文字前面的小圖示�
 ,"配合的會計師直接報價，我們不加價、不抽成。":["Our partner accountants quote you directly; we add no markup or commission.", "提携の会計士が直接お見積りします。上乗せや手数料はありません。"]
 ,"有問題，直接問我們":["Questions? Just ask us", "ご質問はお気軽に"]
 ,"官方 LINE @mstars，電話 0903-368-856。":["Official LINE @mstars, phone 0903-368-856.", "公式LINE @mstars、電話 0903-368-856。"]
+,"離峰優惠":["Off-peak rate","オフピーク料金"]
+,"用途限制":["Permitted use","用途の制限"]
+,"信義館會議室是開放式空間，上班日 10:00–18:00 開放。需要安靜、談機密或接待外賓，建議選世貿館（獨立隔間，每天 09:00–21:00）。":["The Xinyi Branch meeting room is an open-plan space, open 10:00–18:00 on business days. For quiet or confidential meetings, or outside guests, we suggest the WTC Branch (a separate room, open 09:00–21:00 every day).","信義館の会議室はオープンスペースで、営業日の10:00〜18:00にご利用いただけます。静かな環境や機密の打ち合わせ、来客対応には世貿館（独立した部屋、毎日9:00〜21:00）をおすすめします。"]
+  /* 2026-12-25 客戶課程頁、首頁那一段、隱私權政策會員中心、借址頁手機「候補」 */
+,"候補":["Waitlist", "キャンセル待ち"]
+  /* 2026-12-26 補以前漏掉的短字（檢查工具原本會跳過 4 個字以內的） */
+,"表單":["Form", "フォーム"]
+,"回到頂端":["Back to top", "トップへ戻る"]
+,"公司名稱":["Company name", "会社名"]
+,"業者":["Provider", "事業者"]
+,"公開價格":["Published price", "公開価格"]
+,"來源":["Source", "出典"]
+,"直人官網":["Naoto website", "直人の公式サイト"]
+,"禾成官網":["HC Business Center website", "禾成の公式サイト"]
+,"代表文章":["Selected articles", "代表的な記事"]
+  /* 2026-12-26 每堂課一頁（data/courses.json 的字；改中文這裡一起改） */
+,"沒來上課也可以先想一想，從最花時間的那件事開始。":["Even if you can't join, it's worth thinking about. Start with whatever takes the most time.", "受講されない方も、一度考えてみてください。いちばん時間のかかる仕事から始めるのがおすすめです。"]
+,"每個星期都要重做一次的文書工作，是哪一件？":["Which piece of paperwork do you redo every single week?", "毎週くり返している事務作業は、どれですか。"]
+,"客戶最常問的問題，您寫下來了嗎？":["Have you written down the questions customers ask most?", "お客様からよく聞かれる質問を、書き出してありますか。"]
+,"要交給 AI 看的檔案裡，有沒有客戶的個人資料？":["Do the files you plan to show AI contain customers' personal data?", "AIに見せるファイルに、お客様の個人情報は入っていませんか。"]
+,"這一場報名已截止。":["Sign-up for this session is closed.", "この回のお申し込みは締め切りました。"]
+,"下一堂日期還沒定，開放報名時會在官方 LINE 公告 →":["Next class to be scheduled; sign-up will be announced on our official LINE →", "次回の講座の日程は未定です。受付開始は公式LINEでお知らせします →"]
+,"看下一堂的內容":["See the next class", "次回の講座の内容を見る"]
+,"看下一堂的日期與報名方式":["See dates and how to sign up", "日程と申込方法を見る"]
+,"客戶找公司的方式在變，早一點知道，就早一點準備。":["The way customers look for companies is changing. The earlier you know, the earlier you can prepare.", "お客様が会社を探す方法は変わっています。早く知れば、早く準備できます。"]
+,"小公司多半沒有行銷部門，這些變化很難自己追。所以這場跟騰雲運算（SkyCloud）合辦，請他們用數據和案例來說明。":["Most small companies have no marketing department, and these changes are hard to follow alone. So we co-hosted this talk with SkyCloud (騰雲運算), who explained it with data and real cases.", "小さな会社の多くにはマーケティング部門がなく、こうした変化を自分で追うのは大変です。そこで騰雲運算（SkyCloud）と共催し、データと事例で説明していただきました。"]
+,"AI 會派程式來讀網站，這種程式叫 AI 爬蟲。用產業數據看，它們來不來讀，跟客戶找不找得到您有什麼關係。":["AI services send programs, called AI crawlers, to read websites. We look at industry data on what their visits have to do with whether customers can find you.", "AIはウェブサイトを読むためのプログラム（AIクローラー）を送っています。そのアクセスと、お客様に見つけてもらえるかどうかの関係を、業界データで見ます。"]
+,"可以自己先做的三件事":["Three things you can do yourself first", "自分で先にできる3つのこと"]
+,"官網、Google 商家和社群上的公司名稱、地址、電話，寫成一樣的。":["Write your company name, address and phone number the same way on your website, Google Business Profile and social media.", "会社名・住所・電話番号を、公式サイト、Googleビジネスプロフィール、SNSで同じ表記にそろえます。"]
+,"想讓客戶上網就找得到自家公司的老闆":["Owners who want customers to be able to find their company online", "ネットでお客様に自社を見つけてもらいたい経営者の方"]
+,"做得好不好，差別不在會不會用 AI，而是有沒有把話講清楚。這不用會寫程式，也可以練，所以我們把它排成一堂課。":["What makes the difference isn't knowing AI; it's saying clearly what you want. You don't need to code to do that, and it can be practised, so we made it into a class.", "違いが出るのは、AIに詳しいかどうかではなく、やりたいことをはっきり伝えられるかどうかです。プログラミングは不要で、練習もできます。だから、講座にしました。"]
+,"把服務、價格、退費規則和常見問題寫成一頁，AI 就能照您的規則回答。":["Write your services, prices, refund rules and common questions on one page, and AI can answer by your rules.", "サービス、料金、返金ルール、よくある質問を1枚にまとめると、AIはそのルールに沿って答えられます。"]
+,"自己公司的說明書、第一個小系統、AI 客服規則、公司介紹網頁的草稿":["A guide to your own company, your first small system, AI customer service rules and a draft company web page", "自社の説明書、初めての小さなシステム、お客様対応のAIルール、会社紹介ページの下書き"]
+,"自備筆電，並已有 ChatGPT Plus 或 Claude Pro 以上的付費帳號（那是 AI 平台自己的月費）。整理電腦檔案那一段要用 Claude 桌面版，用 ChatGPT 的朋友這一段改成看示範。":["Your own laptop and a paid account, ChatGPT Plus or Claude Pro or above (a monthly fee charged by the AI provider). The part on tidying computer files needs the Claude desktop app; if you use ChatGPT, you watch the demo for that part.", "ご自身のノートパソコンと、ChatGPT PlusまたはClaude Pro以上の有料アカウント（AI提供会社の月額料金です）。パソコンのファイル整理ではClaudeのデスクトップ版を使います。ChatGPTの方は、この部分は実演をご覧いただきます。"]
+,"小班 6 位":["Class of 6", "定員6名"]
+,"小班 7 位":["Class of 7", "定員7名"]
+,"下一場日期還沒定，開放報名時會在官方 LINE 公告 →":["Next date to be set; sign-up will be announced on our official LINE →", "次回の日程は未定です。受付開始は公式LINEでお知らせします →"]
+,"看上課資訊與報名方式":["See details and how to sign up", "開催情報と申込方法を見る"]
+,"限辰星現有客戶":["For current Morning Stars clients", "辰星をご利用中のお客様限定"]
+,"加官方 LINE @mstars →":["Add our official LINE @mstars →", "公式LINE @mstars を追加 →"]
+,"已辦過":["Held", "開催済み"]
+,"即將開課":["Coming up", "近日開催"]
+,"下一堂的日期還沒定":["The next date hasn't been set", "次回の日程は未定です"]
+,"開放報名時會用官方 LINE 通知客戶。":["We will let clients know on our official LINE when sign-up opens.", "受付開始は、公式LINEでお客様にお知らせします。"]
+,"AI 搜尋講座":["Being Found by Customers in the Age of AI", "AI時代、検索ですぐ見つけてもらうには"]
+,"《AI 時代，讓客戶一搜尋就找到你》":["Being Found by Customers in the Age of AI", "AI時代、検索ですぐ見つけてもらうには"]
+,"免費（辰星不收任何費用）":["Free (Morning Stars charges nothing)", "無料（辰星は費用をいただきません）"]
+,"騰雲運算（SkyCloud）與辰星商務中心合辦":["Co-hosted by SkyCloud (騰雲運算) and Morning Stars", "騰雲運算（SkyCloud）と辰星商務中心の共催"]
+,"快速聯絡":["Quick contact", "クイック連絡"]
+,"目前名額":["Current availability", "現在の空き状況"]
+,"AI 怎麼用、客戶怎麼找到您、公司的帳怎麼看，創業路上遲早會遇到。我們把這些事排成小班課，希望辰星的客戶少走一點冤枉路。":["How to use AI, how customers find you, how to read your company's accounts: every founder meets these sooner or later. We turn them into small classes so that Morning Stars clients can avoid a few wrong turns.", "AIの使い方、お客様に見つけてもらう方法、会社の数字の見方。起業すれば、いつか必ず向き合うことです。辰星のお客様が少しでも回り道をせずに済むよう、少人数の講座にまとめました。"]
+,"創業路上，多知道一點，就少走一點冤枉路。":["The more you know early on, the fewer wrong turns you take.", "起業の道では、少し知っているだけで、回り道が減ります。"]
+,"辰星的客戶多半是中小微企業，很多老闆一個人要管業務、帳務和客服。有些事不難，只是沒有人先提醒，等出了狀況才知道。":["Most of our clients are small and micro businesses, and many owners handle sales, accounts and customer service on their own. Some things aren't hard; it's just that no one mentioned them until something went wrong.", "辰星のお客様の多くは中小・零細企業で、営業も経理もお客様対応も一人でこなす経営者の方が少なくありません。難しくはないのに、誰も教えてくれず、問題が起きてから知ることもあります。"]
+,"所以我們開了這些課。自己做過、走得通的，就拿出來分享；不是我們專長的，就請懂的人來講。":["That is why we run these classes. We share what we have tried and found to work, and for subjects outside our field we invite people who know them well.", "そこで、この講座を始めました。自分たちで試してうまくいったことはお伝えし、専門外のテーマは詳しい方をお招きします。"]
+,"每一堂都是小班制，目前一班 6 到 7 位。不只是聽課，也可以隨時提問、聊自己遇到的狀況，大家一起想辦法解決創業路上的困難。":["Every class is small, currently 6 to 7 people. You don't just listen: ask questions at any time, talk about what you are facing, and work through the difficulties of running a business together.", "どの講座も少人数制で、現在は1回6〜7名です。聞くだけでなく、いつでも質問でき、ご自身の状況も話せます。起業の道で出会う困りごとを、みんなで一緒に考えます。"]
+,"財務經營":["Finance", "経理・財務"]
+,"網路行銷":["Online marketing", "ウェブ集客"]
+,"AI 應用":["Using AI", "AI活用"]
+,"用日常案例和簡單的表單，練習報銷、報價和現金流三件事。":["Practise three things with everyday cases and simple forms: expense claims, quotes and cash flow.", "身近な事例と簡単な表で、経費精算・見積もり・資金繰りの3つを練習します。"]
+,"看這堂課教什麼 →":["See what this class covers →", "この講座の内容を見る →"]
+,"AI 從哪裡認識一家公司，又怎麼把它介紹給客戶。":["Where AI learns about a company, and how it introduces that company to customers.", "AIはどこで会社のことを知り、どうお客様に紹介するのか。"]
+,"客戶找公司的入口怎麼變":["How customers' starting points are changing", "お客様が会社を探す入口の変化"]
+,"AI 爬蟲流量與網站能見度":["AI crawler traffic and website visibility", "AIクローラーのアクセスとサイトの見つかりやすさ"]
+,"讓 AI 讀懂、引用您的公司":["Helping AI understand and cite your company", "AIに会社を理解・引用してもらう"]
+,"給還不熟 AI 的老闆，從跟 AI 說一句話開始。":["For owners new to AI, starting with a single sentence.", "AIに慣れていない経営者の方へ。AIへのひと言から始めます。"]
+,"跟 AI 說一句話":["Say one sentence to AI", "AIにひと言伝える"]
+,"給 AI 一份公司說明書":["Give AI a guide to your company", "AIに会社の説明書を渡す"]
+,"讓 AI 整理電腦裡的檔案":["Let AI tidy up the files on your computer", "AIにパソコンのファイルを整理してもらう"]
+,"做出三樣東西":["Make three things", "3つのものを作る"]
+,"目前辦過的課都免費，之後每一堂以公告為準。":["All classes so far have been free. For future classes, please see each announcement.", "これまでの講座はすべて無料です。今後の講座は、各回のご案内をご確認ください。"]
+,"目前都在世貿館會議室，之後每一堂以公告為準。":["All classes so far have been held in the WTC Branch meeting room. For future classes, please see each announcement.", "これまではすべて世貿館の会議室で開催しています。今後の講座は、各回のご案内をご確認ください。"]
+,"AI 怎麼用、客戶怎麼找到您、公司的帳怎麼看，我們把創業會遇到的事排成小班課，希望大家少走一點冤枉路。":["How to use AI, how customers find you, how to read your accounts: we turn what founders run into into small classes, so you can avoid a few wrong turns.", "AIの使い方、お客様に見つけてもらう方法、会社の数字の見方。起業で出会うことを少人数の講座にまとめました。回り道が少しでも減りますように。"]
+,"小班上課，隨時可以提問，大家一起想辦法解決創業路上的困難。課程只開給辰星的客戶。":["Classes are small. Ask questions at any time, and work through the difficulties of running a business together. Open to Morning Stars clients only.", "少人数なので、いつでも質問できます。起業の道で出会う困りごとを、みんなで一緒に考えます。辰星のお客様限定です。"]
+,"看每一堂課 →":["See all classes →", "すべての講座を見る →"]
+,"帳不必等到報稅才看。這堂課用日常案例和簡單的表單，練習報銷、報價和現金流三件事。":["You don't have to wait until tax time to look at your accounts. This class uses everyday cases and simple forms to practise expense claims, quotes and cash flow.", "会社の数字を見るのは、申告のときだけではもったいない。身近な事例と簡単な表で、経費精算・見積もり・資金繰りの3つを練習します。"]
+,"為什麼開這堂課":["Why we ran this class", "この講座を開いた理由"]
+,"先算過，才知道這個案子賺不賺錢。":["You only know whether a job makes money once you've worked it out.", "計算してみて初めて、その案件が儲かるかどうかが分かります。"]
+,"小公司的帳，常常交出去之後就沒再看。等到要付款了，才發現這個月的錢不夠。":["In small companies, the books are often handed over and never looked at again. Then a payment comes due, and there isn't enough money that month.", "小さな会社では、帳簿を渡したきり見ないことがよくあります。支払いのときになって、今月のお金が足りないと気づきます。"]
+,"工作室、接案工作者和小型公司的負責人，不需要變成會計，但有幾個數字要自己看得懂。所以我們請艾博思管理諮詢的陳勝雄教授來講。":["Studio owners, freelancers and heads of small companies don't need to become accountants, but there are a few numbers they should be able to read themselves. So we invited Prof. Chen (陳勝雄) of 艾博思管理諮詢 to teach.", "スタジオの経営者、フリーランス、小さな会社の代表の方が、会計の専門家になる必要はありません。ただ、自分で読めるようになりたい数字がいくつかあります。そこで、艾博思管理諮詢の陳勝雄教授にお願いしました。"]
+,"教什麼":["What we teach", "講座の内容"]
+,"從代墊、留憑證到核對付款，建立一套簡單的報銷流程，也認識常見的營業稅處理。":["Set up a simple expense process, from paying out of pocket and keeping receipts to checking reimbursements, and learn how common business tax items are handled.", "立替え、証憑の保管、支払いの確認まで、簡単な経費精算の流れを作ります。よくある営業税の処理も学びます。"]
+,"把工時、材料和外包費算進報價，試算一筆案子的利潤，知道每個月該看哪些數字。":["Include hours, materials and outsourcing in your quotes, estimate the profit on a job, and know which numbers to check each month.", "作業時間・材料・外注費を見積もりに入れ、案件ごとの利益を試算します。毎月どの数字を見ればよいかも分かります。"]
+,"把訂金、尾款和固定支出排進四週的預估表，找出哪一週可能會缺錢。":["Put deposits, final payments and fixed costs into a four-week forecast, and find the week when money might run short.", "手付金・残金・固定費を4週間の予測表に並べ、資金が足りなくなりそうな週を見つけます。"]
+,"先問自己三個問題":["Three questions to ask yourself first", "まず自分に聞きたい3つの質問"]
+,"沒來上課也可以先想一想。答不出來的那一題，就是該先整理的地方。":["You can think these over even if you weren't in class. The one you can't answer is the place to start.", "講座に参加していなくても、考えてみてください。答えられなかった質問が、最初に整理したいところです。"]
+,"這個月有哪些錢是自己先墊的？憑證還在嗎？":["What did you pay for out of your own pocket this month? Do you still have the receipts?", "今月、自分で立て替えたお金はありますか。領収書は残っていますか。"]
+,"上一個案子扣掉工時、材料和外包，還剩多少？":["After hours, materials and outsourcing, how much was left from your last job?", "前回の案件は、作業時間・材料・外注費を引くと、いくら残りましたか。"]
+,"接下來四週，哪一週要付出去的錢最多？":["In the next four weeks, which week has the most money going out?", "これからの4週間で、支払いが一番多いのはどの週ですか。"]
+,"上課資訊":["Who it's for and when", "開催情報"]
+,"工作室、接案工作者與小型公司負責人":["Studio owners, freelancers and heads of small companies", "スタジオ経営者、フリーランス、小さな会社の代表の方"]
+,"上課方式":["Format", "進め方"]
+,"小班制，不只是聽課。隨時可以提問，也歡迎把自己遇到的狀況帶來，大家一起想辦法。":["Small groups, and more than just listening. Ask questions at any time, bring your own situation, and we work on it together. Classes are taught in Mandarin Chinese.", "少人数制で、聞くだけではありません。いつでも質問でき、ご自身の状況も歓迎します。みんなで一緒に考えます。講座は中国語で行います。"]
+,"辦過的場次":["Past session", "開催済み"]
+,"開過的場次":["Sessions held", "これまでの開催"]
+,"下一場":["Next session", "次回"]
+,"下一場的日期還沒定。開放報名時會在官方 LINE 公告，限辰星現有客戶。":["The next date hasn't been set. Sign-up will be announced on our official LINE, for current Morning Stars clients.", "次回の日程は未定です。受付開始は公式LINEでお知らせします。辰星をご利用中のお客様限定です。"]
+,"報名方式會在官方 LINE 公告，限辰星現有客戶。":["How to sign up will be announced on our official LINE, for current Morning Stars clients.", "お申し込み方法は公式LINEでお知らせします。辰星をご利用中のお客様限定です。"]
+,"新公司第一年哪幾個月要報稅？全年報稅行事曆":["Which months does a new company file taxes in its first year? A full-year calendar (in Chinese)", "新会社の1年目、申告は何月？年間の申告カレンダー（中国語）"]
+,"剛開公司第一次報營業稅，要注意什麼？":["Filing business tax for the first time: what should a new company watch for? (in Chinese)", "会社を作って初めての営業税申告、注意点は？（中国語）"]
+,"新公司要請記帳士或會計師嗎？自己記帳報稅可以嗎？":["Does a new company need a bookkeeper or accountant, or can you do it yourself? (in Chinese)", "新会社に記帳士や会計士は必要？自分で記帳・申告できる？（中国語）"]
+,"其他課程":["Other classes", "ほかの講座"]
+,"看全部的課程與報名方式":["See all classes and how to join", "すべての講座と申込方法を見る"]
+,"現在有些客戶會直接問 AI 該找哪一家。這場講座講的是，AI 從哪裡認識一家公司，又怎麼把它介紹給客戶。":["Some customers now ask AI directly which company to use. This talk is about where AI learns about a company, and how it introduces that company to customers.", "最近は、どの会社に頼めばよいかをAIに直接聞くお客様もいます。このセミナーでは、AIがどこで会社のことを知り、どうお客様に紹介するのかをお話ししました。"]
+,"以前想的是怎麼排在搜尋結果的前面。現在有些客戶會先問 ChatGPT 或 Google 的 AI，再決定要聯絡誰。":["It used to be about ranking near the top of search results. Now some customers ask ChatGPT or Google's AI first, and then decide whom to contact.", "以前は、検索結果の上位に出ることを考えていました。今は、先にChatGPTやGoogleのAIに聞いてから、連絡先を決めるお客様もいます。"]
+,"AI 搜尋的趨勢，以及客戶從哪裡開始找一家公司。":["Trends in AI search, and where customers start when they look for a company.", "AI検索の動向と、お客様が会社を探し始める場所について。"]
+,"看幾個品牌的實際案例，他們怎麼讓 AI 讀懂、引用自己的內容。":["Real cases from several brands, and how they helped AI understand and cite their content.", "いくつかのブランドの実例から、AIに内容を理解・引用してもらう方法を見ます。"]
+,"這三件不用花錢，今天就可以開始。":["They cost nothing, and you can start today.", "どれもお金はかかりません。今日から始められます。"]
+,"價格、服務範圍和常見問題，用文字寫在網頁上，不要只放在圖片裡。":["Put prices, services and common questions on your website as text, not only inside images.", "料金・サービス範囲・よくある質問は、画像の中だけでなく、文字でウェブページに書きます。"]
+,"把客戶會問的話拿去問 ChatGPT 和 Gemini，看有沒有提到您的公司，講得對不對。":["Ask ChatGPT and Gemini the questions your customers would ask. See whether your company comes up, and whether what they say is right.", "お客様が聞きそうなことをChatGPTやGeminiに聞き、自社の名前が出るか、内容が正しいかを確かめます。"]
+,"給還不熟 AI 的老闆。從跟 AI 說一句話開始，一步步把表單變成小系統、寫出客服規則、做出一頁公司網頁。":["For owners new to AI. Start with a single sentence, then step by step turn a spreadsheet into a small system, write customer service rules and make a one-page company website.", "AIに慣れていない経営者の方へ。AIへのひと言から始めて、表を小さなシステムにし、お客様対応のルールを書き、会社のページを1枚作るまで、一歩ずつ進めます。"]
+,"合約、收款、信件、客服，我們一次整理一件，慢慢變成固定的流程。":["Contracts, payments, mail, customer service: we sorted them out one at a time, and they slowly became fixed routines.", "契約、入金、郵便、お客様対応。一つずつ整理して、少しずつ決まった流れにしてきました。"]
+,"講清楚四件事：我是誰、要做什麼、給誰看、要什麼格式。不滿意就追問，不用重來。":["Make four things clear: who I am, what I need, who will read it, and in what format. If you're not happy with the answer, follow up; no need to start over.", "4つのことをはっきり伝えます。自分は誰か、何をしたいか、誰が読むか、どんな形式か。満足できなければ追加で聞けばよく、やり直しは不要です。"]
+,"把一張日期、電話、金額都寫得很亂的客戶表，交給 AI 整理成乾淨的新檔。":["Take a customer list with messy dates, phone numbers and amounts, and have AI turn it into a clean new file.", "日付・電話番号・金額の書き方がばらばらな顧客リストを、AIにきれいな新しいファイルへ整理してもらいます。"]
+,"把 Excel 變成會搜尋、會標到期日的小網頁；寫出客服規則，再扮演客人測試；做一頁公司介紹網頁。":["Turn an Excel sheet into a small web page that can search and flag due dates; write customer service rules and test them by playing the customer; make a one-page company website.", "Excelを、検索や期限の表示ができる小さなウェブページにします。お客様対応のルールを書き、お客様役になって試します。会社紹介のページも1枚作ります。"]
+,"還不熟 AI、每週都有重複文書工作的老闆與行政人員，不需要會寫程式":["Owners and office staff who are new to AI and have repetitive paperwork every week; no coding needed", "AIに慣れておらず、毎週くり返しの事務作業がある経営者・事務担当の方。プログラミングは不要です"]
+,"要準備":["What to bring", "準備するもの"]
+,"客戶課程":["Client Classes", "お客様向け講座"]
+,"／ 客戶課程":["/ Client Classes", "／ お客様向け講座"]
+,"替客戶開課":["Classes for our clients", "お客様のための講座"]
+,"我們把自己用 AI 整理公司的做法，拿出來教客戶；不是我們專長的，就請懂的人來講。":["We teach clients the way we use AI to organise our own company. For subjects outside our field, we invite people who know them well.", "私たちがAIで社内を整理してきたやり方を、お客様にお伝えしています。専門外のテーマは、詳しい方をお招きします。"]
+,"2026 年 11 月到 12 月辦了三堂，都免費，只開給辰星的客戶。":["We held three classes in November and December 2026, all free and only for Morning Stars clients.", "2026年11月から12月に3回開催しました。いずれも無料で、辰星のお客様限定です。"]
+,"AI 實務應用小班課":["Practical AI for Small Companies", "AI実務活用・少人数クラス"]
+,"AI 時代，讓客戶一搜尋就找到你":["Being Found by Customers in the Age of AI", "AI時代、検索ですぐ見つけてもらうには"]
+,"小公司財會與經營管理實務":["Finance and Management for Small Companies", "小さな会社の経理・財務と経営管理"]
+,"看我們辦過的課 →":["See our past classes →", "これまでの講座を見る →"]
+,"看我們辦過的課":["See our past classes", "これまでの講座を見る"]
+,"AI 實務應用小班課的上課現場：學員圍著會議桌，臉部用貼圖遮住":["The practical AI class in session, with participants around the meeting table; faces are covered with stickers", "AI実務活用クラスの様子。会議テーブルを囲む受講者の顔はスタンプで隠しています"]
+,"AI 怎麼用、客戶怎麼找到您、公司的帳怎麼看。這些課免費，開給辰星現有的客戶。":["How to use AI, how customers find you, how to read your company's accounts. These classes are free for current Morning Stars clients.", "AIの使い方、お客様に見つけてもらう方法、会社の数字の見方。辰星をご利用中のお客様向けの無料講座です。"]
+,"為什麼開課":["Why we run classes", "講座を開く理由"]
+,"我們自己也是從零開始用 AI 的。":["We started using AI from zero too.", "私たちも、ゼロからAIを使い始めました。"]
+,"合約、收款、信件、客服，我們一件一件整理成固定的流程。做法走得通，就分享給客戶。":["Contracts, payments, mail, customer service: we turned them into fixed routines, one at a time. When something works, we share it with our clients.", "契約、入金、郵便、お客様対応を、一つずつ決まった流れに整えてきました。うまくいったやり方を、お客様にお伝えしています。"]
+,"不是我們專長的，就請懂的人來講。AI 搜尋找騰雲運算合辦，財會請艾博思管理諮詢的陳勝雄教授。":["For subjects outside our field, we invite people who know them well. SkyCloud (騰雲運算) co-hosted the AI search talk, and Prof. Chen (陳勝雄) of 艾博思管理諮詢 taught finance.", "専門外のテーマは、詳しい方をお招きします。AI検索は騰雲運算（SkyCloud）との共催、経理・財務は艾博思管理諮詢の陳勝雄教授にお願いしました。"]
+,"每堂只收 6 到 7 位，在我們自己的會議室上課，有問題當場就能問。":["Each class has 6 to 7 seats, in our own meeting room, so you can ask questions on the spot.", "毎回6〜7名、私たちの会議室で行います。質問はその場でどうぞ。"]
+,"辦過的課":["What we have taught", "これまでの講座"]
+,"星期一":["Mon", "月曜日"]
+,"星期二":["Tue", "火曜日"]
+,"星期三":["Wed", "水曜日"]
+,"星期四":["Thu", "木曜日"]
+,"星期五":["Fri", "金曜日"]
+,"星期六":["Sat", "土曜日"]
+,"星期日":["Sun", "日曜日"]
+,"主講：陳勝雄教授（艾博思管理諮詢）":["Taught by Prof. Chen (陳勝雄, 艾博思管理諮詢)", "講師：陳勝雄教授（艾博思管理諮詢）"]
+,"信義館會議室":["Xinyi Branch meeting room", "信義館の会議室"]
+,"名額 7 位":["7 seats", "定員7名"]
+,"名額 6 位":["6 seats", "定員6名"]
+,"教授依課堂上的提問，隔天就更新了教材。":["The professor updated the materials the next day, based on questions asked in class.", "授業中の質問をもとに、教授が翌日には教材を更新しました。"]
+,"學什麼":["What it covers", "学ぶこと"]
+,"帶走什麼":["What you take home", "持ち帰るもの"]
+,"費用報銷、內控與營業稅":["Expense claims, internal controls and business tax", "経費精算、内部統制、営業税"]
+,"成本規劃與財務績效管理":["Cost planning and financial performance", "原価計画と財務業績の管理"]
+,"現金流量管理":["Cash flow management", "キャッシュフロー管理"]
+,"費用紀錄、成本與利潤試算、四週現金流預估的範本":["Templates for expense records, cost and profit estimates, and a four-week cash flow forecast", "経費記録、原価と利益の試算、4週間の資金繰り予測のテンプレート"]
+,"講座，由騰雲運算（SkyCloud）與辰星合辦":["A talk co-hosted by SkyCloud (騰雲運算) and Morning Stars", "騰雲運算（SkyCloud）と辰星の共催セミナー"]
+,"AI 搜尋的趨勢，客戶找公司的入口怎麼變":["AI search trends and how customers' starting points are changing", "AI検索の動向と、お客様が会社を探す入口の変化"]
+,"AI 爬蟲流量與網站能見度的產業數據":["Industry data on AI crawler traffic and website visibility", "AIクローラーのアクセスとサイトの見つかりやすさに関する業界データ"]
+,"品牌怎麼讓 AI 讀懂、引用的實際案例":["Real cases of brands that AI can read and cite", "AIに正しく読まれ、引用されるブランドの実例"]
+,"辰星分享自己的做法，學員用自己的帳號實作":["Morning Stars shared its own methods; participants practised with their own accounts", "辰星のやり方をご紹介し、受講者は自分のアカウントで実習"]
+,"公告當天就額滿，後面還有人候補。":["It filled up the day it was announced, with more people on the waitlist.", "案内した当日に満席となり、キャンセル待ちも出ました。"]
+,"把一件事跟 AI 講清楚":["Explaining a task clearly to AI", "一つの作業をAIに分かりやすく伝える"]
+,"寫一份公司說明書，讓 AI 照自己的規則回答":["Writing a company guide so AI answers by your rules", "会社の説明書を書き、自社のルールでAIに答えさせる"]
+,"表單變成小系統、AI 客服對話、網頁設計":["Turning a form into a small system, AI customer service, web page design", "表を小さなシステムに、AIのお客様対応、ウェブページ作り"]
+,"一份馬上能用的公司工作範本":["A ready-to-use work template for your company", "すぐに使える自社の業務テンプレート"]
+,"11/27 AI 實務應用小班課的上課現場，學員的臉用貼圖遮住了":["The practical AI class on 11/27; participants' faces are covered with stickers", "11/27のAI実務活用クラスの様子。受講者の顔はスタンプで隠しています"]
+,"下一堂":["Coming up", "次回の講座"]
+,"報名截止":["Sign-up closes", "申込締切"]
+,"報名已截止，下次開課會在官方 LINE 公告。":["Sign-up is closed. We will announce the next class on our official LINE.", "お申し込みは締め切りました。次回の講座は公式LINEでお知らせします。"]
+,"籌備中：用 AI 做行銷":["In preparation: marketing with AI", "準備中：AIを使ったマーケティング"]
+,"這是 11/27 課堂上預告過的主題，日期還沒定。開放報名時會用官方 LINE 通知客戶。":["We announced this topic in the 11/27 class; the date hasn't been set. We will let clients know on our official LINE when sign-up opens.", "11/27の講座で予告したテーマです。日程は未定です。受付開始は、公式LINEでお客様にお知らせします。"]
+,"用官方 LINE 報名":["Sign up on LINE", "公式LINEで申し込む"]
+,"限辰星現有客戶，還有沒有名額以 LINE 回覆為準。":["For current Morning Stars clients. Please check our LINE reply for seats available.", "辰星をご利用中のお客様限定です。空席はLINEの返信でご確認ください。"]
+,"主辦":["Host", "主催"]
+,"講師":["Speaker", "講師"]
+,"內容":["Content", "内容"]
+,"怎麼參加":["Who can join and how", "参加方法"]
+,"對象":["Who", "対象"]
+,"報名":["Sign up", "申込"]
+,"地點":["Where", "場所"]
+,"辰星現有的客戶。借址登記、共享座位、獨立辦公室的客戶都可以報名。":["Current Morning Stars clients, whether you have a registered address, a dedicated desk or a private office with us.", "辰星をご利用中のお客様。バーチャルオフィス、コワーキング席、個室オフィスのいずれのお客様もお申し込みいただけます。"]
+,"2026 年的三堂都免費。":["All three classes in 2026 were free.", "2026年の3回はすべて無料でした。"]
+,"開放報名時，我們會在官方 LINE 公告。照公告的格式回覆就能報名，系統會告訴您第幾位。第一次用這個 LINE 聯絡我們的，要先確認公司名稱才算登記。額滿可以排候補。":["We announce sign-up on our official LINE. Reply in the format given and the system tells you your place. If this is your first time contacting us from this LINE account, we confirm your company name before the registration counts. If the class is full, you can join the waitlist.", "受付開始は公式LINEでお知らせします。ご案内の形式で返信すると、何番目かをシステムがお知らせします。そのLINEから初めてご連絡いただく場合は、会社名を確認してから登録となります。満席の場合はキャンセル待ちができます。"]
+,"2026 年的三堂都在世貿館會議室。":["All three classes in 2026 were held in the WTC Branch meeting room.", "2026年の3回はすべて世貿館の会議室で行いました。"]
+,"還不是辰星的客戶？":["Not a client yet?", "まだ辰星をご利用でない方へ"]
+,"課程只開給客戶。想先了解我們，可以從這三個地方開始。":["The classes are for clients only. To get to know us, start with one of these.", "講座はお客様限定です。まずはこちらからご覧ください。"]
+,"看方案怎麼選":["How to choose a plan", "プランの選び方"]
+,"當您登入本單位之會員中心時，蒐集您個人資料者為辰星商務中心有限公司（信義館）與辰星管理顧問有限公司（世貿館），用以確認會員身分、讓您查詢與辦理承租之服務，以及於候補之品項或新據點有名額時通知您。蒐集之資料為 LINE 或 Google 之顯示名稱與識別碼、電子郵件、電話（您有提供時），以及您於會員中心填寫之需求。":["When you log in to our member centre, your personal data is collected by Morning Stars Business Center Co., Ltd. (辰星商務中心有限公司, Xinyi Branch) and Morning Stars Management Consulting Co., Ltd. (辰星管理顧問有限公司, WTC Branch) to confirm your membership, let you view and manage the services you rent, and notify you when a waitlisted item or a new location has space. We collect your LINE or Google display name and identifier, email address, phone number (if you provide it), and the needs you fill in at the member centre.", "会員センターにログインされた場合、個人データの収集者は辰星商務中心有限公司（信義館）および辰星管理顧問有限公司（世貿館）です。会員であることの確認、ご契約中のサービスの照会・手続き、キャンセル待ちの項目や新拠点に空きが出た際のお知らせに利用します。収集するのは、LINEまたはGoogleの表示名と識別子、メールアドレス、電話番号（ご提供いただいた場合）、会員センターにご記入いただいたご希望です。"]
+,"會員資料僅於本單位內部使用，存放於本單位委託之雲端主機，不會提供予其他公司或個人。屬本單位客戶者，於合約期間與依法應保存之期間內保存；其他會員於最後一次登入或往來後滿 24 個月沒有互動，即刪除會員資料。":["Member data is used only within Morning Stars, is stored on the cloud hosting we engage, and is not provided to other companies or individuals. For our clients, it is kept during the contract term and for any period required by law. For other members, it is deleted after 24 months without interaction since the last login or contact.", "会員データは当社内部でのみ利用し、当社が委託するクラウドサーバーに保管します。他の会社や個人に提供することはありません。お客様のデータは、契約期間中および法令で定められた保存期間中保管します。その他の会員のデータは、最後のログインまたはご連絡から24か月間やり取りがない場合に削除します。"]
+,"您可隨時於會員中心查看、修改您填寫之需求、撤回同意或刪除會員，亦可透過官方 LINE 請本單位處理。不填寫需求亦可使用會員中心，惟有適合之空位時，本單位無法主動通知您。":["You can view and edit the needs you filled in, withdraw your consent, or delete your membership in the member centre at any time, or ask us to do so through our official LINE. You can use the member centre without filling in your needs, but we will not be able to notify you when a suitable space becomes available.", "ご記入いただいたご希望の確認・修正、同意の撤回、会員の削除は、いつでも会員センターで行えます。公式LINEからご依頼いただくこともできます。ご希望を記入しなくても会員センターは利用できますが、条件に合う空きが出てもお知らせすることができません。"]
 });
   /* 有「獨立英文頁」的頁面，按 English 直接前往該頁（不做前端翻譯），
      避免同一內容出現兩個英文版本。清單以中文檔名對應 /en/ 下的檔名。 2026-08-07 */
   var EN_PAGES={'':'/en/index.html','index.html':'/en/index.html','light.html':'/en/index.html','dark.html':'/en/index.html','meeting-room.html':'/en/meeting-room.html','virtual-office.html':'/en/virtual-office.html'};
   function enPageForHere(){
     var f=(location.pathname.split('/').pop()||'').toLowerCase();
+    if(f==='meeting-room.html'&&(location.search||/^#(booking-wtc|book|mbCal)$/.test(location.hash))) return null;   // 正要訂會議室＝留在這一頁就地翻譯（同 i18n-boot.js）
     return EN_PAGES[f]||null;
   }
   window.setLang=function(l){

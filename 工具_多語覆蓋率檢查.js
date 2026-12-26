@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
+function coursePages() { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'courses.json'), 'utf8')).courses.map(c => 'courses/' + c.slug + '.html'); } catch (e) { return []; } }
 const PAGES = [
   'index.html', 'virtual-office.html', 'private-office.html', 'meeting-room.html',
   'office-guide.html', 'registration-check.html', 'crm.html',
@@ -25,11 +26,16 @@ const PAGES = [
   'wtc.html', 'xinyi.html', 'meeting-room-price.html', 'mail-handling.html', 'company-setup.html',
   'waitlist.html',   // 2026-11-23 候補登記頁
   'taipei-registered-address-prices.html', 'author.html',   // 2026-12-06 價格比較固定頁、作者介紹
+  'courses.html',   // 2026-12-25 客戶課程
+  ...coursePages(),   // 2026-12-26 寫好完整介紹的課，一門課一頁（後台剛開、還沒翻譯的不列＝跟貼文一樣先中文）
 ];
 
 /* 不需要翻譯的：專有名詞與使用者原文 */
 const IGNORE_PATTERNS = [
-  /^[一-鿿]{1,4}$/,                 // 1–4 字：多為人名（李昕哲、陳炳勳…）
+  /* 2026-12-26 起短字也要檢查（原本 4 個字以內一律跳過，課程頁的短標籤漏翻不會被發現），只放過真的不翻的： */
+  /^(中文|日本語)$/,                          // 語言選單
+  /^(許項涵|張靜文|陳小佩|蔡小鶴|林祈亨|函恩|李昕哲|陳炳勳|斯皮爾|張品泱|[許張小陳蔡林函李斯])$/,   // 首頁評論者的名字與頭像單字（新增評論要加在這裡）
+  /^(全部|空間介紹|創業知識|最新消息|場館動態|公告|商圈情報|講座活動|精選文章|所有貼文)$/,   // journal 的分類（貼文本身是中文）
   /有限公司|股份有限公司|事務所|工程行|企業社/, // 客戶公司名
   /^(信義館|世貿館)[・·]/,                    // 「世貿館・1週前」評論標記
   /👍|🏼|😊|📍/,                              // 含表情符號的評論多為使用者原文

@@ -33,7 +33,8 @@
 
   /* 有獨立英文頁的頁面，選 English 直接前往該頁（同 i18n.js 的 EN_PAGES） */
   var EN_PAGES = {'':'/en/index.html','index.html':'/en/index.html','light.html':'/en/index.html','dark.html':'/en/index.html','meeting-room.html':'/en/meeting-room.html','virtual-office.html':'/en/virtual-office.html'};
-  function enPageForHere(){ var f=(location.pathname.split('/').pop()||'').toLowerCase(); return EN_PAGES[f]||null; }
+  /* 會議室頁帶 #預約月曆 或任何參數（官網聊天帶時段、LINE 登入回來）＝客人正要訂，留在這一頁就地翻譯；轉去英文頁會一直繞圈、訂不了（2026-12-25） */
+  function enPageForHere(){ var f=(location.pathname.split('/').pop()||'').toLowerCase(); if(f==='meeting-room.html'&&(location.search||/^#(booking-wtc|book|mbCal)$/.test(location.hash))) return null; return EN_PAGES[f]||null; }
   function stored(){ try{ return localStorage.getItem('ms_lang')||'zh'; }catch(e){ return 'zh'; } }
   function store(l){ try{ localStorage.setItem('ms_lang', l); }catch(e){} }
   function closeMenu(){ var m=document.getElementById('langMenu'); if(m) m.classList.remove('open'); }

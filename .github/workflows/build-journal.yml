@@ -48,11 +48,12 @@ jobs:
             git commit -m "chore: 自動重生 journal 與貼文頁 [skip ci]"
             # 2026-11-13：重生的這幾十秒內 main 剛好又有新提交時，先接到最新版後面再推（最多 3 次）。
             #   只會碰 journal.html、sitemap.xml、posts/；新提交若又改了 posts.json，它會自己再觸發一次重生、取消這一次。
+            #   2026-12-26：-X theirs＝同一行有衝突時用這次重生的（sitemap.xml 整份是一行，課程同步也會改它；少掉的課程網址下一次課程同步會補回）
             ok=0
             for i in 1 2 3; do
               if git push; then ok=1; break; fi
               echo "main 剛好有新提交，先接上最新版再推（第 $i 次）"
-              git pull --rebase origin main || { git rebase --abort; break; }
+              git pull --rebase -X theirs origin main || { git rebase --abort; break; }
               sleep 2
             done
             if [ "$ok" != 1 ]; then echo "推送失敗"; exit 1; fi

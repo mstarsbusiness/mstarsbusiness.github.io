@@ -263,3 +263,29 @@ html body.v2 #page-home #partners .p-new{color:#6A4A1A!important;background:none
 html body.v2 .side-contact a.primary{background:#8E6A2C!important;border-color:#8E6A2C!important;color:#FBF6EC!important}
 html body.v2 .hero .bg .hslide:nth-child(2) img{object-position:60% 0}
 @media(max-width:760px){html body.v2 .hero .bg .hslide:nth-child(2) img{object-position:56% 0}}
+
+/* 替客戶開課（2026-12-25）：左邊文字、右邊上課現場的照片滿到畫面邊（跟「關於」那段左右相反）；字級在 site-chrome.css 的 #page-home 那幾條 */
+html body.v2 #page-home .classes{background:var(--paper)}
+html body.v2 #classes .wrap{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(36px,6vw,92px);align-items:center}
+html body.v2 #page-home #classes .sec-head{margin-bottom:22px!important}
+html body.v2 #page-home #classes p{margin:0 0 14px;max-width:32em;color:var(--txt-2)}
+html body.v2 #classes .cls-list{list-style:none;margin:30px 0 0;padding:0;border-bottom:1px solid var(--line)}
+html body.v2 #classes .cls-list li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:0 14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);color:var(--txt)}
+html body.v2 #classes .cls-list b{font-family:"Cormorant Garamond",serif;font-size:1.2rem;font-weight:600;font-variant-numeric:lining-nums;line-height:1.2;color:var(--gold-deep)}
+html body.v2 #classes .cls-more{display:inline-flex;align-items:center;min-height:48px;margin-top:30px;padding:0 26px;border:1px solid var(--gold-deep);border-radius:var(--r)!important;color:var(--gold-deep);letter-spacing:.06em;transition:background-color .2s,color .2s}
+html body.v2 #classes .cls-more:hover{background:var(--btn);border-color:var(--btn);color:#FFF9EF}
+html body.v2 #classes .cls-list a{color:inherit;font-size:.94rem;line-height:1.7;text-decoration:underline;text-decoration-color:var(--gold-deep);text-decoration-thickness:1px;text-underline-offset:5px}
+html body.v2 #classes .cls-tag{font-size:.75rem;color:var(--txt);opacity:.75;white-space:nowrap}
+html body.v2 #classes .cls-tag.on{color:var(--gold-deep);font-weight:600;opacity:1}
+html body.v2 #classes .cls-list a:hover{color:var(--gold-deep)}
+html body.v2 #classes .cls-ph{display:block;overflow:hidden;aspect-ratio:3/2;max-height:620px;margin-right:calc((min(100vw,1240px) - 100vw)/2 - 40px);border-radius:var(--r) 0 0 var(--r)!important}
+html body.v2 #classes .cls-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transition:transform 1s cubic-bezier(.2,.7,.3,1)}
+html body.v2 #classes .cls-ph:hover img{transform:scale(1.03)}
+html body.v2 #classes .cls-ph[hidden]{display:none}
+html body.v2 #classes .wrap:has(.cls-ph[hidden]){grid-template-columns:minmax(0,760px)}
+@media(max-width:1000px){html body.v2 #classes .wrap{gap:36px}}
+@media(max-width:760px){
+  html body.v2 #classes .wrap{grid-template-columns:1fr;gap:34px}
+  html body.v2 #classes .cls-ph{order:-1;height:auto;aspect-ratio:3/2;margin:0 -20px;border-radius:0!important}
+  html body.v2 #page-home .classes{padding-top:0}
+}

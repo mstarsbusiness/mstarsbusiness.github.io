@@ -12,7 +12,8 @@ const warnings = [];
 
 const htmlFiles = [
   ...fs.readdirSync(ROOT).filter(file => file.endsWith('.html')),
-  ...fs.readdirSync(path.join(ROOT, 'posts')).filter(file => file.endsWith('.html')).map(file => `posts/${file}`)
+  ...fs.readdirSync(path.join(ROOT, 'posts')).filter(file => file.endsWith('.html')).map(file => `posts/${file}`),
+  ...(fs.existsSync(path.join(ROOT, 'courses')) ? fs.readdirSync(path.join(ROOT, 'courses')).filter(file => file.endsWith('.html')).map(file => `courses/${file}`) : [])   // 2026-12-26 每堂課一頁
 ];
 
 for (const file of htmlFiles) {

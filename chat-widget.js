@@ -15,17 +15,17 @@
       chips: ['公司設址怎麼收費？', '會議室如何預約？', '我想預約參觀'],
       open: '線上客服', head: '辰星商務中心 線上客服', sub: '一般約幾秒回覆 · AI 即時為您服務', close: '關閉', ph: '輸入訊息…', send: '送出',
       note: '由 AI 即時回覆、細節由專人確認；對話保存 180 天，請勿輸入身分證號或帳號等敏感資料', privacy: '隱私權政策',
-      again: '不好意思，請再說一次好嗎？😊', fail: '不好意思，連線出了點狀況，您可以加 LINE @mstars 或電 0903-368-856 🙏' },
+      book: '前往完成預約', again: '不好意思，請再說一次好嗎？😊', fail: '不好意思，連線出了點狀況，您可以加 LINE @mstars 或電 0903-368-856 🙏' },
     en: { greet: 'Hello! This is Morning Stars live chat 😊 Would you like to know about company registration addresses, offices, or booking a meeting room?',
       chips: ['How much does a registered address cost?', 'How do I book a meeting room?', "I'd like to book a tour"],
       open: 'Live Chat', head: 'Morning Stars Live Chat', sub: 'Usually replies in seconds · AI assists you instantly', close: 'Close', ph: 'Type a message…', send: 'Send',
       note: 'Instant replies by AI; details confirmed by our staff. Chats are kept for 180 days — please do not enter ID or account numbers.', privacy: 'Privacy',
-      again: 'Sorry, could you say that again? 😊', fail: 'Sorry, we have a connection problem. Please add us on LINE (@mstars) or call 0903-368-856.' },
+      book: 'Go to the booking page', again: 'Sorry, could you say that again? 😊', fail: 'Sorry, we have a connection problem. Please add us on LINE (@mstars) or call 0903-368-856.' },
     ja: { greet: 'こんにちは！辰星商務中心のオンラインサポートです 😊 会社の住所登記、オフィス、会議室のご予約についてお知りになりたいですか？',
       chips: ['住所登記の料金は？', '会議室はどう予約しますか？', '見学を予約したい'],
       open: 'オンラインサポート', head: '辰星商務中心 オンラインサポート', sub: '通常数秒で返信 · AIが即時対応', close: '閉じる', ph: 'メッセージを入力…', send: '送信',
       note: 'AIが即時に返信し、詳細は担当者が確認します。会話は180日間保存されます。身分証番号や口座番号などの機密情報は入力しないでください', privacy: 'プライバシーポリシー',
-      again: '申し訳ございません、もう一度お願いできますか？😊', fail: '申し訳ございません、接続に問題が発生しました。LINE（@mstars）または 0903-368-856 までご連絡ください。' }
+      book: '予約ページへ進む', again: '申し訳ございません、もう一度お願いできますか？😊', fail: '申し訳ございません、接続に問題が発生しました。LINE（@mstars）または 0903-368-856 までご連絡ください。' }
   };
   function pageLang() {
     if (location.pathname.indexOf('/en/') === 0) return 'en';
@@ -88,6 +88,7 @@
   .msc-row.u .msc-msg{background:' + GOLD + ';color:#fff;border-bottom-right-radius:4px;}\
   .msc-msg a{color:inherit;text-decoration:underline;}\
   .msc-row.b .msc-msg a{color:' + GOLD + ';}\
+  html body .msc-panel a.msc-book{display:block;margin-left:35px;padding:12px 18px;background:#8E6A2C;color:#fff;border-radius:10px;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;text-align:center;}\
   .msc-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 10px;background:#f6f3ec;}\
   .msc-chip{border:1px solid ' + GOLD + ';color:' + GOLD + ';background:#fff;border-radius:16px;padding:6px 12px;font-size:12.5px;cursor:pointer;}\
   .msc-chip:hover{background:#faf6ee;}\
@@ -131,6 +132,21 @@
     row.innerHTML = (role === 'user' ? '' : face('msc-av-mini')) + '<div class="msc-msg">' + linkify(text) + '</div>';
     body.appendChild(row); body.scrollTop = body.scrollHeight; return row;
   }
+  /* 會議室「前往完成預約」按鈕（2026-12-25）：伺服器給館別代號、日期、起訖，網址由這裡組（只收固定格式、只連本站預約頁；不含姓名電話） */
+  function bookUrl(b) {
+    if (!b || typeof b !== 'object') return '';
+    var p = [];
+    if (b.v === 'wtc' || b.v === 'xinyi') p.push('v=' + b.v);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(b.d || '') && /^\d{4}$/.test(b.s || '') && /^\d{4}$/.test(b.e || '')) p.push('d=' + b.d, 's=' + b.s, 'e=' + b.e);
+    return '/meeting-room.html' + (p.length ? '?' + p.join('&') : '') + '#booking-wtc';
+  }
+  function addBook(b) {
+    var u = bookUrl(b); if (!u) return;
+    var row = document.createElement('div'); row.className = 'msc-row b';
+    var a = document.createElement('a'); a.className = 'msc-book'; a.href = u; a.textContent = t.book;
+    a.onclick = function () { ga('chat_book_click', { slot: b.d ? 1 : 0 }); close(); };
+    row.appendChild(a); body.appendChild(row); body.scrollTop = body.scrollHeight;
+  }
   function showChips() {
     chipsBox.innerHTML = '';
     if (history.length > 1) { chipsBox.style.display = 'none'; return; }
@@ -140,7 +156,7 @@
   function renderHistory() {
     body.innerHTML = '';
     if (!history.length) addRow('assistant', t.greet);
-    else history.forEach(function (m) { addRow(m.role, m.content); });
+    else history.forEach(function (m, i) { addRow(m.role, m.content); if (m.book && i === history.length - 1) addBook(m.book); });
     showChips();
   }
 
@@ -155,13 +171,14 @@
     var typing = document.createElement('div'); typing.className = 'msc-row b';
     typing.innerHTML = '<div class="msc-msg"><div class="msc-typing"><span></span><span></span><span></span></div></div>';
     body.appendChild(typing); body.scrollTop = body.scrollHeight;
-    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12), sid: SID }) })
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12).map(function (m) { return { role: m.role, content: m.content }; }), sid: SID, btn: 1 }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         typing.remove();
         var reply = (j && j.reply) ? j.reply : t.again;
-        history.push({ role: 'assistant', content: reply }); save();
-        addRow('assistant', reply);
+        var bk = j && j.book && bookUrl(j.book) ? j.book : null, msg = { role: 'assistant', content: reply }; if (bk) msg.book = bk;
+        history.push(msg); save();
+        addRow('assistant', reply); if (bk) addBook(bk);
         if (j && j.handoff && !gaHandoff) { gaHandoff = true; ga('chat_handoff', { handoff_type: String(j.handoff).slice(0, 10) }); }
       })
       .catch(function () {

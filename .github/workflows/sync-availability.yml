@@ -1,10 +1,15 @@
-name: 名額同步（CRM → 官網）
+name: 名額與課程同步（CRM → 官網）
 
 # 2026-11-19 老闆同意：官網「世貿館借址尚有名額／額滿可候補」改由 CRM 名額自動決定（單一來源）。
-#   每天台灣 08:40、14:40 讀 CRM（/.netlify/functions/site-status），名額狀態有變才改檔、提交、觸發 FTP 部署。
+#   每天台灣 08:40、14:40、18:40 讀 CRM（/.netlify/functions/site-status），名額狀態有變才改檔、提交、觸發 FTP 部署。
 #   CRM 讀不到＝不改任何檔（官網維持原樣）。說明與手動用法見 工具_名額同步.js 檔頭。
-#   ⚠️ 這支會提交到 main：用 GitHub Desktop 推送前若提示要先 Pull，按 Pull 即可（只會改名額那幾句）。
+#   ⚠️ 這支會提交到 main：改官網之前先在 GitHub Desktop 按 Pull（會改名額那幾句、課程頁、三個首頁的課程清單、llms.txt、data/courses.json、sitemap.xml）。
+#      改完才 Pull 而跳出衝突＝data/courses.json 兩邊都留，其餘任選一邊，再跑一次 node build-courses.js。
+# 2026-12-26：GitHub 的定時常常晚 2～15 小時才跑（查 71 次紀錄），所以由後台準時叫（repository_dispatch）：
+#   課程存檔的當下、課一上完、以及每天 08:40、14:40、18:40（後台 netlify/lib/sitekick.js）。下面的 schedule 留著當備援。
 on:
+  repository_dispatch:
+    types: [course-sync]
   schedule:
     - cron: '40 0 * * *'    # 台灣 08:40
     - cron: '40 6 * * *'    # 台灣 14:40
@@ -36,24 +41,40 @@ jobs:
         id: sync
         run: node 工具_名額同步.js --apply
 
+      # 2026-12-26：後台「🎓 課程活動」新開的課，自動多一頁、自動列進客戶課程頁與首頁；辦完自動移到「辦過的課」。
+      #   讀不到後台＝不改任何檔；這一步失敗不影響名額同步。說明見 build-courses.js 檔頭。
+      - name: 讀後台課程並更新課程頁
+        id: courses
+        continue-on-error: true
+        run: node build-courses.js --sync
+
       - name: 提交（若有變更）
         id: commit
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.sync.outputs.changed == 'true' || steps.courses.outputs.changed == 'true'
         # 2026-12-05 資安稽核 F12：步驟輸出先放進環境變數再用，不直接塞進 shell 指令
         env:
           TARGET: ${{ steps.sync.outputs.target }}
+          QUOTA: ${{ steps.sync.outputs.changed }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- '*.html' 'en/*.html' llms.txt
-          if git diff --cached --quiet; then echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git commit -m "chore: 名額同步（世貿館借址 → $TARGET）[skip ci]"
+          if [ "$QUOTA" = "true" ]; then MSG="chore: 名額同步（世貿館借址 → $TARGET）[skip ci]"; else MSG="chore: 課程頁更新 [skip ci]"; fi
+          save() {
+            git add -A -- '*.html' 'en/*.html' llms.txt data/courses.json sitemap.xml
+            if git diff --cached --quiet; then return 1; fi
+            git commit -q -m "$MSG"
+          }
+          if ! save; then echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           ok=0
           for i in 1 2 3; do
-            if git push; then ok=1; break; fi
-            echo "main 剛好有新提交，先接上最新版再推（第 $i 次）"
-            git pull --rebase origin main || { git rebase --abort; break; }
-            sleep 2
+            if git push origin HEAD:main; then ok=1; break; fi
+            # 剛好有人發文或推送：這些檔都是照資料算出來的，拿最新版重做一次（用合併的，sitemap.xml 只有一行一定衝突）
+            echo "main 剛好有新提交，照最新版重做（第 $i 次）"
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            GITHUB_OUTPUT=/dev/null node 工具_名額同步.js --apply
+            GITHUB_OUTPUT=/dev/null node build-courses.js --sync || echo "::warning::課程頁這次沒重做，下一次同步會補"
+            if ! save; then echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           done
           if [ "$ok" != 1 ]; then echo "推送失敗"; exit 1; fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
@@ -65,9 +86,29 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
-          curl -sS -X POST \
+          curl -sS --fail-with-body --retry 2 --retry-all-errors -X POST \
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             "https://api.github.com/repos/$GH_REPO/actions/workflows/deploy.yml/dispatches" \
             -d '{"ref":"main"}'
+
+      # 2026-12-26：這次沒有新東西，但最近一次上傳是失敗的＝再傳一次。
+      #   以前頁面提交了、FTP 剛好失敗，要等下一次有人推送才會出現，而且機器人叫起來的上傳失敗了不會寄信。
+      - name: 上次上傳失敗就再傳一次
+        if: steps.commit.outputs.pushed != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          api() { curl -sS --fail-with-body --retry 2 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" "$@"; }
+          last=$(api "https://api.github.com/repos/$GH_REPO/actions/workflows/deploy.yml/runs?branch=main&per_page=1" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=(JSON.parse(s).workflow_runs||[])[0]||{};console.log(r.conclusion||r.status||"none")})')
+          echo "最近一次上傳：$last"
+          case "$last" in failure|timed_out|startup_failure) echo "再傳一次"; api -X POST "https://api.github.com/repos/$GH_REPO/actions/workflows/deploy.yml/dispatches" -d '{"ref":"main"}';; esac
+
+      # 課程頁沒做出來＝不擋上面的名額同步，但整個工作要標成失敗，GitHub 才會寄信（2026-12-26）
+      - name: 課程頁產生失敗要通知
+        if: always() && steps.courses.outcome == 'failure'
+        run: |
+          echo "::error::課程頁沒有更新，原因看「讀後台課程並更新課程頁」那一步"
+          exit 1

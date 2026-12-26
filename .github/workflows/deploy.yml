@@ -59,6 +59,7 @@ jobs:
             部署與發文教學.pdf
             config.yml
             build-journal.js
+            build-courses.js
             validate-site.js
             工具_*.js
 
@@ -91,6 +92,7 @@ jobs:
             部署與發文教學.pdf
             config.yml
             build-journal.js
+            build-courses.js
             validate-site.js
             工具_*.js
 

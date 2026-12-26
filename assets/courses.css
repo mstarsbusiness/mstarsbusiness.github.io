@@ -1,0 +1,116 @@
+/* 客戶課程：總覽 courses.html 與每堂課一頁 courses/*.html 共用（2026-12-26 從 courses.html 搬出來）。
+   底色、細線、字級照 site-chrome.css 那一套，這裡只排版面；載入順序要在 site-chrome.css 前面。 */
+#clp .cl-head .en{display:block;margin:0 0 8px;font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.4;text-transform:uppercase}
+#clp .cl-head h2.sec{margin-bottom:0!important}
+#clp .cl-split{display:grid;grid-template-columns:.8fr 2fr;gap:0 clamp(32px,6vw,96px)}
+#clp p,#clp dd{text-wrap:pretty}
+#clp .cl-text p{max-width:38em;margin:0 0 14px;line-height:1.95}
+#clp #why p.cl-say,#clp #next p.cl-say{font-family:"Noto Serif TC",serif;font-size:1.2rem!important;font-weight:600;line-height:1.7;margin-bottom:16px}
+#clp .cl-past{padding-top:0!important}
+#clp .cl-class{margin:clamp(26px,3vw,40px) 0 0}
+#clp .cl-class img{display:block;width:100%;height:auto;border-radius:10px}
+#clp .cl-class figcaption{margin-top:10px;line-height:1.6;color:#574A3A}
+#clp .cl-list{margin-top:clamp(26px,3vw,40px);border-bottom:1px solid rgba(58,46,34,.15)}
+#clp .cl-item{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1.9fr) minmax(0,2fr);gap:0 clamp(24px,4vw,58px);align-items:start;padding:clamp(30px,3.6vw,48px) 0;border-top:1px solid rgba(58,46,34,.15)}
+#clp .cl-item[hidden],#clp [hidden]{display:none!important}
+#clp .cl-date{margin:0;line-height:1.7}
+#clp .cl-date time{display:block;margin:0 0 12px;font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,4.3vw,3rem);font-weight:600;line-height:.9;font-variant-numeric:lining-nums;letter-spacing:.01em;color:#84602A;white-space:nowrap}
+#clp .cl-date span{display:inline-block;margin-right:10px;font-size:.85rem;color:#574A3A}
+#clp .cl-date span:last-child{display:block;margin-right:0}
+#clp .cl-main h3{margin:0 0 10px;text-wrap:balance}
+#clp .cl-main,#clp .cl-learn,#clp .cl-date{min-width:0;overflow-wrap:anywhere}
+#clp .cl-main p{margin:0 0 6px}
+#clp .cl-meta span{font-size:.85rem;color:#574A3A}
+#clp .cl-meta span+span::before{content:"";display:inline-block;width:1px;height:.8em;margin:0 11px;background:rgba(58,46,34,.35);vertical-align:-.05em}
+#clp .cl-main .cl-after{margin-top:16px;padding-top:14px;border-top:1px solid rgba(58,46,34,.15);color:#574A3A}
+#clp .cl-learn{margin:0}
+#clp .cl-learn dt{margin:0 0 6px;font-weight:600;color:#84602A}
+#clp .cl-learn dd{margin:0 0 18px;line-height:1.85}
+#clp .cl-learn dd:last-child{margin-bottom:0}
+#clp .cl-learn ul{list-style:none;margin:0;padding:0}
+#clp .cl-learn li{position:relative;padding:0 0 4px 16px;line-height:1.85}
+#clp .cl-learn li::before{content:"";position:absolute;left:0;top:.86em;width:6px;height:1px;background:#A9803F}
+#clp .cl-paper{background:#F1EBDD}
+#clp .cl-next{background:#1A1712}
+#clp .cl-next h2.sec,#clp .cl-next h3,#clp #next p.cl-say{color:#F5EFE2!important}
+#clp .cl-next .cl-head .en{color:#D9B878!important}
+#clp .cl-next p,#clp .cl-next dd,#clp .cl-next .cl-date span,#clp .cl-next .cl-meta span,#clp .cl-next .cl-main .cl-after{color:#E3D8C8}
+#clp .cl-next .cl-date time,#clp .cl-next .cl-learn dt{color:#D9B878}
+#clp .cl-next .cl-main .cl-after{border-top:0;padding-top:0;margin-top:10px}
+#clp .cl-next .cl-main .btn{margin:14px 0 0}
+#clp .cl-next .cl-meta span+span::before{background:rgba(217,184,120,.5)}
+#clp .cl-nextlist .cl-item{grid-template-columns:minmax(110px,.7fr) minmax(0,2.4fr);border-top-color:rgba(217,184,120,.24)}
+#clp .cl-nextlist .cl-item:first-child{border-top:0;padding-top:0}
+#clp .cl-nextlist .cl-item:last-child{padding-bottom:0}
+#clp .cl-nextlist .cl-learn{grid-column:2;margin-top:24px}
+#clp .cl-join{display:grid;grid-template-columns:5.5em minmax(0,1fr);margin:0;border-bottom:1px solid rgba(58,46,34,.15)}
+#clp .cl-join :is(dt,dd){margin:0;padding:18px 0;border-top:1px solid rgba(58,46,34,.15);line-height:1.85}
+#clp .cl-join dt{font-weight:600;color:#84602A}
+#clp .cl-join a{margin-left:.6em;color:#84602A;border-bottom:1px solid rgba(132,96,42,.45)}
+@media(max-width:900px){
+  #clp .cl-item{grid-template-columns:minmax(96px,.6fr) minmax(0,2.4fr)}
+  #clp .cl-item .cl-learn{grid-column:2;margin-top:22px}
+}
+@media(max-width:760px){
+  #clp .cl-split{grid-template-columns:1fr;gap:20px 0}
+}
+@media(max-width:560px){
+  #clp .cl-item,#clp .cl-nextlist .cl-item{grid-template-columns:1fr;padding:30px 0}
+  #clp .cl-date{display:flex;flex-wrap:wrap;align-items:baseline;margin-bottom:14px}
+  #clp .cl-date time{margin:0 14px 0 0}
+  #clp .cl-nextlist{margin-top:8px}
+  #clp .cl-item .cl-learn,#clp .cl-nextlist .cl-learn{grid-column:1;margin-top:20px}
+}
+/* 總覽：每門課一列，左日期、中課名與一句話、右上課資訊 */
+#clp .cl-kind{display:block;margin:0 0 8px;font-size:.85rem;color:#84602A;font-weight:600}
+#clp .cl-item h3 a{color:inherit;background:linear-gradient(#A9803F,#A9803F) 0 100%/0 1px no-repeat;transition:background-size .3s}
+#clp .cl-item h3 a:hover{background-size:100% 1px}
+#clp .cl-go{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:.94rem;color:#84602A;font-weight:600}
+#clp .cl-go:hover{text-decoration:underline;text-underline-offset:5px}
+#clp .cl-next .cl-kind,#clp .cl-next .cl-go{color:#D9B878}
+/* 每堂課一頁 */
+#clp.cl-page .cl-teach{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(58,46,34,.15);counter-reset:n}
+#clp.cl-page .cl-teach li{padding:22px 0 24px;border-top:1px solid rgba(58,46,34,.15)}
+#clp.cl-page .cl-teach h3{margin:0 0 6px}
+#clp.cl-page .cl-teach p{max-width:38em;margin:0;line-height:1.95}
+#clp.cl-page .cl-steps li{position:relative;padding-left:62px}
+#clp.cl-page .cl-steps li::before{counter-increment:n;content:counter(n);position:absolute;left:2px;top:22px;font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:600;line-height:1;font-variant-numeric:lining-nums;color:#A9803F}
+#clp.cl-page .cl-take{margin:22px 0 0}
+#clp.cl-page .cl-take b{margin-right:.8em;font-weight:600;color:#84602A}
+#clp.cl-page .cl-use{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(58,46,34,.15)}
+#clp.cl-page .cl-use li{padding:15px 0;border-top:1px solid rgba(58,46,34,.15);line-height:1.85}
+#clp.cl-page .cl-text > .cl-lead{margin-bottom:22px;color:#574A3A}
+#clp.cl-page .cl-photo-row{padding-top:0!important}
+#clp.cl-page .cl-photo-row .cl-class{margin:0}
+#clp.cl-page .cl-info{display:grid;grid-template-columns:5.5em minmax(0,1fr);margin:0;border-bottom:1px solid rgba(217,184,120,.24)}
+#clp.cl-page .cl-info :is(dt,dd){margin:0;padding:15px 0;border-top:1px solid rgba(217,184,120,.24);line-height:1.85}
+#clp.cl-page .cl-info dt{font-weight:600;color:#D9B878}
+#clp.cl-page .cl-session{margin:30px 0 0}
+#clp.cl-page .cl-session .btn{margin:16px 0 0}
+#clp.cl-page .cl-session .cl-date{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;margin:4px 0 10px}
+#clp.cl-page .cl-session .cl-date time{margin:0 14px 0 0}
+#clp.cl-page .cl-session p{margin:0 0 8px;color:#E3D8C8}
+#clp.cl-page .cl-session b{font-weight:600;color:#D9B878}
+#clp .cl-links{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(58,46,34,.15)}
+#clp .cl-links li{border-top:1px solid rgba(58,46,34,.15)}
+#clp .cl-links a{position:relative;display:block;padding:17px 2.2em 17px 0;line-height:1.7;color:#3A2E22}
+#clp .cl-links a:hover{color:#84602A}
+#clp .cl-links a::after{content:"→";position:absolute;right:2px;top:17px;color:#84602A}
+#clp .cl-links .cl-sub-line{display:block;font-size:.85rem;color:#574A3A}
+#clp .cl-links + .cl-sub{margin-top:clamp(34px,4vw,52px)}
+#clp .cl-sub{margin:0 0 14px}
+/* 開頭的現況：最近的一場＋報名，或去加官方 LINE */
+#clp .cl-status{margin:22px 0 0;color:#E3D8C8}
+#clp .cl-status p{margin:0;font-size:.94rem;line-height:1.9;color:#E3D8C8}
+#clp .cl-status b{margin-right:.4em;font-weight:600;color:#D9B878}
+#clp .cl-status p > span{margin-right:.5em;white-space:nowrap}
+#clp .cl-status .btn{margin:14px 0 10px}
+#clp .cl-line{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;font-weight:600;color:#D9B878}
+#clp .cl-line:hover{text-decoration:underline;text-underline-offset:5px}
+#clp .cl-next + .cl-past{padding-top:clamp(56px,7vw,98px)!important}
+#clp .cl-pre{white-space:pre-line}
+#clp.cl-page .cl-session .btn + .cl-after{margin-top:10px}
+html[lang="ja"] #clp.cl-page .cl-info{grid-template-columns:7em minmax(0,1fr)}
+@media(max-width:560px){
+  #clp.cl-page .cl-steps li{padding-left:44px}
+}

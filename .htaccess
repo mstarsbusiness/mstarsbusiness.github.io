@@ -18,7 +18,7 @@ RewriteEngine On
 #   ③ 說明文件、備份、腳本類副檔名
 #   用 RewriteRule 不用 Require：本主機已證實允許 RewriteRule；Require 需要另一種覆寫權限，萬一沒開會全站 500。
 RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
-RewriteRule ^(build-journal|validate-site)\.js$ - [R=404,L]
+RewriteRule ^(build-journal|build-courses|validate-site)\.js$ - [R=404,L]
 RewriteRule ^\xE5\xB7\xA5\xE5\x85\xB7_[^/]*\.js$ - [R=404,L]
 RewriteRule \.(md|bak|old|orig|sql|log|sh|bat|ps1|py|swp)$ - [R=404,L]
 #   ④ 2026-12-21 老闆指示移除貼文後台 /admin/（發文改用 CRM 後台「官網發文」）：資料夾已從 repo 拿掉；

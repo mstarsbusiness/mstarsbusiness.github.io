@@ -137,6 +137,7 @@ const footer = prefix => `<footer class="sf">
         <a href="${prefix}office-guide.html">辦公方案選擇指南</a>
         <a href="${prefix}company-setup.html">公司設立一站式說明</a>
         <a href="${prefix}journal.html">最新貼文</a>
+        <a href="${prefix}courses.html">客戶課程</a>
       </div>
     </div>
     <div class="sf-bot">
@@ -279,7 +280,7 @@ function postPage(post, allPosts) {
 <link rel="icon" href="../favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="../assets/pages.css?v=20261024b">
-<link rel="stylesheet" href="../assets/site-chrome.css?v=2026122501">
+<link rel="stylesheet" href="../assets/site-chrome.css?v=2026122503">
 ${BODY_CSS}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
@@ -328,7 +329,7 @@ ${header('../')}
 </main>
 ${footer('../')}
 ${mobileContactBar('../')}
-<script src="../i18n-boot.js?v=2026122501" data-full="../i18n.js?v=2026122501"></script>
+<script src="../i18n-boot.js?v=2026122504" data-full="../i18n.js?v=2026122504"></script>
 <script src="../assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -381,7 +382,7 @@ function journalPage(posts) {
 <link rel="icon" href="favicon.svg">
 ${fonts}
 <link rel="stylesheet" href="assets/pages.css?v=20261024b">
-<link rel="stylesheet" href="assets/site-chrome.css?v=2026122501">
+<link rel="stylesheet" href="assets/site-chrome.css?v=2026122503">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
@@ -455,7 +456,7 @@ ${header('', 'journal.html')}
 </script>
 ${footer('')}
 ${mobileContactBar('')}
-<script src="i18n-boot.js?v=2026122501" data-full="i18n.js?v=2026122501"></script>
+<script src="i18n-boot.js?v=2026122504" data-full="i18n.js?v=2026122504"></script>
 <script src="assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -474,6 +475,9 @@ const gitLastMod = file => {
     return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '';
   } catch (e) { return ''; }
 };
+
+/* 課程頁清單讀 data/courses.json；讀不到不擋貼文重生 */
+function coursePages() { try { return require('./build-courses.js').pages().filter(f => fs.existsSync(path.join(ROOT, f))); } catch (e) { console.log('課程頁清單讀不到：' + e.message); return []; } }
 
 function sitemap(posts) {
   const today = new Date().toISOString().slice(0, 10);
@@ -503,6 +507,8 @@ function sitemap(posts) {
     ['/en/restricted-businesses.html', '.7', 'monthly'],                      // 2026-10-19 不可借址行業（英文）
     ['/journal.html', '.7', 'weekly'],
     // ['/crm.html', '.6', 'monthly'],   // 2026-11-02：CRM 說明頁改 noindex,follow 並移出 sitemap（頁面仍公開，供 OAuth／隱私說明）
+    ['/courses.html', '.7', 'monthly'],   // 客戶課程（2026-12-25 新增：替現有客戶開的課）
+    ...coursePages().map(f => ['/' + f, '.7', 'monthly']),   // 每堂課一頁（2026-12-26；由 build-courses.js 產生）
     ['/video.html', '.7', 'monthly'],   // 影片導覽（2026-09-19 重啟：8/25 曾因檔案未上傳致 GSC 404 而註解，這次 video.html 要與本檔同批上傳）
     [`/${encodeURIComponent('辰星場館相簿-信義館.html')}`, '.7', 'monthly'],
     [`/${encodeURIComponent('辰星場館相簿-世貿館.html')}`, '.7', 'monthly'],

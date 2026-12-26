@@ -217,7 +217,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
       <li><strong>Rate:</strong> NT$400 per hour (approx. US$13), both locations</li>
       <li><strong>Minimum / maximum:</strong> 1 hour minimum, 3 hours per session</li>
       <li><strong>Who can book:</strong> anyone — visitors and non-tenants are welcome</li>
-      <li><strong>Payment:</strong> non-tenants pay first, then click “I have paid — complete booking”, and add our official LINE @mstars to send the booking code and payment screenshot. Unpaid bookings are not valid; once confirmed, bookings cannot be cancelled.</li>
+      <li><strong>Payment:</strong> non-tenants choose a slot and fill in their details first; the page then shows the amount and how to pay. After paying, click “I have paid — complete booking” and send the booking code and payment screenshot to our official LINE @mstars. Once confirmed, bookings cannot be cancelled.</li>
       <li><strong>Phone number:</strong> online booking accepts Taiwan phone numbers only. With an overseas number, please book via LINE @mstars — we are happy to help in English.</li>
       <li><strong>Tenants:</strong> registered-address clients receive 6 free hours per month; private office tenants use meeting rooms free of charge</li>
     </ul>
@@ -225,19 +225,12 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
     <!-- 2026-09-29 LINE Pay payment for external guests; 2026-11-07 both branches share the same LINE Pay (merchant: Morning Stars Ltd.); bank account by branch -->
     <div style="background:#fff;border:1px solid rgba(201,162,75,.34);border-left:3px solid #06C755;border-radius:2px;padding:16px 18px;margin:18px 0;font-size:.9rem;line-height:1.85">
       <b>Payment for external guests (both branches)</b>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
-        <a href="https://qrcodepay.line.me/qr/payment/sTqGkkG7wo1Y9%252B39UWF8CXYa94Q51A7vtjU81uzR21ZoCZPZh6Q%252BMbcAypw3P%252Flf" target="_blank" rel="noopener" style="flex:0 0 auto"><img src="../images/linepay-wtc.jpg" alt="LINE Pay payment QR code (Morning Stars Ltd.)" loading="lazy" style="width:180px;height:auto;border:1px solid #e5dcc8;border-radius:2px;display:block"></a>
-        <div style="flex:1 1 260px;min-width:240px">
-          <p style="margin:0 0 6px">Please pay by any method below first, then click “I have paid — complete booking” on the booking page:</p>
-          <p style="margin:0 0 6px">① LINE Pay (both branches) — scan the QR code, or tap the QR image on your phone to open the LINE Pay payment page (merchant: Morning Stars Ltd.).</p>
-          <p style="margin:0 0 6px">② Bank transfer (WTC branch) — Cathay United Bank (013), account 1150-3500-6232, account name: Morning Stars Ltd.</p>
-          <p style="margin:0 0 6px">③ Bank transfer (Xinyi branch) — Taiwan Cooperative Bank (006), account 0560-7175-04238, account name: Morning Stars Business Center Co., Ltd.</p>
-          <p style="margin:0">Once paid, please add LINE @mstars and send us the payment screenshot with your booking code (starting with MR); we will confirm your booking after verification.</p>
-        </div>
-      </div>
+      <p style="margin:6px 0 6px">You can pay by LINE Pay (both branches) or bank transfer.</p>
+      <p style="margin:0 0 6px">Please open the booking calendar, choose the branch, date and time, and enter your name and phone number. The page will then show the amount, a LINE Pay button and the bank account for that branch.</p>
+      <p style="margin:0">Please do not pay before you have chosen a slot, in case someone else has already booked it.</p>
     </div>
     <p style="margin-top:20px">
-      <a class="btn solid" href="../meeting-room.html#booking-wtc">Open booking calendar</a>
+      <a class="btn solid" href="../meeting-room.html#booking-wtc" onclick="try{localStorage.setItem('ms_lang','en')}catch(e){}">Open booking calendar</a>
       <a class="btn" href="https://line.me/R/ti/p/@mstars">LINE @mstars</a>
       <a class="btn" href="tel:0903368856">Call 0903-368-856</a>
     </p>
@@ -284,7 +277,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
     <h2>Book a meeting room in Taipei Xinyi</h2>
     <p>Pick a time slot online, or contact us directly — we are happy to help in English.</p>
     <p>
-      <a class="btn solid" href="../meeting-room.html#booking-wtc">Book online</a>
+      <a class="btn solid" href="../meeting-room.html#booking-wtc" onclick="try{localStorage.setItem('ms_lang','en')}catch(e){}">Book online</a>
       <a class="btn" href="tel:0903368856">Call 0903-368-856</a>
       <a class="btn" href="https://line.me/R/ti/p/@mstars">LINE @mstars</a>
     </p>
@@ -317,6 +310,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
         <a href="meeting-room.html">Meeting Rooms</a>
         <a href="registration-address-for-foreign-founders.html">For Foreign Founders</a>
         <a href="restricted-businesses.html">Restricted Businesses</a>
+        <a href="../courses.html" onclick="try{localStorage.setItem('ms_lang','en')}catch(e){}">Client Classes</a>
         <a href="index.html">Home</a>
       </div>
     </div>
@@ -326,7 +320,7 @@ body.lux .brand .blogo{width:40px;height:40px;object-fit:contain;flex:none;displ
     </div>
   </div>
 </footer>
-<script src="../chat-widget.js?v=2026122402"></script>
+<script src="../chat-widget.js?v=2026122503"></script>
 <script src="../assets/ms-track.js?v=20261221" defer></script>
 <script src="../assets/meeting-attribution.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
