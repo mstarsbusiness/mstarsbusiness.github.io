@@ -1352,8 +1352,8 @@ Object.assign(T, { // 2026-11-23 候補登記頁 waitlist.html＋入口連結
 });
 Object.assign(T, { // 2026-11-25 老闆：會議室內禁止用餐及吃東西（meeting-room 預約須知第 7 條、meeting-room-price 使用須知）
 "禁止用餐":["No eating", "食事禁止"],
-"：會議室內禁止用餐及吃東西，謝謝您的配合。":[": Eating (meals or snacks) is not allowed in the meeting room. Thank you for your cooperation.", "：会議室内での食事（お弁当・軽食を含む）はご遠慮ください。ご協力ありがとうございます。"],
-"會議室內禁止用餐及吃東西，謝謝您的配合。":["Eating (meals or snacks) is not allowed in the meeting room. Thank you for your cooperation.", "会議室内での食事（お弁当・軽食を含む）はご遠慮ください。ご協力ありがとうございます。"],
+"：會議室內禁止用餐及吃東西，可以喝飲料，謝謝您的配合。":[": Eating (meals or snacks) is not allowed in the meeting room. Drinks are fine. Thank you for your cooperation.", "：会議室内での食事（お弁当・軽食を含む）はご遠慮ください。お飲み物は大丈夫です。ご協力ありがとうございます。"],
+"會議室內禁止用餐及吃東西，可以喝飲料，謝謝您的配合。":["Eating (meals or snacks) is not allowed in the meeting room. Drinks are fine. Thank you for your cooperation.", "会議室内での食事（お弁当・軽食を含む）はご遠慮ください。お飲み物は大丈夫です。ご協力ありがとうございます。"],
 "本頁資訊為辰星商務中心營運實務，更新日期 2026-12-25。價格皆為含稅價。實際檔期以系統顯示為準。｜相關頁面：":["This page reflects Morning Stars Business Center's current practice, last updated 2026-12-25. All prices include tax. Actual availability is as shown in the booking system. | Related pages: ", "本ページの情報は辰星商務中心の運営実務に基づき、2026-12-25 に更新しました。価格はすべて税込です。実際の空き状況はシステムの表示をご確認ください。｜関連ページ："],
 });
 Object.assign(T, { // 2026-11-28 老闆：信義館 2 間辦公室 2027 年 1 月可能釋出（世貿館 1 間照舊），private-office／waitlist／xinyi

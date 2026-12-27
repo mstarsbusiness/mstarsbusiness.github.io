@@ -105,19 +105,21 @@ function listItem(c) {
 }
 
 const pic = (p, n) => `images/courses/${p.src}-${n}.webp`;
-function eventLd(c, s, url) {
-  const o = {
-    '@type': 'EducationEvent', '@id': url + '#' + s.id, name: c.title, description: String(c.lead || c.short || c.about || c.topic || c.title).replace(/\s+/g, ' ').slice(0, 300), url,
-    startDate: `${s.date}T${s.start}:00+08:00`, endDate: `${s.date}T${s.end}:00+08:00`,
-    eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    organizer: ORG, inLanguage: 'zh-Hant', audience: { '@type': 'Audience', audienceType: '辰星商務中心現有客戶' },
+/* 結構化資料用「客戶服務」（Service），不用活動類型（Event）：Google 規定活動標記只能給一般大眾都能報名的活動，
+ * 要會員資格或邀請才能參加的不符合，標了可能被人工處分（12/27 Search Console 來信要我們補 offers／performer 才查到；補了＝宣稱對外售票）。
+ * 日期、館別、費用、講師都寫在頁面文字裡。哪天真的開放一般人報名，那一堂才可以改回活動標記。 */
+function courseLd(c, url) {
+  return {
+    '@type': 'Service', '@id': url + '#course', name: c.title, serviceType: '客戶課程', url,
+    description: String(c.lead || c.short || c.about || c.topic || c.title).replace(/\s+/g, ' ').slice(0, 300),
+    provider: ORG, audience: { '@type': 'Audience', audienceType: '辰星商務中心現有客戶' },
+    image: SITE + '/' + (c.photo ? pic(c.photo, c.photo.size[0]) : (c.og || 'images/og/meeting-room.jpg')),
   };
-  if (/免費/.test(s.fee || '')) o.isAccessibleForFree = true;
-  if (s.cap) o.maximumAttendeeCapacity = s.cap;
-  const P = { '世貿館': '基隆路一段398號4樓', '信義館': '基隆路二段145號10樓' }[s.venue];
-  if (P) o.location = { '@type': 'Place', name: '辰星商務中心 ' + s.venue + '會議室', address: { '@type': 'PostalAddress', streetAddress: P, addressLocality: '信義區', addressRegion: '台北市', addressCountry: 'TW' } };
-  o.image = SITE + '/' + (c.photo ? pic(c.photo, c.photo.size[0]) : (c.og || 'images/og/meeting-room.jpg'));
-  return Object.assign(o, s.schema || {});   // 講師、合辦單位只掛在那一場，換人來上才不會寫錯
+}
+/* 來上過課的講師、合辦單位（場次的 schema 欄；頁面上也看得到），我們自己不列 */
+function peopleOf(c) {
+  const seen = new Set();
+  return [].concat(...c.sessions.map(x => [].concat((x.schema || {}).performer || [], (x.schema || {}).organizer || []))).filter(p => p && p.name && p['@id'] !== ORG['@id'] && !seen.has(p.name) && seen.add(p.name));
 }
 
 /* ---------- 每堂課一頁 ---------- */
@@ -197,9 +199,10 @@ ${others.map(o => `        <li><a href="${o.slug}.html"><span>${esc(o.title)}</s
   </div></section>
 </main>`);
   const graph = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description: desc, inLanguage: 'zh-Hant', isPartOf: { '@id': SITE + '/courses.html#webpage' }, about: ORG, primaryImageOfPage: SITE + '/' + og, mainEntity: { '@id': url + '#' + s.id } },
+    { '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description: desc, inLanguage: 'zh-Hant', isPartOf: { '@id': SITE + '/courses.html#webpage' }, about: ORG, primaryImageOfPage: SITE + '/' + og, mainEntity: { '@id': url + '#course' }, ...(peopleOf(c).length ? { mentions: peopleOf(c) } : {}) },
     { '@type': 'BreadcrumbList', itemListElement: [['首頁', SITE + '/'], ['客戶課程', SITE + '/courses.html'], [c.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
-  ].concat(c.sessions.map(x => eventLd(c, x, url))) };
+    courseLd(c, url),
+  ] };
   return `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
