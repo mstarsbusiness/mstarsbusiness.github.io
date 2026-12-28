@@ -206,7 +206,7 @@ const TOPIC = {
   },
   office: {
     aside: ['Private Office', '想找信義區的辦公室？', '1–8 人獨立辦公室，月租已包含公司登記地址。', 'private-office.html', '看獨立辦公室與費用'],
-    cta: ['需要台北信義區的辦公室嗎？', '獨立辦公室月租信義館 10,000 元起、世貿館 20,000 元起，押金兩個月，月租包含公司登記地址。兩館開放候補，有空位時依登記順序通知。'],
+    cta: ['需要台北信義區的辦公室嗎？', '獨立辦公室月租信義館 11,000 元起、世貿館 18,000 元起，押金兩個月，月租包含公司登記地址。兩館開放候補，有空位時依登記順序通知。'],
     links: [['private-office.html', '獨立辦公室出租 →'], ['office-guide.html', '比較辦公方案'], ['waitlist.html', '登記候補']]
   },
   about: {
@@ -329,7 +329,7 @@ ${header('../')}
 </main>
 ${footer('../')}
 ${mobileContactBar('../')}
-<script src="../i18n-boot.js?v=2026122602" data-full="../i18n.js?v=2026122602"></script>
+<script src="../i18n-boot.js?v=2026122801" data-full="../i18n.js?v=2026122801"></script>
 <script src="../assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -456,7 +456,7 @@ ${header('', 'journal.html')}
 </script>
 ${footer('')}
 ${mobileContactBar('')}
-<script src="i18n-boot.js?v=2026122602" data-full="i18n.js?v=2026122602"></script>
+<script src="i18n-boot.js?v=2026122801" data-full="i18n.js?v=2026122801"></script>
 <script src="assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
