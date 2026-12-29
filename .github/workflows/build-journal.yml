@@ -8,6 +8,9 @@ on:
       - 'data/posts.json'
       - 'images/uploads/**'
       - 'build-journal.js'
+      - 'data/availability.json'   # 2026-12-28：文章裡的名額照這個檔換字
+      - '工具_名額句子.js'
+      - '工具_文章名額.js'
   workflow_dispatch:   # 也可以在 Actions 分頁手動按一下執行
 
 # contents:write → 可提交重生檔；actions:write → 可主動觸發 deploy.yml（FTP 部署）
@@ -46,15 +49,18 @@ jobs:
             echo "沒有變更，略過提交。"
           else
             git commit -m "chore: 自動重生 journal 與貼文頁 [skip ci]"
-            # 2026-11-13：重生的這幾十秒內 main 剛好又有新提交時，先接到最新版後面再推（最多 3 次）。
-            #   只會碰 journal.html、sitemap.xml、posts/；新提交若又改了 posts.json，它會自己再觸發一次重生、取消這一次。
-            #   2026-12-26：-X theirs＝同一行有衝突時用這次重生的（sitemap.xml 整份是一行，課程同步也會改它；少掉的課程網址下一次課程同步會補回）
+            # 2026-11-13：重生的這幾十秒內 main 剛好又有新提交時，照最新版重做一次再推（最多 3 次）。
+            #   2026-12-28：原本是把這次做好的疊上去；名額同步也會改文章頁，疊上去會把文章蓋回舊的名額，改成拿最新版整個重做。
             ok=0
             for i in 1 2 3; do
-              if git push; then ok=1; break; fi
-              echo "main 剛好有新提交，先接上最新版再推（第 $i 次）"
-              git pull --rebase -X theirs origin main || { git rebase --abort; break; }
-              sleep 2
+              if git push origin HEAD:main; then ok=1; break; fi
+              echo "main 剛好有新提交，照最新版重做（第 $i 次）"
+              git fetch -q origin main
+              git reset -q --hard origin/main
+              node build-journal.js
+              git add journal.html sitemap.xml posts
+              if git diff --cached --quiet; then ok=1; break; fi
+              git commit -q -m "chore: 自動重生 journal 與貼文頁 [skip ci]"
             done
             if [ "$ok" != 1 ]; then echo "推送失敗"; exit 1; fi
           fi

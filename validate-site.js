@@ -56,6 +56,11 @@ for (const required of ['office-guide.html', 'journal.html', '/posts/', 'privacy
   if (!sitemap.includes(required)) errors.push(`sitemap.xml: 缺少 ${required}`);
 }
 
+// 2026-12-29：文章裡的名額會跟著系統換字，寫法認不得的不會換（推送前就要改好，後台發文也是同一份檢查）
+for (const x of require('./工具_文章名額.js').leftovers(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'posts.json'), 'utf8')).posts)) {
+  errors.push(`文章 ${x.id}：這一句名額不會自動換，請寫清楚哪一館、哪一項：${x.text.slice(0, 100)}`);
+}
+
 for (const gallery of [
   ['images/gallery/xinyi', 14],   // 2026-10-24 加 10–14（xinyi-03/04 保留給 video.html）
   ['images/gallery/wtc', 12]   // 2026-10-24 加 10–12

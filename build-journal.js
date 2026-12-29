@@ -10,6 +10,10 @@ const ROOT = __dirname;
 const SITE = 'https://www.morning-stars.com.tw';
 const BRAND = '辰星商務中心 Morning Stars';
 const DEFAULT_IMAGE = '/images/og-cover.jpg';
+/* 2026-12-28 老闆：文章裡的名額也要跟著系統換字。原稿（data/posts.json）一律寫「額滿」的版本、不改它；
+   產生網頁時照 data/availability.json（工具_名額同步.js 寫的）換字，全部額滿＝跟原稿一字不差。 */
+const NAMES = require('./工具_名額句子.js');
+const ROOM = NAMES.readState(ROOT);
 
 const esc = value => String(value == null ? '' : value)
   .replace(/&/g, '&amp;')
@@ -197,7 +201,7 @@ const TOPIC = {
   addr: {
     aside: ['Registered Address', '需要台北的公司登記地址？', '辰星世貿館提供借址登記，含郵件包裹代收與 LINE 到件通知。', 'virtual-office.html', '看台北借址登記方案'],
     cta: ['需要台北信義區的公司登記地址嗎？', '辰星世貿館提供借址登記（公司登記地址），年繳制、含郵件包裹代收與 LINE 到件通知，公司設立可由 Simpany 簡單開公司或配合的會計師承辦。'],
-    links: [['virtual-office.html', '台北借址登記方案 →'], ['taipei-registered-address-prices.html', '借址登記價格比較'], ['waitlist.html', '登記候補']]
+    links: [['virtual-office.html', '台北借址登記方案 →'], ['taipei-registered-address-prices.html', '借址登記價格比較'], NAMES.waitLink(ROOM, 'a')]
   },
   meeting: {
     aside: ['Meeting Room', '需要按小時租的會議室？', '信義館、世貿館各有一間 6–8 人會議室，每小時 400 元、離峰 300 元。', 'meeting-room.html', '看會議室空檔與線上預約'],
@@ -206,8 +210,8 @@ const TOPIC = {
   },
   office: {
     aside: ['Private Office', '想找信義區的辦公室？', '1–8 人獨立辦公室，月租已包含公司登記地址。', 'private-office.html', '看獨立辦公室與費用'],
-    cta: ['需要台北信義區的辦公室嗎？', '獨立辦公室月租信義館 11,000 元起、世貿館 18,000 元起，押金兩個月，月租包含公司登記地址。兩館開放候補，有空位時依登記順序通知。'],
-    links: [['private-office.html', '獨立辦公室出租 →'], ['office-guide.html', '比較辦公方案'], ['waitlist.html', '登記候補']]
+    cta: ['需要台北信義區的辦公室嗎？', '獨立辦公室月租信義館 11,000 元起、世貿館 18,000 元起，押金兩個月，月租包含公司登記地址。' + NAMES.officeLine(ROOM)],
+    links: [['private-office.html', '獨立辦公室出租 →'], ['office-guide.html', '比較辦公方案'], NAMES.waitLink(ROOM, 'o')]
   },
   about: {
     aside: ['Morning Stars', '想知道哪個方案適合您？', '借址登記、辦公室、座位與會議室，一頁看完差別。', 'office-guide.html', '看方案比較'],
@@ -329,7 +333,7 @@ ${header('../')}
 </main>
 ${footer('../')}
 ${mobileContactBar('../')}
-<script src="../i18n-boot.js?v=2026122801" data-full="../i18n.js?v=2026122801"></script>
+<script src="../i18n-boot.js?v=2026122901" data-full="../i18n.js?v=2026122901"></script>
 <script src="../assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -456,7 +460,7 @@ ${header('', 'journal.html')}
 </script>
 ${footer('')}
 ${mobileContactBar('')}
-<script src="i18n-boot.js?v=2026122801" data-full="i18n.js?v=2026122801"></script>
+<script src="i18n-boot.js?v=2026122901" data-full="i18n.js?v=2026122901"></script>
 <script src="assets/ms-track.js?v=20261221" defer></script>
 <script src="/assets/contrast-guard.js?v=20261024" defer></script>
 </body>
@@ -527,7 +531,9 @@ function sitemap(posts) {
 }
 
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'posts.json'), 'utf8'));
-const posts = (Array.isArray(data) ? data : data.posts || []).filter(post => post && post.id);
+const posts = (Array.isArray(data) ? data : data.posts || []).filter(post => post && post.id).map(post => NAMES.postFor(post, ROOM));
+/* 規則不認得的名額句不會跟著換＝列出來（工具_名額同步.js 每天也會查） */
+NAMES.leftovers(Array.isArray(data) ? data : data.posts || []).forEach(x => console.log(`::warning::文章 ${x.id} 有一句名額不會自動換，請改成 工具_名額句子.js 認得的句型：${x.text.slice(0, 120)}`));
 const output = path.join(ROOT, 'posts');
 
 fs.mkdirSync(output, { recursive: true });

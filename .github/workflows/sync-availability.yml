@@ -1,10 +1,11 @@
 name: 名額與課程同步（CRM → 官網）
 
-# 2026-11-19 老闆同意：官網「世貿館借址尚有名額／額滿可候補」改由 CRM 名額自動決定（單一來源）。
-#   每天台灣 08:40、14:40、18:40 讀 CRM（/.netlify/functions/site-status），名額狀態有變才改檔、提交、觸發 FTP 部署。
-#   CRM 讀不到＝不改任何檔（官網維持原樣）。說明與手動用法見 工具_名額同步.js 檔頭。
-#   ⚠️ 這支會提交到 main：改官網之前先在 GitHub Desktop 按 Pull（會改名額那幾句、課程頁、三個首頁的課程清單、llms.txt、data/courses.json、sitemap.xml）。
-#      改完才 Pull 而跳出衝突＝data/courses.json 兩邊都留，其餘任選一邊，再跑一次 node build-courses.js。
+# 2026-11-19 老闆同意：官網的名額句子改由 CRM 名額自動決定（單一來源）。
+# 2026-12-28 老闆：從「世貿館借址」擴大成兩館 × 借址／辦公室／座位，三種狀態（額滿收候補／有名額候補優先／尚有名額），文章也一起換。
+#   每天台灣 08:40、14:40、18:40 讀 CRM（/.netlify/functions/site-status），名額一變後台也會馬上叫一次；狀態有變才改檔、提交、觸發 FTP 部署。
+#   CRM 讀不到、格式不對、有哪一句對不上＝那部分不改，而且整個工作標成失敗（GitHub 會寄信）。說明與手動用法見 工具_名額同步.js 檔頭。
+#   ⚠️ 這支會提交到 main：改官網之前先在 GitHub Desktop 按 Pull（會改名額那幾句、文章頁、課程頁、三個首頁的課程清單、llms.txt、data/availability.json、data/courses.json、sitemap.xml）。
+#      改完才 Pull 而跳出衝突＝data/courses.json 兩邊都留，其餘任選一邊，再跑一次 node 工具_名額同步.js --apply、node build-courses.js、node build-journal.js。
 # 2026-12-26：GitHub 的定時常常晚 2～15 小時才跑（查 71 次紀錄），所以由後台準時叫（repository_dispatch）：
 #   課程存檔的當下、課一上完、以及每天 08:40、14:40、18:40（後台 netlify/lib/sitekick.js）。下面的 schedule 留著當備援。
 on:
@@ -31,6 +32,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0（2026-12-05 資安：釘住 commit，不跟著標籤變）
         with:
           ref: main
+          fetch-depth: 0   # 2026-12-28：也會重做文章與 sitemap.xml，sitemap 的日期要讀每一頁最後提交日
 
       - name: 安裝 Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -39,6 +41,7 @@ jobs:
 
       - name: 讀 CRM 名額並同步官網文字
         id: sync
+        continue-on-error: true   # 失敗不擋課程更新，最後一步會把整個工作標成失敗
         run: node 工具_名額同步.js --apply
 
       # 2026-12-26：後台「🎓 課程活動」新開的課，自動多一頁、自動列進客戶課程頁與首頁；辦完自動移到「辦過的課」。
@@ -48,9 +51,14 @@ jobs:
         continue-on-error: true
         run: node build-courses.js --sync
 
+      # 2026-12-28：文章裡的名額照 data/availability.json 換字。每次都重做一遍＝萬一跟發文的流程撞在一起、文章留在舊狀態，下一次會自己補回來。
+      - name: 重做文章頁與 sitemap
+        id: journal
+        continue-on-error: true
+        run: node build-journal.js
+
       - name: 提交（若有變更）
         id: commit
-        if: steps.sync.outputs.changed == 'true' || steps.courses.outputs.changed == 'true'
         # 2026-12-05 資安稽核 F12：步驟輸出先放進環境變數再用，不直接塞進 shell 指令
         env:
           TARGET: ${{ steps.sync.outputs.target }}
@@ -58,10 +66,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$QUOTA" = "true" ]; then MSG="chore: 名額同步（世貿館借址 → $TARGET）[skip ci]"; else MSG="chore: 課程頁更新 [skip ci]"; fi
+          if [ "$QUOTA" = "true" ]; then MSG="chore: 名額同步（$TARGET）[skip ci]"; else MSG="chore: 課程與文章頁更新 [skip ci]"; fi
           save() {
-            git add -A -- '*.html' 'en/*.html' llms.txt data/courses.json sitemap.xml
-            if git diff --cached --quiet; then return 1; fi
+            git add -A -- '*.html' 'en/*.html' llms.txt data/courses.json data/availability.json sitemap.xml
+            # 只有 sitemap.xml 的日期不同不算有新東西（提交之後各頁的最後提交日會跟著變）
+            if git diff --cached --quiet -- . ':(exclude)sitemap.xml'; then return 1; fi
             git commit -q -m "$MSG"
           }
           if ! save; then echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -72,8 +81,9 @@ jobs:
             echo "main 剛好有新提交，照最新版重做（第 $i 次）"
             git fetch -q origin main
             git reset -q --hard origin/main
-            GITHUB_OUTPUT=/dev/null node 工具_名額同步.js --apply
+            GITHUB_OUTPUT=/dev/null node 工具_名額同步.js --apply || echo "::warning::名額這次沒有全部重做，下一次同步會補"
             GITHUB_OUTPUT=/dev/null node build-courses.js --sync || echo "::warning::課程頁這次沒重做，下一次同步會補"
+            node build-journal.js || echo "::warning::文章頁這次沒重做，下一次同步會補"
             if ! save; then echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           done
           if [ "$ok" != 1 ]; then echo "推送失敗"; exit 1; fi
@@ -106,9 +116,15 @@ jobs:
           echo "最近一次上傳：$last"
           case "$last" in failure|timed_out|startup_failure) echo "再傳一次"; api -X POST "https://api.github.com/repos/$GH_REPO/actions/workflows/deploy.yml/dispatches" -d '{"ref":"main"}';; esac
 
-      # 課程頁沒做出來＝不擋上面的名額同步，但整個工作要標成失敗，GitHub 才會寄信（2026-12-26）
-      - name: 課程頁產生失敗要通知
-        if: always() && steps.courses.outcome == 'failure'
+      # 名額、課程、文章哪一個沒做好＝不擋其他的，但整個工作要標成失敗，GitHub 才會寄信（2026-12-26；2026-12-28 加名額與文章）
+      - name: 有哪一步沒做好要通知
+        if: always() && (steps.sync.outcome == 'failure' || steps.courses.outcome == 'failure' || steps.journal.outcome == 'failure')
+        env:
+          SYNC: ${{ steps.sync.outcome }}
+          COURSES: ${{ steps.courses.outcome }}
+          JOURNAL: ${{ steps.journal.outcome }}
         run: |
-          echo "::error::課程頁沒有更新，原因看「讀後台課程並更新課程頁」那一步"
+          if [ "$SYNC" = failure ]; then echo "::error::名額沒有全部同步，原因看「讀 CRM 名額並同步官網文字」那一步"; fi
+          if [ "$COURSES" = failure ]; then echo "::error::課程頁沒有更新，原因看「讀後台課程並更新課程頁」那一步"; fi
+          if [ "$JOURNAL" = failure ]; then echo "::error::文章頁沒有重做，原因看「重做文章頁與 sitemap」那一步"; fi
           exit 1
